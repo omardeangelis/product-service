@@ -7,73 +7,77 @@ import { UI } from '../i18n/ui';
 
 /*
  * /llms.txt (https://llmstxt.org): chi è Spatalo e cosa vende, per i motori AI.
+ * Scritto in inglese, la lingua in cui arriva la maggior parte delle domande ai modelli e quella dell'x-default del
+ * sito; elenca prima le pagine inglesi e poi gli originali italiani.
  * Generato in build: i casi studio pubblicati, le release dello showcase e i dati di src/config.ts entrano da soli.
  * Anche i prezzi arrivano da src/config.ts (PRICES).
  */
 export const GET: APIRoute = async ({ site }) => {
   const url = (path: string) => new URL(path, site).href;
-  const caseStudies = await getCaseStudies('it');
+  const eur = (n: number) => `€${formatEuro(n, 'en')}`;
   const caseStudiesEn = await getCaseStudies('en');
-  const descrizione = UI.it.description.replace('{days}', String(GUARANTEE.days));
-  const releases = (await getArticles()).filter((a) => a.tag === 'release');
-  const releasesEn = (await getArticles('en')).filter((a) => a.tag === 'release' && a.href.startsWith('/en/'));
+  const caseStudiesIt = await getCaseStudies('it');
+  const descrizione = UI.en.description.replace('{days}', String(GUARANTEE.days));
+  const releasesEn = (await getArticles('en')).filter((a) => a.tag === 'release');
+  // Gli originali italiani: le release scritte solo in inglese hanno la pagina su /en/ e stanno già nell'elenco sopra.
+  const releasesIt = (await getArticles('it')).filter((a) => a.tag === 'release' && !a.href.startsWith('/en/'));
 
   const text = `# ${SITE.name}
 
-> ${SITE.name} è lo studio di product engineering in abbonamento fondato da ${SITE.founder}. ${descrizione}
+> ${SITE.name} is the product engineering studio on subscription founded by ${SITE.founder}. ${descrizione}
 
-Vende product engineering in abbonamento: un senior che pensa al prodotto, non solo al codice, e porta in produzione ogni settimana, nel team del cliente o sotto il suo marchio in white label. Per le startup offre anche il Fractional Team: un product team senior (product lead, product engineer e product designer) senza doverlo assumere. È pensato per CTO di startup e scale-up, agenzie di design e software house. ${SITE.founder} ha 10 anni di prodotti in produzione. Il sito ha una versione inglese su ${url('/en/')}.
+It sells product engineering on subscription: a senior engineer who thinks about the product as well as the code, and ships to production every week, inside the client's team or under the client's brand as white label. For startups it also offers the Fractional Team: a senior product team (product lead, product engineer and product designer) without having to hire one. It is built for CTOs of startups and scale-ups, design agencies and software houses. ${SITE.founder} has 10 years of products in production. The site is in English on ${url('/en/')} and in Italian on ${url('/')}.
 
-Come funziona:
+How it works:
 
-- Si parte da una call conoscitiva di 30 minuti, gratuita e senza vincoli.
-- Nessun conteggio a ore e nessun timesheet: si misura il codice in produzione, con una review settimanale e un canale Slack condiviso.
-- Pausa e disdetta libere, nessun vincolo a lungo termine.
-- Codice e design sono del cliente dal primo giorno, nel suo repository e nel suo workspace.
-- ${GUARANTEE.label}: ${GUARANTEE.claim} (nuovi clienti, piano Partner).
+- It starts with a free 30-minute intro call, with no commitment.
+- No hourly billing and no timesheets: progress is measured in code shipped to production, with a weekly review and a shared Slack channel.
+- Pause or cancel anytime, with no long-term commitment.
+- Code and design belong to the client from day one, in the client's own repository and workspace.
+- First-month guarantee: first production deploy within ${GUARANTEE.days} working days of the kickoff, or the first month is free (new clients, Partner plan).
 
-## Offerta
+## Offer
 
-Prezzi IVA esclusa, fattura a inizio periodo, nessun costo di setup.
+Prices exclude VAT, are invoiced at the start of each period and have no setup fee.
 
-- Partner: un product engineer senior dedicato, in abbonamento, con accesso diretto al founder. ${formatEuro(PRICES.partner.monthly)} € al mese (mensile) o ${formatEuro(PRICES.partner.quarterlyMonthly)} € al mese (trimestrale, pagato mese per mese). Al massimo ${SLOTS.total} clienti attivi.
-- Fractional Team: ${SITE.founder} come product lead, più un product engineer e un product designer senior. ${formatEuro(PRICES.team.sprint)} € a sprint di 2 settimane o ${formatEuro(PRICES.team.quarter)} € a trimestre (${PRICES.team.sprintsPerQuarter} sprint). Si rinnova sprint per sprint.
-- MVP in 6 settimane: dalla discovery al primo rilascio in produzione, ${formatEuro(PRICES.mvp.monthly)} € al mese.
-- A progetto: scope chiuso, prezzo fisso concordato prima di iniziare, preventivo in 48 ore.
+- Partner: a dedicated senior product engineer on subscription, with direct access to the founder. ${eur(PRICES.partner.monthly)} a month (monthly) or ${eur(PRICES.partner.quarterlyMonthly)} a month (quarterly, paid month by month). At most ${SLOTS.total} active clients.
+- Fractional Team: ${SITE.founder} as product lead, plus a senior product engineer and a senior product designer. ${eur(PRICES.team.sprint)} per 2-week sprint or ${eur(PRICES.team.quarter)} per quarter (${PRICES.team.sprintsPerQuarter} sprints). Renews sprint by sprint.
+- MVP in 6 weeks: from discovery to the first production release, ${eur(PRICES.mvp.monthly)} a month.
+- Project-based: closed scope, fixed price agreed before starting, quote within 48 hours.
 
-## Pagine
+## Pages
 
-- [Home](${url('/')}): il modello in abbonamento, il confronto con le alternative e gli articoli: casi studio e release
-- [Prezzi](${url('/pricing/')}): piani Partner e Fractional Team, MVP, lavoro a progetto e domande frequenti su prezzi, pause e garanzia
-- [Home in inglese](${url('/en/')}) e [prezzi in inglese](${url('/en/pricing/')}): la stessa offerta in inglese
+- [Home](${url('/en/')}): the subscription model, the comparison with the alternatives, and the articles: case studies and releases
+- [Pricing](${url('/en/pricing/')}): Partner and Fractional Team plans, MVP, project-based work and FAQs on prices, pauses and the guarantee
+- Italian versions: [Home](${url('/')}) and [Prezzi](${url('/pricing/')})
 
-## Casi studio
-
-${caseStudies.map((cs) => `- [${cs.data.title}](${url(cs.href)}): ${cs.data.excerpt}`).join('\n')}
-
-### In inglese
+## Case studies
 
 ${caseStudiesEn.map((cs) => `- [${cs.data.title}](${url(cs.href)}): ${cs.data.excerpt}`).join('\n')}
 
+### Italian originals
+
+${caseStudiesIt.map((cs) => `- [${cs.data.title}](${url(cs.href)}): ${cs.data.excerpt}`).join('\n')}
+
 ## Showcase
 
-- [Showcase](${url('/showcase/')}): tutti gli articoli di ${SITE.founder}, dal più recente: release brevi e casi studio completi
-- [Feed RSS](${url('/rss.xml')}): gli stessi articoli in RSS 2.0
-${releases.map((r) => `- [${r.title}](${url(r.href)}): ${testoPiano(r.excerpt)}`).join('\n')}
-
-### In inglese
-
-- [Showcase in inglese](${url('/en/showcase/')}) e [feed RSS in inglese](${url('/en/rss.xml')})
+- [Showcase](${url('/en/showcase/')}): every article by ${SITE.founder}, most recent first: short releases and full case studies
+- [RSS feed](${url('/en/rss.xml')}): the same articles in RSS 2.0
 ${releasesEn.map((r) => `- [${r.title}](${url(r.href)}): ${testoPiano(r.excerpt)}`).join('\n')}
 
-## Contatti
+### Italian originals
 
-- [Prenota una call di 30 minuti](${SITE.calUrl})
-- [${SITE.founder} su LinkedIn](${SITE.linkedin})
+- [Showcase in Italian](${url('/showcase/')}) and [RSS feed in Italian](${url('/rss.xml')})
+${releasesIt.map((r) => `- [${r.title}](${url(r.href)}): ${testoPiano(r.excerpt)}`).join('\n')}
+
+## Contact
+
+- [Book a 30-minute call](${SITE.calUrl})
+- [${SITE.founder} on LinkedIn](${SITE.linkedin})
 
 ## Optional
 
-- [Termini di servizio](${url('/termini/')}): attivazione, pagamenti, pause, garanzia e proprietà del codice
+- [Terms of service, in Italian](${url('/termini/')}): activation, payments, pauses, guarantee and code ownership
 `;
 
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

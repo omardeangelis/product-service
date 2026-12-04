@@ -7,12 +7,17 @@ export const LANGS = ['it', 'en'] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'it';
 
-/** Codici BCP 47 per hreflang, `inLanguage` del JSON-LD e sitemap. */
+/** Codici BCP 47 della variante scritta: `inLanguage` del JSON-LD e `<language>` dei feed RSS. */
 export const LOCALE: Record<Lang, string> = { it: 'it-IT', en: 'en-GB' };
+/**
+ * Codici hreflang (HTML e sitemap): solo la lingua, senza paese. `en-GB` direbbe ai motori «inglese per il Regno
+ * Unito», mentre la versione inglese è per chiunque legga in inglese.
+ */
+export const HREFLANG: Record<Lang, string> = { it: 'it', en: 'en' };
 /** og:locale vuole il trattino basso. */
 export const OG_LOCALE: Record<Lang, string> = { it: 'it_IT', en: 'en_GB' };
 
-/** Percorso di una pagina nella lingua data: `path('en', '/pricing')` → `/en/pricing`. */
+/** Percorso di una pagina nella lingua data: `path('en', '/pricing/')` → `/en/pricing/`. */
 export function path(lang: Lang, p: string): string {
   const clean = p.startsWith('/') ? p : `/${p}`;
   if (lang === DEFAULT_LANG) return clean;

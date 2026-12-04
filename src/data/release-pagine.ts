@@ -44,7 +44,8 @@ export async function releasePaths(lang: Lang) {
   // hreflang: l'altra lingua solo se la release esiste anche lì
   const altra: Lang = lang === 'it' ? 'en' : 'it';
   const nellAltra = await releaseSlugs(altra);
-  return releases.map(({ entry, slug, href }) => {
+  // Una release scritta solo in inglese ha la pagina solo su /en/ (vedi getReleases).
+  return releases.filter((r) => r.pagina).map(({ entry, slug, href }) => {
     const piano = piani[slug] ?? null;
     const alternates: Partial<Record<Lang, string>> = nellAltra.has(slug)
       ? { [lang]: href, [altra]: altra === 'it' ? `/showcase/${slug}/` : `/en/showcase/${slug}/` }

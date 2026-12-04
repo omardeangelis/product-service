@@ -1,6 +1,8 @@
 ---
 title: "Beautiful UI: curare ogni stato dell'interfaccia"
 excerpt: "Sfruttare l'accelerazione data dall'AI per dedicare tempo a curare happy path, errori e stati intermedi, validando prototipi interattivi prima di scrivere codice."
+seo:
+  description: "Sfruttare l'accelerazione dell'AI per curare happy path, errori e stati intermedi, validando prototipi interattivi prima di scrivere codice."
 published: "2026-11-10"
 project: "SeVedemo"
 cover:
@@ -17,7 +19,7 @@ Un'interfaccia è più di un happy path e del semplice raggiungimento di un obie
 
 È la cura di ogni scenario: dal caricamento all'errore, dal completamento parziale alla ripresa. Vuol dire avere una soluzione chiara e una decisione presa per ogni schermata che l'utente si troverà davanti, anche quando è offline.
 
-In questo esempio mostriamo il flusso di revisione di un'[offerta di lavoro scritta da un assistente AI](/case-study/offerte-ai).
+In questo esempio mostriamo il flusso di revisione di un'[offerta di lavoro scritta da un assistente AI](/case-study/offerte-ai/).
 
 La soluzione implementata è una semplice floating bar che rende espliciti errori e campi mancanti e guida l'utente verso la prossima azione.
 

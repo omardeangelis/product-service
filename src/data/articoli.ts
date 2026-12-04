@@ -37,6 +37,8 @@ export const annoRif = (articoli: Articolo[]): number => Number(articoli[0].date
  * Le release di una lingua, con lo slug con cui stanno nell'indirizzo. In italiano le release originali (comprese
  * quelle scritte solo in inglese), in inglese le traduzioni e le release scritte solo in inglese. Una traduzione
  * deve puntare a una release italiana che esiste, o la build si ferma.
+ * Una release scritta solo in inglese ha una pagina sola, su /en/showcase/<slug>/: nell'elenco italiano compare
+ * con quel link (`pagina: false`), così lo stesso testo non vive su due indirizzi.
  */
 export async function getReleases(lingua: Lang = 'it') {
   const tutte = await getCollection('releases', ({ data }) => !data.draft);
@@ -50,13 +52,14 @@ export async function getReleases(lingua: Lang = 'it') {
     .filter((r) => (lingua === 'it' ? !r.data.translationOf : r.data.lang === lingua))
     .map((r) => {
       const slug = r.data.translationOf ?? r.id;
-      return { entry: r, slug, href: path(lingua, `/showcase/${slug}/`) };
+      const pagina = lingua === r.data.lang;
+      return { entry: r, slug, pagina, href: path(pagina ? lingua : r.data.lang, `/showcase/${slug}/`) };
     });
 }
 
-/** Slug delle release che esistono in quella lingua: servono agli hreflang della versione italiana. */
+/** Slug delle release con una pagina in quella lingua: servono agli hreflang dell'altra versione. */
 export async function releaseSlugs(lingua: Lang): Promise<Set<string>> {
-  return new Set((await getReleases(lingua)).map((r) => r.slug));
+  return new Set((await getReleases(lingua)).filter((r) => r.pagina).map((r) => r.slug));
 }
 
 /**

@@ -38,7 +38,7 @@ npm run preview   # anteprima della build
 | `src/content/case-studies/*.md` | I casi studio: tutto il contenuto è nel frontmatter, validato dallo schema in `src/content.config.ts`. Le traduzioni inglesi sono in `en/` |
 | `src/layouts/Base.astro` | Layout condiviso: head/SEO (Open Graph, JSON-LD), nav, footer, CTA flottante, scroll reveal |
 | `src/seo.ts` | Dati strutturati JSON-LD: studio, fondatore e sito su ogni pagina; le pagine aggiungono i propri nodi (es. `Article` nei casi studio, i piani con i prezzi in `/pricing`) |
-| `src/pages/llms.txt.ts` | Genera `/llms.txt` per i motori AI: chi è Spatalo, offerta e link ai casi studio pubblicati |
+| `src/pages/llms.txt.ts` | Genera `/llms.txt` per i motori AI, in inglese: chi è Spatalo, offerta e link alle pagine e agli articoli in inglese, poi agli originali italiani |
 | `public/og.png` | Anteprima social generica (1200×630) di tutte le pagine: logo, titolo della hero e claim, senza prezzi né date |
 | `public/robots.txt` | Tutto aperto ai crawler, con il link alla sitemap (generata in build da `@astrojs/sitemap`, senza le pagine `noindex`: `/benvenuto` e i prototipi su `/p/*`) |
 | `src/config.ts` | Link Cal, email, LinkedIn, prezzi, slot, garanzia e l'elenco dei prototipi per i clienti — un posto solo |
@@ -70,6 +70,7 @@ L'italiano è sulla radice, l'inglese su `/en/` (i18n di Astro in `astro.config.
 - **Tradurre un caso studio:** copia il file in `src/content/case-studies/en/` con lo stesso nome, traduci i valori (le chiavi YAML restano uguali) e aggiungi in cima `lang: en` e `translationOf: <slug italiano>`. La pagina nasce su `/en/case-study/<slug>/`, con hreflang, cambio lingua e voce in sitemap e `/llms.txt`.
 - **Tradurre una release:** stessa cosa in `src/content/releases/en/`: `lang: en`, `translationOf: <slug italiano>`, `caseStudy` resta lo slug italiano (il link va da solo alla traduzione del caso studio, se c'è). I link interni nel corpo puntano alle pagine `/en/`. La pagina nasce su `/en/showcase/<slug>/` con lo stesso banner dell'italiano.
 - **Una pagina nuova in due lingue:** scrivi la vista in `src/views/` con una prop `lang`, i testi in un dizionario di `src/i18n/`, e due file sottili in `src/pages/` e `src/pages/en/`. Passa `alternates` a `Base.astro` per avere hreflang e cambio lingua.
+- **Indirizzi:** ogni pagina ha lo slash finale (`/pricing/`, `/termini/`), anche nei link interni e negli `alternates`. In produzione `vercel.json` rimanda con un 308 gli indirizzi senza slash.
 - **La board del confronto:** ogni testo nuovo in `src/data/confronto.ts` vuole la sua voce in `EN`, altrimenti la build fallisce.
 
 ## Aggiungere una release
@@ -86,7 +87,8 @@ Le release sono le voci del log su `/showcase`, una per file in `src/content/rel
    - `metric` (facoltativo): `value` e `label`, il numero evidenziato nella scheda.
    - `caseStudy` (facoltativo): slug di un caso studio (es. `onboarding-saas`), collega la release al caso. Vietato in white label.
    - `draft` (facoltativo, default `false`): con `true` la release non compare.
-   - `lang` (facoltativo, default `it`): `en` per una release scritta solo in inglese. Compare in tutte e due le lingue; sulla pagina italiana titolo, testo breve, corpo e testo alternativo della copertina vengono marcati in inglese, così gli screen reader li leggono con la pronuncia giusta.
+   - `seo` (facoltativo): `title` (max 60 caratteri) e `description` (max 160) per i risultati di ricerca, quando titolo e testo breve sono più lunghi. Vale anche per i casi studio.
+   - `lang` (facoltativo, default `it`): `en` per una release scritta solo in inglese. Ha una pagina sola, su `/en/showcase/<slug>/`, e compare in tutte e due le lingue: la scheda dello showcase italiano porta lì ed è marcata in inglese, così gli screen reader la leggono con la pronuncia giusta.
    - Per la versione inglese di una release italiana vedi «Tradurre una release» in [Lingue](#lingue).
 3. Il corpo è Markdown di qualsiasi lunghezza. Un video va inserito come HTML grezzo, su righe separate: `<video controls playsinline preload="metadata" muted poster="…" src="…"></video>`. Il codice va tra backtick (o in un blocco recintato). Un `<` nel testo deve essere seguito da uno spazio, altrimenti Markdown lo legge come tag.
 4. Segnaposto: una release con la riga `# SEGNAPOSTO` nel frontmatter marca contenuto finto. Con quella riga la build di produzione (`VERCEL_ENV=production`) fallisce e ne elenca i file. Prima di pubblicarla, rimuovi la riga e sostituisci il testo.

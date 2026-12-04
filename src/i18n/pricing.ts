@@ -9,7 +9,9 @@ const g = GUARANTEE.days;
 
 export const PRICING = {
   it: {
-    title: 'Pricing',
+    // <title> e meta description della pagina (il «— Spatalo» lo aggiunge la vista)
+    title: 'Prezzi: Partner, Fractional Team e MVP',
+    description: `Partner da ${formatEuro(PRICES.partner.from, 'it')} € al mese, Fractional Team da ${formatEuro(PRICES.team.from, 'it')} € a sprint, MVP in 6 settimane. Prezzi fissi IVA esclusa, pause libere e garanzia sul primo mese.`,
     kicker: 'Pricing',
     h1: 'Due modi di lavorare, prezzi semplici.',
     sub: 'Nessun costo nascosto, nessun conteggio a ore. Scegli il formato che si adatta a come il tuo team vuole muoversi.',
@@ -80,7 +82,8 @@ export const PRICING = {
     },
   },
   en: {
-    title: 'Pricing',
+    title: 'Pricing: Partner, Fractional Team and MVP',
+    description: `Partner from €${formatEuro(PRICES.partner.from, 'en')} a month, Fractional Team from €${formatEuro(PRICES.team.from, 'en')} per sprint, MVP in 6 weeks. Fixed prices excluding VAT, pause anytime, first-month guarantee.`,
     kicker: 'Pricing',
     h1: 'Two ways to work, simple prices.',
     sub: 'No hidden costs, no hour counting. Choose the format that fits how your team wants to move.',

@@ -3,6 +3,9 @@ lang: en
 translationOf: onboarding-saas
 title: "The onboarding that fills itself: from 12.5% to 80% completion."
 excerpt: "An 11-step manual flow that only 12.5% of users finished. We replaced it with a profile synced from LinkedIn: Apify extracts the data, the user reviews and confirms, and now 80% complete onboarding in under 37 seconds."
+seo:
+  title: "The onboarding that fills itself: from 12.5% to 80%"
+  description: "An 11-step manual flow only 12.5% of users finished, replaced by a profile synced from LinkedIn: now 80% complete onboarding in under 37 seconds."
 tags: ["Real shipped code", "Talent platform · SaaS", "Onboarding & activation"]
 order: 1
 published: "2026-03-20"

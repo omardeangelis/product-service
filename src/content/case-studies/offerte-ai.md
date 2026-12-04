@@ -1,6 +1,9 @@
 ---
 title: "Automatizzare la creazione di un brief di progetto in 3 domande"
 excerpt: "Una chat interattiva dove l'AI ti intervista, interpreta e legge PDF, immagini, TXT e ti accompagna nella creazione dell'offerta: propone la tariffa di mercato e in 3 domande l'annuncio completo e pronto da pubblicare."
+seo:
+  title: "Automatizzare un brief di progetto in 3 domande"
+  description: "Una chat in cui l'AI ti intervista e legge PDF, immagini e testi: propone la tariffa di mercato e in 3 domande scrive l'annuncio pronto da pubblicare."
 tags: ["Real shipped code", "Talent platform · SaaS", "AI integration"]
 order: 2
 published: "2026-04-30"

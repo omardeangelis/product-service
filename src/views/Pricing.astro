@@ -15,11 +15,12 @@ interface Props {
 const { lang } = Astro.props;
 const t = PRICING[lang];
 const slotsFree = SLOTS.total - SLOTS.taken;
-const alternates = { it: path('it', '/pricing'), en: path('en', '/pricing') };
+const alternates = { it: path('it', '/pricing/'), en: path('en', '/pricing/') };
 ---
 
 <Base
   title={`${t.title} — ${SITE.name}`}
+  description={t.description}
   active="pricing"
   jsonLd={pricingGraph(Astro.site!, lang)}
   lang={lang}

@@ -7,7 +7,7 @@ import { Code } from 'astro:components';
 import MotionDemos from '../components/MotionDemos.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
-import { articleNode } from '../seo';
+import { articleImage, articleNode, pageTitle } from '../seo';
 import { type Lang, path } from '../i18n';
 import { CASE_STUDY } from '../i18n/case-study';
 import type { CasoStudio } from '../data/casi-studio';
@@ -32,15 +32,17 @@ const article = articleNode({
   url,
   headline: d.title.replace(/\.$/, ''),
   description: d.excerpt,
+  image: articleImage(Astro.site!, d.cover),
   published: d.published,
   updated: d.updated,
   lang,
+  alternates,
 });
 ---
 
 <Base
-  title={`${d.title.replace(/\.$/, '')} — ${SITE.name}`}
-  description={d.excerpt}
+  title={pageTitle(d.seo?.title ?? d.title.replace(/\.$/, ''))}
+  description={d.seo?.description ?? d.excerpt}
   nav="case-study"
   ogType="article"
   jsonLd={[article]}

@@ -1,6 +1,8 @@
 ---
 title: "CV e AI Report: meno lavoro manuale ed errori di anonimizzazione"
 excerpt: "Due nuovi strumenti su SeVedemo: <strong>fino a 20 CV anonimi in un click</strong> e il report di un'offerta con le candidature ordinate per compatibilità."
+seo:
+  title: "CV e AI Report: meno lavoro manuale e meno errori"
 published: "2026-11-17"
 project: "SeVedemo"
 cover:

@@ -64,3 +64,16 @@ Persone (da [[personas]]): **Founder o CTO di startup europea** (nuova, primaria
 **Gate**
 
 - **AC10.** `npm run build` passa.
+
+---
+
+## Modifiche dopo l'audit SEO/GEO (2026-12-04)
+
+Decise da Omar dopo l'audit della versione inglese. Valgono al posto delle parti indicate.
+
+- **AC2.** Gli hreflang usano solo la lingua: `it`, `en` e `x-default` (l'inglese), in HTML e in sitemap. `en-GB` resta in `og:locale`, nell'`inLanguage` del JSON-LD e nel `<language>` dei feed.
+- **AC4.** Anche la sitemap ha l'`x-default`, e gli articoli hanno il `lastmod`. `/llms.txt` è scritto in inglese ed elenca prima le pagine inglesi, poi gli originali italiani.
+- **AC5.** Una release scritta solo in inglese ha una pagina sola, su `/en/showcase/<slug>/`; nello showcase italiano compare con un link a quella pagina.
+- **Indirizzi.** Ogni pagina ha un indirizzo solo, con lo slash finale: canonical, hreflang, sitemap e link interni lo usano, e in produzione l'indirizzo senza slash rimanda con un 308.
+- **Metadati.** `/pricing/` ha title e meta description propri in ogni lingua. Casi studio e release possono avere `seo.title` (max 60) e `seo.description` (max 160) per i risultati di ricerca; il «— Spatalo» nel title compare quando ci sta nei 60 caratteri.
+- **Dati strutturati.** Ogni pagina ha un `WebPage` con la sua lingua; gli Article hanno immagine e `dateModified`, e l'originale e la traduzione si citano con `workTranslation` e `translationOfWork`. Studio e fondatore dichiarano `knowsLanguage`.

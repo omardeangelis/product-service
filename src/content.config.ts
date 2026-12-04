@@ -36,6 +36,15 @@ const media = z.discriminatedUnion('kind', [
   }),
 ]);
 
+// Title e meta description per i motori di ricerca, quando titolo e testo breve sono troppo lunghi per i risultati
+// (oltre ~60 e ~160 caratteri vengono tagliati). Senza, la pagina usa titolo e testo breve.
+const seo = z
+  .object({
+    title: z.string().max(60, { error: 'seo.title ha al massimo 60 caratteri' }).optional(),
+    description: z.string().max(160, { error: 'seo.description ha al massimo 160 caratteri' }).optional(),
+  })
+  .optional();
+
 // Video dimostrativo (file in public/), con didascalia sotto il player.
 const video = z.object({
   src: z.string(),
@@ -93,6 +102,7 @@ const caseStudies = defineCollection({
     .object({
     title: z.string(),
     excerpt: z.string(),
+    seo,
     tags: z.array(z.string()),
     order: z.number(),
     draft: z.boolean().default(false),
@@ -275,6 +285,7 @@ const releases = defineCollection({
       }),
       // Testo breve della scheda: ammette <strong>/<em> inline
       excerpt: z.string().min(1),
+      seo,
       published: isoDay,
       project: z.enum(PROJECTS),
       cover: media.optional(),
@@ -282,7 +293,8 @@ const releases = defineCollection({
       caseStudy: reference('case-studies').optional(),
       draft: z.boolean().default(false),
       // Lingua del testo (titolo, testo breve, corpo). Una release in inglese senza translationOf è scritta solo in
-      // inglese e compare in tutte e due le lingue; con translationOf è la traduzione di quella italiana e sta su /en/.
+      // inglese: compare negli elenchi di tutte e due le lingue, ma la sua pagina è solo su /en/showcase/<slug>/.
+      // Con translationOf è la traduzione di quella italiana e sta su /en/.
       lang: z.enum(['it', 'en']).default('it'),
       // Traduzioni (src/content/releases/en/<id>.md): id della release italiana. caseStudy resta l'id del caso
       // studio italiano: il link va alla sua traduzione quando c'è.

@@ -1,5 +1,5 @@
 import { GUARANTEE, PRICES, SITE } from './config';
-import { type Lang, LOCALE, path } from './i18n';
+import { type Lang, LANGS, LOCALE, path } from './i18n';
 import { UI } from './i18n/ui';
 
 /*
@@ -9,6 +9,12 @@ import { UI } from './i18n/ui';
  */
 
 export type LdNode = Record<string, unknown>;
+
+/** <title> di un articolo: con «— Spatalo» se ci sta nei ~60 caratteri che i risultati di ricerca mostrano, senza se no. */
+export function pageTitle(title: string): string {
+  const conMarchio = `${title} — ${SITE.name}`;
+  return conMarchio.length <= 60 ? conMarchio : title;
+}
 
 /** @id stabile di un nodo condiviso, es. `https://spatalo.tech/#founder`. */
 export const ldId = (site: URL, node: 'org' | 'founder' | 'website') => new URL(`/#${node}`, site).href;
@@ -26,6 +32,8 @@ export function sharedGraph(site: URL, lang: Lang = 'it'): LdNode[] {
       url: home,
       description,
       areaServed: 'Europe',
+      // Lingue in cui lo studio lavora e scrive: il sito, i casi studio e le release esistono in tutte e due.
+      knowsLanguage: LANGS.map((l) => LOCALE[l]),
       founder: { '@id': ldId(site, 'founder') },
     },
     {
@@ -34,6 +42,7 @@ export function sharedGraph(site: URL, lang: Lang = 'it'): LdNode[] {
       name: SITE.founder,
       jobTitle: 'Product Engineer',
       worksFor: { '@id': ldId(site, 'org') },
+      knowsLanguage: LANGS.map((l) => LOCALE[l]),
       // Il profilo LinkedIn è personale: identifica il fondatore, non lo studio.
       sameAs: [SITE.linkedin],
     },
@@ -153,37 +162,86 @@ if (ldJson([{ t: '</script><!--' }]).includes('<')) {
   throw new Error('ldJson: il serializzatore lascia passare `<`, che potrebbe chiudere il tag <script>.');
 }
 
-/** Un articolo (caso studio o release) come Article, citando per @id i nodi condivisi (autore, editore). */
+/** La pagina stessa, nella sua lingua: parte del sito, con l'Article (se c'è) come contenuto principale. */
+export function webPageNode({
+  site,
+  url,
+  name,
+  description,
+  lang,
+}: {
+  site: URL;
+  url: string;
+  name: string;
+  description: string;
+  lang: Lang;
+}): LdNode {
+  return {
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name,
+    description: description.replace(/<[^>]*>/g, ''),
+    inLanguage: LOCALE[lang],
+    isPartOf: { '@id': ldId(site, 'website') },
+  };
+}
+
+/** Immagine di un articolo per il JSON-LD: la copertina (o il poster del video); senza, l'anteprima social del sito. */
+export function articleImage(
+  site: URL,
+  cover?: { kind: 'img'; src: string } | { kind: 'video'; poster: string } | { kind: 'curve' },
+): string {
+  const src = cover?.kind === 'img' ? cover.src : cover?.kind === 'video' ? cover.poster : '/og.png';
+  return new URL(src, site).href;
+}
+
+/**
+ * Un articolo (caso studio o release) come Article, citando per @id i nodi condivisi (autore, editore).
+ * `alternates` sono i percorsi dello stesso articolo nelle due lingue (gli stessi degli hreflang): l'originale italiano
+ * punta alle traduzioni con `workTranslation`, la traduzione all'originale con `translationOfWork`.
+ */
 export function articleNode({
   site,
   url,
   headline,
   description,
+  image,
   published,
   updated,
   lang = 'it',
+  alternates = {},
 }: {
   site: URL;
   url: string;
   headline: string;
   description: string;
+  /** URL assoluto dell'immagine (articleImage) */
+  image: string;
   published?: string;
   updated?: string;
   /** lingua del testo dell'articolo */
   lang?: 'it' | 'en';
+  alternates?: Partial<Record<Lang, string>>;
 }): LdNode {
+  const articolo = (l: Lang) => ({ '@id': `${new URL(alternates[l]!, site).href}#article` });
+  const altre = LANGS.filter((l) => l !== lang && alternates[l]);
   return {
     '@type': 'Article',
     '@id': `${url}#article`,
     headline,
     // Niente markup nella descrizione: il testo arriva così com'è anche nei risultati di ricerca.
     description: description.replace(/<[^>]*>/g, ''),
+    image,
     url,
-    mainEntityOfPage: url,
+    mainEntityOfPage: { '@id': `${url}#webpage` },
     inLanguage: LOCALE[lang],
     author: { '@id': ldId(site, 'founder') },
     publisher: { '@id': ldId(site, 'org') },
     ...(published && { datePublished: published }),
-    ...(updated && { dateModified: updated }),
+    // Senza una data di modifica vale quella di pubblicazione: la sitemap ne prende il lastmod.
+    ...((updated ?? published) && { dateModified: updated ?? published }),
+    ...(lang === 'it' && altre.length > 0 && { workTranslation: altre.map(articolo) }),
+    ...(lang !== 'it' && alternates.it && { translationOfWork: articolo('it') }),
   };
 }
