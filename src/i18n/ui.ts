@@ -23,7 +23,7 @@ export const UI = {
     description:
       'A senior product engineer inside your team, at a fixed monthly price. First production deploy within {days} days or the first month is free. Pause anytime.',
     ogImageAlt: 'spatalo.tech — Building products that solve real problems. Product engineering on subscription.',
-    nav: { how: 'How it works', compare: 'Compare', showcase: 'Work', pricing: 'Pricing', cta: 'Book a call' },
+    nav: { how: 'How it works', compare: 'Compare', showcase: 'Showcase', pricing: 'Pricing', cta: 'Book a call' },
     backCases: '← All case studies',
     backArticles: '← All articles',
     footer: (name: string, founder: string) => `© 2026 ${name}, the product engineering studio founded by ${founder}`,

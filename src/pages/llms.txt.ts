@@ -16,6 +16,7 @@ export const GET: APIRoute = async ({ site }) => {
   const caseStudiesEn = await getCaseStudies('en');
   const descrizione = UI.it.description.replace('{days}', String(GUARANTEE.days));
   const releases = (await getArticles()).filter((a) => a.tag === 'release');
+  const releasesEn = (await getArticles('en')).filter((a) => a.tag === 'release' && a.href.startsWith('/en/'));
 
   const text = `# ${SITE.name}
 
@@ -59,6 +60,11 @@ ${caseStudiesEn.map((cs) => `- [${cs.data.title}](${url(cs.href)}): ${cs.data.ex
 - [Showcase](${url('/showcase/')}): tutti gli articoli di ${SITE.founder}, dal più recente: release brevi e casi studio completi
 - [Feed RSS](${url('/rss.xml')}): gli stessi articoli in RSS 2.0
 ${releases.map((r) => `- [${r.title}](${url(r.href)}): ${testoPiano(r.excerpt)}`).join('\n')}
+
+### In inglese
+
+- [Showcase in inglese](${url('/en/showcase/')}) e [feed RSS in inglese](${url('/en/rss.xml')})
+${releasesEn.map((r) => `- [${r.title}](${url(r.href)}): ${testoPiano(r.excerpt)}`).join('\n')}
 
 ## Contatti
 

@@ -3,7 +3,7 @@
  * Solo lato server (build). I testi e le date condivise col browser stanno in articoli-testi.ts.
  */
 import { getCollection } from 'astro:content';
-import type { Lang } from '../i18n';
+import { path, type Lang } from '../i18n';
 import { getCaseStudies } from './casi-studio';
 import type { Tag } from './articoli-testi';
 
@@ -23,7 +23,7 @@ export type Articolo = {
   cover?: ArticoloCover;
   href: string;
   caseStudy?: { href: string; title: string };
-  /** Lingua del testo dell'articolo; la pagina intorno resta in italiano */
+  /** Lingua del testo dell'articolo, che può non essere quella della pagina intorno */
   lang: 'it' | 'en';
 };
 
@@ -34,14 +34,41 @@ export const langAttr = (a: Pick<Articolo, 'lang'>, pagina: Lang = 'it') => (a.l
 export const annoRif = (articoli: Articolo[]): number => Number(articoli[0].date.slice(0, 4));
 
 /**
- * Gli articoli di una lingua: in italiano tutti i casi studio italiani e tutte le release (alcune scritte in inglese);
- * in inglese le traduzioni dei casi studio e le sole release scritte in inglese.
+ * Le release di una lingua, con lo slug con cui stanno nell'indirizzo. In italiano le release originali (comprese
+ * quelle scritte solo in inglese), in inglese le traduzioni e le release scritte solo in inglese. Una traduzione
+ * deve puntare a una release italiana che esiste, o la build si ferma.
+ */
+export async function getReleases(lingua: Lang = 'it') {
+  const tutte = await getCollection('releases', ({ data }) => !data.draft);
+  for (const r of tutte) {
+    const orig = r.data.translationOf;
+    if (orig && !tutte.some((o) => o.id === orig && !o.data.translationOf)) {
+      throw new Error(`src/content/releases/${r.id}.md: translationOf "${orig}" non esiste tra le release italiane`);
+    }
+  }
+  return tutte
+    .filter((r) => (lingua === 'it' ? !r.data.translationOf : r.data.lang === lingua))
+    .map((r) => {
+      const slug = r.data.translationOf ?? r.id;
+      return { entry: r, slug, href: path(lingua, `/showcase/${slug}/`) };
+    });
+}
+
+/** Slug delle release che esistono in quella lingua: servono agli hreflang della versione italiana. */
+export async function releaseSlugs(lingua: Lang): Promise<Set<string>> {
+  return new Set((await getReleases(lingua)).map((r) => r.slug));
+}
+
+/**
+ * Gli articoli di una lingua: in italiano tutti i casi studio italiani e tutte le release originali (alcune scritte
+ * in inglese); in inglese le traduzioni dei casi studio e delle release, più le release scritte solo in inglese.
  */
 export async function getArticles(lingua: Lang = 'it'): Promise<Articolo[]> {
   const tuttiICasi = await getCollection('case-studies', ({ data }) => data.lang === 'it');
-  const releases = await getCollection('releases');
+  const casiNellaLingua = await getCaseStudies(lingua);
+  const releases = await getReleases(lingua);
 
-  const casi: Articolo[] = (await getCaseStudies(lingua)).map((c) => ({
+  const casi: Articolo[] = casiNellaLingua.map((c) => ({
     id: c.slug,
     tag: 'caso-studio',
     title: c.data.home.title,
@@ -54,14 +81,12 @@ export async function getArticles(lingua: Lang = 'it'): Promise<Articolo[]> {
     lang: c.data.lang,
   }));
 
-  const uscite: Articolo[] = releases
-    .filter((r) => !r.data.draft && (lingua === 'it' || r.data.lang === lingua))
-    .map((r) => {
+  const uscite: Articolo[] = releases.map(({ entry: r, slug: id, href }) => {
       if (!r.body || !r.body.trim()) {
         throw new Error(`src/content/releases/${r.id}.md: il corpo dell'articolo è obbligatorio, ma è vuoto`);
       }
       const art: Articolo = {
-        id: r.id,
+        id,
         tag: 'release',
         title: r.data.title,
         date: r.data.published,
@@ -69,7 +94,7 @@ export async function getArticles(lingua: Lang = 'it'): Promise<Articolo[]> {
         excerpt: r.data.excerpt,
         metric: r.data.metric,
         cover: r.data.cover,
-        href: `/showcase/${r.id}/`,
+        href,
         lang: r.data.lang,
       };
       const rif = r.data.caseStudy;
@@ -80,7 +105,10 @@ export async function getArticles(lingua: Lang = 'it'): Promise<Articolo[]> {
         if (!caso) {
           throw new Error(`src/content/releases/${r.id}.md: caseStudy "${slug}" non esiste tra i casi studio`);
         }
-        if (!caso.data.draft) art.caseStudy = { href: `/case-study/${slug}/`, title: caso.data.title };
+        // il caso studio nella lingua della pagina, se tradotto; altrimenti l'italiano
+        const tradotto = casiNellaLingua.find((c) => c.slug === slug);
+        if (tradotto) art.caseStudy = { href: tradotto.href, title: tradotto.data.title };
+        else if (!caso.data.draft) art.caseStudy = { href: `/case-study/${slug}/`, title: caso.data.title };
       }
       return art;
     });

@@ -13,13 +13,10 @@ import Scheda from './showcase/Scheda.astro';
 import Filtri from './showcase/Filtri.astro';
 import Feed from './showcase/Feed.astro';
 import { getArticles, annoRif } from '../data/articoli';
-import { ctaLabel, dayMonth, monthOf } from '../data/articoli-testi';
+import { ctaLabel, dayMonth, monthOf, showcasePath } from '../data/articoli-testi';
 import type { Lang } from '../i18n';
 
-/*
- * In inglese (/en/) la sezione mostra solo gli articoli scritti in inglese, senza filtri, feed e date relative:
- * il log completo su /showcase/ resta in italiano e il link lo dice.
- */
+/* In inglese (/en/) la sezione mostra gli articoli tradotti e porta a /en/showcase/. */
 interface Props {
   lang?: Lang;
   /** numero della sezione nella home */
@@ -33,13 +30,14 @@ const articoli = await getArticles(lang);
 const anno = annoRif(articoli);
 const n = articoli.length;
 const piuRecente = articoli[0].date;
-const daMese = monthOf(articoli[n - 1].date);
+const daMese = monthOf(articoli[n - 1].date, lang);
 
 const primi = (tag?: string) => articoli.filter((a) => !tag || a.tag === tag).slice(0, LIMITE);
 const visibili = new Set(primi().map((a) => a.id));
 const unione = new Set([...visibili, ...primi('caso-studio').map((a) => a.id), ...primi('release').map((a) => a.id)]);
 const schede = articoli.filter((a) => unione.has(a.id));
-const etichetta = ctaLabel('all', n);
+const etichetta = ctaLabel('all', n, lang);
+const tutti = showcasePath(lang);
 ---
 
 <section class="showcase" id="shipped" data-showcase-home data-lang={lang}>
@@ -49,7 +47,10 @@ const etichetta = ctaLabel('all', n);
       <h2 lang={en ? undefined : 'en'}>Code is cheap. Show me production.</h2>
       {
         en ? (
-          <p class="lead">What we actually shipped to production: real features, measured before and after.</p>
+          <p class="lead">
+            What I’ve actually shipped to production: individual features, case studies of large projects and personal
+            research I keep pursuing.
+          </p>
         ) : (
           <p class="lead">
             Cosa ho portato davvero in produzione: singole feature, casi studio di grandi progetti e ricerche personali
@@ -58,7 +59,11 @@ const etichetta = ctaLabel('all', n);
         )
       }
       {
-        !en && (
+        en ? (
+          <p class="sh-stat">
+            <b>{n} articles since {daMese}</b> · last published <time datetime={piuRecente} data-rel-riga>on {dayMonth(piuRecente, anno, 'en')}</time>
+          </p>
+        ) : (
           <p class="sh-stat">
             <b>{n} articoli da {daMese}</b> · l'ultimo <time datetime={piuRecente} data-rel-riga>il {dayMonth(piuRecente, anno)}</time>
           </p>
@@ -66,20 +71,20 @@ const etichetta = ctaLabel('all', n);
       }
     </div>
     <div class="sh-tools">
-      {!en && <Filtri articoli={articoli} />}
+      <Filtri articoli={articoli} lang={lang} />
       {/* frecce della fila: solo con JS e con un puntatore fine (src/scripts/fila.ts) */}
       <div class="sc-arrows" data-arrows>
-        <button type="button" class="sc-arrow solo-js" data-fila-prev aria-label={en ? 'More recent' : 'Articoli più recenti'} aria-disabled="true" hidden>
+        <button type="button" class="sc-arrow solo-js" data-fila-prev aria-label={en ? 'More recent articles' : 'Articoli più recenti'} aria-disabled="true" hidden>
           <span aria-hidden="true">←</span>
         </button>
-        <button type="button" class="sc-arrow solo-js" data-fila-next aria-label={en ? 'Older' : 'Articoli meno recenti'} hidden>
+        <button type="button" class="sc-arrow solo-js" data-fila-next aria-label={en ? 'Older articles' : 'Articoli meno recenti'} hidden>
           <span aria-hidden="true">→</span>
         </button>
       </div>
     </div>
   </div>
 
-  <ol class="sc-strip" aria-label={en ? 'Latest work' : 'Ultimi articoli'}>
+  <ol class="sc-strip" aria-label={en ? 'Latest articles' : 'Ultimi articoli'}>
     {
       schede.map((a) => (
         <li data-tag={a.tag} hidden={!visibili.has(a.id)}>
@@ -88,18 +93,18 @@ const etichetta = ctaLabel('all', n);
       ))
     }
     <li class="sc-strip-fine" aria-hidden="true">
-      <a class="sc-card sc-all" href="/showcase/" tabindex="-1" data-cta>
-        <b data-cta-label>{en ? 'Full log, in Italian' : etichetta}</b> <span>→</span>
+      <a class="sc-card sc-all" href={tutti} tabindex="-1" data-cta>
+        <b data-cta-label>{etichetta}</b> <span>→</span>
       </a>
     </li>
   </ol>
 
   <div class="wrap">
     <div class="hf">
-      <a class="hf-all" href="/showcase/" data-cta hreflang={en ? 'it' : undefined}>
-        <span data-cta-label>{en ? 'Full log, in Italian' : etichetta}</span> <span aria-hidden="true">→</span>
+      <a class="hf-all" href={tutti} data-cta>
+        <span data-cta-label>{etichetta}</span> <span aria-hidden="true">→</span>
       </a>
-      {!en && <Feed />}
+      <Feed lang={lang} />
     </div>
   </div>
 </section>
@@ -143,9 +148,7 @@ const etichetta = ctaLabel('all', n);
     };
 
     const fila = bindFila(section, { onFermo: salva });
-    // in inglese niente filtri, feed né date relative (in italiano): solo la fila
-    const soloFila = section.dataset.lang === 'en';
-    const tags = soloFila ? null : bindTags(section, {
+    const tags = bindTags(section, {
       limit: 8,
       onChange: (tag, { iniziale, shown }) => {
         tagCorrente = tag;
@@ -161,23 +164,19 @@ const etichetta = ctaLabel('all', n);
       },
     });
 
-    if (soloFila) fila.reset();
-
     const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
     const salvato = history.state?.fila as { tag?: unknown; left?: unknown } | undefined;
     if (nav?.type === 'back_forward' && salvato) {
       // filtro di prima senza animazione né annuncio; la posizione dopo il reset (il suo rAF gira prima di questo)
-      tags?.apply(typeof salvato.tag === 'string' && isTag(salvato.tag) ? salvato.tag : 'all', { iniziale: true });
+      tags.apply(typeof salvato.tag === 'string' && isTag(salvato.tag) ? salvato.tag : 'all', { iniziale: true });
       const left = Number(salvato.left) || 0;
       requestAnimationFrame(() => {
         fila.ripristina(left);
         salva();
       });
     }
-    if (!soloFila) {
-      bindFeed(section);
-      aggiornaDate(section);
-    }
+    bindFeed(section);
+    aggiornaDate(section);
     tieniVisibile(section);
   }
 </script>

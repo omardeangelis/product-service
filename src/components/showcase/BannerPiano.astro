@@ -2,28 +2,37 @@
 /*
  * Banner intermedio delle release: una striscia con punto verde, testo e «Prenota →» verso Cal, al massimo uno
  * per articolo. Due testi (Partner o Team); la scelta e la posizione vivono in src/data/cta-articoli.ts e in
- * src/pages/showcase/[slug].astro. Entrata armata (sale e si dissolve; con reduced motion solo dissolvenza). Il testo è sempre italiano: `lang` si passa solo se l'articolo non lo è.
+ * src/pages/showcase/[slug].astro. Entrata armata (sale e si dissolve; con reduced motion solo dissolvenza). Il testo è nella lingua della pagina (`lingua`); `lang` si passa solo se l'articolo intorno è in un'altra lingua.
  */
 import { PRICES, SITE, formatEuro } from '../../config';
+import type { Lang } from '../../i18n';
 
 interface Props {
   piano: 'partner' | 'team';
   lang?: string;
+  lingua?: Lang;
 }
 
-const { piano, lang } = Astro.props;
+const { piano, lang, lingua = 'it' } = Astro.props;
+const en = lingua === 'en';
 ---
 
-<aside class="cta-strip" aria-label={piano === 'partner' ? 'Piano Partner' : 'Piano Team'} lang={lang}>
+<aside class="cta-strip" aria-label={en ? (piano === 'partner' ? 'Partner plan' : 'Fractional Team plan') : piano === 'partner' ? 'Piano Partner' : 'Piano Team'} lang={lang}>
   <span class="dot" aria-hidden="true"></span>
   {
-    piano === 'partner' ? (
+    en ? (
+      piano === 'partner' ? (
+        <p><b>From €{formatEuro(PRICES.partner.from, 'en')} a month.</b> Pause and cancel anytime, the code is yours from day one.</p>
+      ) : (
+        <p><b>A senior team at €{formatEuro(PRICES.team.sprint, 'en')} per sprint:</b> build faster than your competitors, validate one sprint at a time.</p>
+      )
+    ) : piano === 'partner' ? (
       <p><b>Da {formatEuro(PRICES.partner.from)} € al mese.</b> Pausa e disdetta libere, il codice è tuo dal primo giorno.</p>
     ) : (
       <p><b>Un team di senior a {formatEuro(PRICES.team.sprint)} € per sprint:</b> costruisci più veloce dei tuoi competitor, valida uno sprint per volta.</p>
     )
   }
-  <a class="cta-go" href={SITE.calUrl} target="_blank" rel="noopener">Prenota&nbsp;→</a>
+  <a class="cta-go" href={SITE.calUrl} target="_blank" rel="noopener">{en ? 'Book' : 'Prenota'}&nbsp;→</a>
 </aside>
 
 <style>

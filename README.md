@@ -64,10 +64,11 @@ npm run preview   # anteprima della build
 
 ## Lingue
 
-L'italiano è sulla radice, l'inglese su `/en/` (i18n di Astro in `astro.config.mjs`). Home, prezzi e i casi studio tradotti esistono in entrambe le lingue; showcase, release, termini e `/benvenuto` solo in italiano.
+L'italiano è sulla radice, l'inglese su `/en/` (i18n di Astro in `astro.config.mjs`). Home, prezzi, showcase (`/en/showcase/`, con feed `/en/rss.xml`), casi studio e release tradotti esistono in entrambe le lingue; termini e `/benvenuto` solo in italiano. Le immagini dentro casi studio e release sono le stesse dell'italiano.
 
 - **Cambiare un testo:** home, prezzi, layout e etichette dei casi studio stanno nei dizionari di `src/i18n/`, una voce `it` e una `en`. Le stringhe con `<br />`, `<em>` o `<strong>` sono rese come HTML.
 - **Tradurre un caso studio:** copia il file in `src/content/case-studies/en/` con lo stesso nome, traduci i valori (le chiavi YAML restano uguali) e aggiungi in cima `lang: en` e `translationOf: <slug italiano>`. La pagina nasce su `/en/case-study/<slug>/`, con hreflang, cambio lingua e voce in sitemap e `/llms.txt`.
+- **Tradurre una release:** stessa cosa in `src/content/releases/en/`: `lang: en`, `translationOf: <slug italiano>`, `caseStudy` resta lo slug italiano (il link va da solo alla traduzione del caso studio, se c'è). I link interni nel corpo puntano alle pagine `/en/`. La pagina nasce su `/en/showcase/<slug>/` con lo stesso banner dell'italiano.
 - **Una pagina nuova in due lingue:** scrivi la vista in `src/views/` con una prop `lang`, i testi in un dizionario di `src/i18n/`, e due file sottili in `src/pages/` e `src/pages/en/`. Passa `alternates` a `Base.astro` per avere hreflang e cambio lingua.
 - **La board del confronto:** ogni testo nuovo in `src/data/confronto.ts` vuole la sua voce in `EN`, altrimenti la build fallisce.
 
@@ -85,7 +86,8 @@ Le release sono le voci del log su `/showcase`, una per file in `src/content/rel
    - `metric` (facoltativo): `value` e `label`, il numero evidenziato nella scheda.
    - `caseStudy` (facoltativo): slug di un caso studio (es. `onboarding-saas`), collega la release al caso. Vietato in white label.
    - `draft` (facoltativo, default `false`): con `true` la release non compare.
-   - `lang` (facoltativo, default `it`): `en` per una release scritta in inglese. Titolo, testo breve, corpo e testo alternativo della copertina vengono marcati in inglese, così gli screen reader li leggono con la pronuncia giusta; il resto della pagina resta in italiano.
+   - `lang` (facoltativo, default `it`): `en` per una release scritta solo in inglese. Compare in tutte e due le lingue; sulla pagina italiana titolo, testo breve, corpo e testo alternativo della copertina vengono marcati in inglese, così gli screen reader li leggono con la pronuncia giusta.
+   - Per la versione inglese di una release italiana vedi «Tradurre una release» in [Lingue](#lingue).
 3. Il corpo è Markdown di qualsiasi lunghezza. Un video va inserito come HTML grezzo, su righe separate: `<video controls playsinline preload="metadata" muted poster="…" src="…"></video>`. Il codice va tra backtick (o in un blocco recintato). Un `<` nel testo deve essere seguito da uno spazio, altrimenti Markdown lo legge come tag.
 4. Segnaposto: una release con la riga `# SEGNAPOSTO` nel frontmatter marca contenuto finto. Con quella riga la build di produzione (`VERCEL_ENV=production`) fallisce e ne elenca i file. Prima di pubblicarla, rimuovi la riga e sostituisci il testo.
 

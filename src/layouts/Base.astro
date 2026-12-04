@@ -76,7 +76,7 @@ const home = path(lang, '/');
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — Showcase`} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — Showcase`} href={path(lang, '/rss.xml')} />
     <script is:inline type="application/ld+json" set:html={structuredData} />
   </head>
   <body>
@@ -85,14 +85,14 @@ const home = path(lang, '/');
         <a class="logo" href={home}>spatalo<span>.</span>tech</a>
         {
           nav === 'case-study' ? (
-            <a class="back" href={lang === 'it' ? '/showcase/?tag=caso-studio' : '/en/#shipped'}>{t.backCases}</a>
+            <a class="back" href={path(lang, '/showcase/?tag=caso-studio')}>{t.backCases}</a>
           ) : nav === 'article' ? (
-            <a class="back" href="/showcase/" data-back-showcase>{t.backArticles}</a>
+            <a class="back" href={path(lang, '/showcase/')} data-back-showcase>{t.backArticles}</a>
           ) : nav === 'minimal' ? null : (
             <div class="nav-links">
               <a href={`${home}#modello`}>{t.nav.how}</a>
               <a href={`${home}#confronto`}>{t.nav.compare}</a>
-              <a href={lang === 'it' ? '/showcase/' : '/en/#shipped'} class:list={[{ 'active-link': active === 'showcase' }]} aria-current={active === 'showcase' ? 'page' : undefined}>{t.nav.showcase}</a>
+              <a href={path(lang, '/showcase/')} class:list={[{ 'active-link': active === 'showcase' }]} aria-current={active === 'showcase' ? 'page' : undefined}>{t.nav.showcase}</a>
               <a href={path(lang, '/pricing')} class:list={[{ 'active-link': active === 'pricing' }]} aria-current={active === 'pricing' ? 'page' : undefined}>{t.nav.pricing}</a>
               {other && <a class="lang-switch" href={alternates[other]} hreflang={LOCALE[other]} lang={other} title={t.langSwitch.title}>{t.langSwitch.label}</a>}
               <a class="btn btn-primary" href={SITE.calUrl} target="_blank" rel="noopener">{t.nav.cta}</a>
@@ -148,7 +148,7 @@ const home = path(lang, '/');
           let daShowcase = false;
           try {
             const ref = new URL(document.referrer);
-            daShowcase = ref.origin === location.origin && ref.pathname === '/showcase/';
+            daShowcase = ref.origin === location.origin && ref.pathname === back.pathname;
           } catch {}
           if (daShowcase && history.length > 1) {
             e.preventDefault();

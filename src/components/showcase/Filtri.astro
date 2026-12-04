@@ -3,18 +3,20 @@
  * I filtri per tipo. Senza JS non si vedono (`hidden`): nessun controllo che non fa niente. Lo script li rivela
  * togliendo `hidden` prima del primo paint. Un chip con zero articoli non si rende.
  */
-import { TAGS } from '../../data/articoli-testi';
+import { tagsIn } from '../../data/articoli-testi';
+import type { Lang } from '../../i18n';
 import type { Articolo } from '../../data/articoli';
 
 interface Props {
   articoli: Articolo[];
+  lang?: Lang;
 }
-const { articoli } = Astro.props;
+const { articoli, lang = 'it' } = Astro.props;
 const conteggio = (id: string) => (id === 'all' ? articoli.length : articoli.filter((a) => a.tag === id).length);
-const chips = TAGS.map((t) => ({ ...t, n: conteggio(t.id) })).filter((t) => t.n > 0);
+const chips = tagsIn(lang).map((t) => ({ ...t, n: conteggio(t.id) })).filter((t) => t.n > 0);
 ---
 
-<div class="sc-chips solo-js" role="group" aria-label="Filtra per tipo" hidden>
+<div class="sc-chips solo-js" role="group" aria-label={lang === 'en' ? 'Filter by type' : 'Filtra per tipo'} hidden>
   {
     chips.map((t) => (
       <button type="button" class="chip" data-filter={t.id} data-total={t.n} aria-pressed={t.id === 'all' ? 'true' : 'false'}>

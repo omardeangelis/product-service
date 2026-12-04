@@ -281,8 +281,16 @@ const releases = defineCollection({
       metric: z.object({ value: z.string(), label: z.string() }).optional(),
       caseStudy: reference('case-studies').optional(),
       draft: z.boolean().default(false),
-      // Lingua del testo (titolo, testo breve, corpo): il resto del sito è in italiano
+      // Lingua del testo (titolo, testo breve, corpo). Una release in inglese senza translationOf è scritta solo in
+      // inglese e compare in tutte e due le lingue; con translationOf è la traduzione di quella italiana e sta su /en/.
       lang: z.enum(['it', 'en']).default('it'),
+      // Traduzioni (src/content/releases/en/<id>.md): id della release italiana. caseStudy resta l'id del caso
+      // studio italiano: il link va alla sua traduzione quando c'è.
+      translationOf: z.string().optional(),
+    })
+    .refine((d) => !(d.translationOf && d.lang === 'it'), {
+      error: 'translationOf vale solo per una traduzione: serve anche lang: en',
+      path: ['translationOf'],
     })
     .refine((d) => !(d.project === 'Cliente in white label' && d.caseStudy), {
       error:

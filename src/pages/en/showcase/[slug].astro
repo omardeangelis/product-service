@@ -1,0 +1,8 @@
+---
+import Release from '../../../views/Release.astro';
+import { releasePaths } from '../../../data/release-pagine';
+
+export const getStaticPaths = () => releasePaths('en');
+---
+
+<Release {...Astro.props} />
