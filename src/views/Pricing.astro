@@ -160,6 +160,8 @@ const alternates = { it: path('it', '/pricing'), en: path('en', '/pricing') };
 </Base>
 
 <style>
+  /* I testi arrivano dai dizionari con set:html: gli elementi inline al loro interno (em, strong) non hanno
+     l'attributo di scope di Astro, quindi i selettori che li colpiscono usano :global(). */
   /* ---------- hero ---------- */
   header.hero{padding:88px 0 56px;text-align:center}
   .hero .kicker{
@@ -207,14 +209,14 @@ const alternates = { it: path('it', '/pricing'), en: path('en', '/pricing') };
     display:flex;align-items:center;justify-content:center;
     font-size:11px;font-weight:700;margin-top:2.5px;
   }
-  .plan li strong{font-weight:650}
+  .plan li :global(strong){font-weight:650}
   .plan .cta-row{margin-top:auto}
   .plan .cta-row .btn{width:100%;text-align:center}
   .plan .guarantee{
     margin-top:14px;font-size:13px;color:var(--muted);text-align:center;
     display:flex;gap:7px;justify-content:center;align-items:flex-start;
   }
-  .plan .guarantee strong{color:var(--ink);font-weight:650}
+  .plan .guarantee :global(strong){color:var(--ink);font-weight:650}
 
   /* team roster chips */
   .roster{display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap}
