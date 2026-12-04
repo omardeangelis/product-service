@@ -5,9 +5,62 @@
  * una demo live con gli scenari separati: il visitatore clicca "prima" e poi
  * "dopo" e sente la differenza. Curve e durate replicano i valori di produzione.
  */
+import type { Lang } from '../i18n';
+
 type DemoKind = 'press' | 'origin' | 'easing' | 'exit' | 'sidebar';
 
+/* Etichette fisse delle demo. I testi dei confronti arrivano dal frontmatter del caso studio. */
+const UI = {
+  it: {
+    curveLabel: 'Curva di easing',
+    replayCurve: '▶ rivedi la curva',
+    before: 'Prima',
+    after: 'Dopo',
+    pressBefore: 'Prima · nessuna reazione',
+    pressAfter: 'Dopo · scale 0.97',
+    pressCta: 'Invia candidatura',
+    hold: 'tieni premuto',
+    originBefore: 'Prima · dal centro',
+    originAfter: 'Dopo · dal trigger',
+    play: 'clicca per riprodurre',
+    replay: 'clicca per rivedere',
+    open: 'clicca per aprire',
+    close: 'clicca per chiudere',
+    easingBefore: 'Prima · ease-in-out',
+    easingAfter: 'Dopo · ease-drawer',
+    exitBefore: 'Prima · sparisce',
+    exitAfter: 'Dopo · scivola via',
+    workspace: 'Area di lavoro',
+    applications: 'Candidature',
+    sidebarBody: 'Il contenuto segue il bordo della barra, senza varchi né sovrapposizioni.',
+  },
+  en: {
+    curveLabel: 'Easing curve',
+    replayCurve: '▶ replay the curve',
+    before: 'Before',
+    after: 'After',
+    pressBefore: 'Before · no reaction',
+    pressAfter: 'After · scale 0.97',
+    pressCta: 'Submit application',
+    hold: 'press and hold',
+    originBefore: 'Before · from the centre',
+    originAfter: 'After · from the trigger',
+    play: 'click to play',
+    replay: 'click to replay',
+    open: 'click to open',
+    close: 'click to close',
+    easingBefore: 'Before · ease-in-out',
+    easingAfter: 'After · ease-drawer',
+    exitBefore: 'Before · vanishes',
+    exitAfter: 'After · slides away',
+    workspace: 'Workspace',
+    applications: 'Applications',
+    sidebarBody: 'The content follows the edge of the bar, with no gaps or overlaps.',
+  },
+} satisfies Record<Lang, unknown>;
+
 interface Props {
+  lang?: Lang;
   motion: {
     curve?: { value: string; caption: string };
     items: {
@@ -23,14 +76,15 @@ interface Props {
   };
 }
 
-const { motion } = Astro.props;
+const { motion, lang = 'it' } = Astro.props;
+const t = UI[lang];
 ---
 
-<div class="mdemos">
+<div class="mdemos" data-hint-replay={t.replay} data-hint-open={t.open} data-hint-close={t.close}>
   {
     motion.curve && (
       <div class="m-curve reveal">
-        <svg width="120" height="120" viewBox="0 0 120 120" aria-label="Curva di easing">
+        <svg width="120" height="120" viewBox="0 0 120 120" aria-label={t.curveLabel}>
           <g transform="translate(10,10)">
             <rect x="0" y="0" width="100" height="100" fill="none" class="frame" />
             <line class="grid-line" x1="25" y1="0" x2="25" y2="100" />
@@ -47,7 +101,7 @@ const { motion } = Astro.props;
         <div class="m-curve-meta">
           <span class="k">{motion.curve.value}</span>
           <span class="v">{motion.curve.caption}</span>
-          <button class="m-replay" type="button">▶ rivedi la curva</button>
+          <button class="m-replay" type="button">{t.replayCurve}</button>
         </div>
       </div>
     )
@@ -61,11 +115,11 @@ const { motion } = Astro.props;
           <h3>{item.title}</h3>
           <div class="m-ba">
             <div class="m-side is-before">
-              <span class="m-tag">Prima</span>
+              <span class="m-tag">{t.before}</span>
               <p set:html={item.before} />
             </div>
             <div class="m-side is-after">
-              <span class="m-tag">Dopo</span>
+              <span class="m-tag">{t.after}</span>
               <p set:html={item.after} />
             </div>
           </div>
@@ -80,18 +134,18 @@ const { motion } = Astro.props;
               {item.demo === 'press' && (
                 <div class="m-pair">
                   <div class="m-press-stage">
-                    <span class="m-cap">Prima · nessuna reazione</span>
+                    <span class="m-cap">{t.pressBefore}</span>
                     <button class="m-cta flat" type="button">
-                      Invia candidatura
+                      {t.pressCta}
                     </button>
-                    <span class="m-static-hint">tieni premuto</span>
+                    <span class="m-static-hint">{t.hold}</span>
                   </div>
                   <div class="m-press-stage is-after-stage">
-                    <span class="m-cap">Dopo · scale 0.97</span>
+                    <span class="m-cap">{t.pressAfter}</span>
                     <button class="m-cta pressy" type="button">
-                      Invia candidatura
+                      {t.pressCta}
                     </button>
-                    <span class="m-static-hint">tieni premuto</span>
+                    <span class="m-static-hint">{t.hold}</span>
                   </div>
                 </div>
               )}
@@ -99,24 +153,24 @@ const { motion } = Astro.props;
               {item.demo === 'origin' && (
                 <div class="m-pair">
                   <button class="m-scen m-screen" type="button">
-                    <span class="m-cap">Prima · dal centro</span>
+                    <span class="m-cap">{t.originBefore}</span>
                     <span class="m-dot dot-center" />
                     <span class="m-pop pop-center">
                       <span class="ln" style="top:14px;width:60px" />
                       <span class="ln" style="top:28px;width:44px" />
                       <span class="ln" style="top:42px;width:52px" />
                     </span>
-                    <span class="m-hint">clicca per riprodurre</span>
+                    <span class="m-hint">{t.play}</span>
                   </button>
                   <button class="m-scen m-screen is-after-scen" type="button">
-                    <span class="m-cap">Dopo · dal trigger</span>
+                    <span class="m-cap">{t.originAfter}</span>
                     <span class="m-dot dot-origin" />
                     <span class="m-pop pop-origin">
                       <span class="ln" style="top:14px;width:60px" />
                       <span class="ln" style="top:28px;width:44px" />
                       <span class="ln" style="top:42px;width:52px" />
                     </span>
-                    <span class="m-hint">clicca per riprodurre</span>
+                    <span class="m-hint">{t.play}</span>
                   </button>
                 </div>
               )}
@@ -124,22 +178,22 @@ const { motion } = Astro.props;
               {item.demo === 'easing' && (
                 <div class="m-pair">
                   <button class="m-scen m-stage" type="button">
-                    <span class="m-cap">Prima · ease-in-out</span>
+                    <span class="m-cap">{t.easingBefore}</span>
                     <span class="m-panel ease-default">
                       <span />
                       <span />
                       <span />
                     </span>
-                    <span class="m-hint">clicca per aprire</span>
+                    <span class="m-hint">{t.open}</span>
                   </button>
                   <button class="m-scen m-stage is-after-scen" type="button">
-                    <span class="m-cap">Dopo · ease-drawer</span>
+                    <span class="m-cap">{t.easingAfter}</span>
                     <span class="m-panel ease-drawer">
                       <span />
                       <span />
                       <span />
                     </span>
-                    <span class="m-hint">clicca per aprire</span>
+                    <span class="m-hint">{t.open}</span>
                   </button>
                 </div>
               )}
@@ -147,22 +201,22 @@ const { motion } = Astro.props;
               {item.demo === 'exit' && (
                 <div class="m-pair">
                   <button class="m-scen m-stage" type="button" data-instant>
-                    <span class="m-cap">Prima · sparisce</span>
+                    <span class="m-cap">{t.exitBefore}</span>
                     <span class="m-panel speed-real">
                       <span />
                       <span />
                       <span />
                     </span>
-                    <span class="m-hint">clicca per aprire</span>
+                    <span class="m-hint">{t.open}</span>
                   </button>
                   <button class="m-scen m-stage is-after-scen" type="button">
-                    <span class="m-cap">Dopo · scivola via</span>
+                    <span class="m-cap">{t.exitAfter}</span>
                     <span class="m-panel speed-real">
                       <span />
                       <span />
                       <span />
                     </span>
-                    <span class="m-hint">clicca per aprire</span>
+                    <span class="m-hint">{t.open}</span>
                   </button>
                 </div>
               )}
@@ -170,21 +224,21 @@ const { motion } = Astro.props;
               {item.demo === 'sidebar' && (
                 <div class="m-sidedemo">
                   <button class="m-sidebar" type="button">
-                    <span class="m-stitle">Area di lavoro</span>
+                    <span class="m-stitle">{t.workspace}</span>
                     <span class="m-sitem">
                       <span class="ico" />
                       <span class="lbl">Dashboard</span>
                     </span>
                     <span class="m-sitem">
                       <span class="ico" />
-                      <span class="lbl">Candidature</span>
+                      <span class="lbl">{t.applications}</span>
                     </span>
                     <span class="m-sitem">
                       <span class="ico" />
                       <span class="lbl">Talent pool</span>
                     </span>
                   </button>
-                  <div class="m-sbody">Il contenuto segue il bordo della barra, senza varchi né sovrapposizioni.</div>
+                  <div class="m-sbody">{t.sidebarBody}</div>
                 </div>
               )}
             </div>
@@ -608,9 +662,12 @@ const { motion } = Astro.props;
     io.observe(box);
   });
 
-  const setHint = (scen: Element, txt: string) => {
+  /* I testi dei suggerimenti arrivano dal markup (data-hint-*), così restano nella lingua della pagina. */
+  const setHint = (scen: Element, key: 'replay' | 'open' | 'close') => {
     const hint = scen.querySelector('.m-hint');
-    if (hint) hint.textContent = txt;
+    const box = scen.closest<HTMLElement>('.mdemos');
+    const txt = box?.dataset[`hint${key[0].toUpperCase()}${key.slice(1)}`];
+    if (hint && txt) hint.textContent = txt;
   };
 
   /* ----- origin-aware: ogni scenario riproduce solo il proprio popover ----- */
@@ -621,7 +678,7 @@ const { motion } = Astro.props;
       pop.classList.remove('play');
       void (pop as HTMLElement).offsetWidth;
       pop.classList.add('play');
-      setHint(scen, 'clicca per rivedere');
+      setHint(scen, 'replay');
     });
   });
 
@@ -635,12 +692,12 @@ const { motion } = Astro.props;
       if (panel.classList.contains('open')) {
         panel.classList.remove('open');
         if (instant) panel.classList.add('gone');
-        setHint(scen, 'clicca per aprire');
+        setHint(scen, 'open');
       } else {
         panel.classList.remove('gone');
         void (panel as HTMLElement).offsetWidth;
         panel.classList.add('open');
-        setHint(scen, 'clicca per chiudere');
+        setHint(scen, 'close');
       }
     });
   });

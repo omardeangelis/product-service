@@ -240,7 +240,7 @@ const article = articleNode({
           <span class="eyebrow">{num()} · {t.section.tryIt}</span>
           <h2>{d.motion.heading}</h2>
           <p set:html={d.motion.intro} />
-          <MotionDemos motion={d.motion} />
+          <MotionDemos motion={d.motion} lang={lang} />
         </div>
       </section>
     )
