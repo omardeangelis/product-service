@@ -609,7 +609,8 @@ const delays = ['.15s', '.65s', '1.15s', '1.65s'];
   }
   .plan-hero .plan-kicker{color:#8a93ff}
   .plan-price{font-size:3rem;font-weight:700;letter-spacing:-0.03em;line-height:1}
-  .plan-price small{font-size:1rem;font-weight:500;color:#9aa3b5;letter-spacing:0}
+  /* inline-block: «/month» può andare a capo sotto il prezzo quando non c'è spazio (in inglese a 280 px sforava di 4 px) */
+  .plan-price small{display:inline-block;font-size:1rem;font-weight:500;color:#9aa3b5;letter-spacing:0}
   .plan-meta{font-size:.85rem;color:#727d95;margin:10px 0 18px}
   .plan-desc{color:#c3c9d6;font-size:.98rem;max-width:400px;margin-bottom:24px}
   .plan-checks{list-style:none;display:grid;gap:12px;margin-bottom:28px}

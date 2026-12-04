@@ -94,7 +94,7 @@ const home = path(lang, '/');
               <a href={`${home}#confronto`}>{t.nav.compare}</a>
               <a href={path(lang, '/showcase/')} class:list={[{ 'active-link': active === 'showcase' }]} aria-current={active === 'showcase' ? 'page' : undefined}>{t.nav.showcase}</a>
               <a href={path(lang, '/pricing')} class:list={[{ 'active-link': active === 'pricing' }]} aria-current={active === 'pricing' ? 'page' : undefined}>{t.nav.pricing}</a>
-              {other && <a class="lang-switch" href={alternates[other]} hreflang={LOCALE[other]} lang={other} title={t.langSwitch.title}>{t.langSwitch.label}</a>}
+              {other && <a class="lang-switch" href={alternates[other]} hreflang={LOCALE[other]} lang={other} title={t.langSwitch.title}><span class="ls-long">{t.langSwitch.label}</span><span class="ls-short">{t.langSwitch.short}</span></a>}
               <a class="btn btn-primary" href={SITE.calUrl} target="_blank" rel="noopener">{t.nav.cta}</a>
             </div>
           )
