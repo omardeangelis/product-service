@@ -3,6 +3,8 @@ lang: en
 translationOf: dati-da-excel
 title: "Rethinking data entry across an entire app"
 excerpt: "Letting the app's operators copy a row from Excel, Google Sheets or a CSV, paste it, and get numbers normalised in every language and currency, with the feature rolled out across 31 tables."
+seo:
+  description: "Copy a row from Excel, Google Sheets or a CSV and paste it into the app: numbers normalised in every language and currency, across 31 tables."
 tags: ["Real shipped code", "Financial modeling · SaaS", "Reusable architecture"]
 order: 3
 draft: false

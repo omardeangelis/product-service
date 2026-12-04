@@ -1,6 +1,8 @@
 ---
 title: "Skill suggerite su SeVedemo: il giusto peso a ogni competenza"
 excerpt: "SeVedemo ora divide le skill di un profilo per pertinenza e le aggiorna nel tempo. <strong>Quelle che confermi tu pesano di più</strong> di quelle proposte dall'LLM."
+seo:
+  title: "Skill suggerite su SeVedemo: il giusto peso alle competenze"
 published: "2026-10-20"
 project: "SeVedemo"
 cover:

@@ -1,6 +1,9 @@
 ---
 title: "UX e animazioni per creare un prodotto che gli utenti vogliono usare."
 excerpt: "Rifinire l'esperienza non è quasi mai la priorità: le animazioni sembrano un lusso, il feedback visivo qualcosa che si fa «dopo». Eppure è proprio lì che si gioca la differenza tra un prodotto che si deve usare e uno che si vuole usare. Questa è la storia di una rifinitura sistematica del movimento — e non te la racconto soltanto: le demo sono vive, si cliccano."
+seo:
+  title: "UX e animazioni: un prodotto che gli utenti vogliono usare"
+  description: "Una rifinitura sistematica del movimento in un prodotto: feedback visivo, curve e durate, con demo dal vivo da cliccare per sentire la differenza."
 tags: ["Real shipped code", "Talent platform · SaaS", "UX & motion engineering"]
 order: 4
 draft: false

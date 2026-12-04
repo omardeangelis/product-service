@@ -3,6 +3,8 @@ lang: en
 translationOf: skill-suggerite
 title: "Suggested skills on SeVedemo: the right weight for every skill"
 excerpt: "SeVedemo now splits a profile's skills by relevance and keeps them updated over time. <strong>The ones you confirm weigh more</strong> than those proposed by the LLM."
+seo:
+  title: "Suggested skills on SeVedemo: weighting every skill right"
 published: "2026-10-20"
 project: "SeVedemo"
 cover:

@@ -1,6 +1,8 @@
 ---
 title: "Ripensare l'inserimento dei dati di un'intera app"
 excerpt: "Abilitare gli operatori dell'app a copiare una riga da Excel, Google Sheets o un CSV e incollarla e ottenere numeri normalizzati in ogni lingua e valuta distribuendo la feature in 31 tabelle."
+seo:
+  description: "Copiare una riga da Excel, Google Sheets o un CSV e incollarla nell'app: numeri normalizzati in ogni lingua e valuta, in 31 tabelle."
 tags: ["Real shipped code", "Financial modeling · SaaS", "Reusable architecture"]
 order: 3
 draft: false

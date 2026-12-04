@@ -13,8 +13,7 @@ import Base from '../layouts/Base.astro';
 import MediaArticolo from '../components/showcase/MediaArticolo.astro';
 import BannerPiano from '../components/showcase/BannerPiano.astro';
 import Firma from '../components/showcase/Firma.astro';
-import { SITE } from '../config';
-import { articleNode } from '../seo';
+import { articleImage, articleNode, pageTitle } from '../seo';
 import { langAttr } from '../data/articoli';
 import { inlineHtml, longDate, testoPiano } from '../data/articoli-testi';
 import type { releasePaths } from '../data/release-pagine';
@@ -28,11 +27,11 @@ const lang = langAttr(a, pagina);
 ---
 
 <Base
-  title={`${a.title} — ${SITE.name}`}
-  description={testoPiano(a.excerpt)}
+  title={pageTitle(entry.data.seo?.title ?? a.title)}
+  description={entry.data.seo?.description ?? testoPiano(a.excerpt)}
   nav="article"
   ogType="article"
-  jsonLd={[articleNode({ site: Astro.site!, url, headline: a.title, description: a.excerpt, published: a.date, lang: a.lang })]}
+  jsonLd={[articleNode({ site: Astro.site!, url, headline: a.title, description: a.excerpt, image: articleImage(Astro.site!, a.cover), published: a.date, lang: a.lang, alternates })]}
   lang={pagina}
   alternates={alternates}
 >

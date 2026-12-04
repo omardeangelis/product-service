@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 import { GUARANTEE, SITE } from '../config';
-import { type LdNode, ldJson, sharedGraph } from '../seo';
-import { type Lang, LANGS, LOCALE, OG_LOCALE, path } from '../i18n';
+import { type LdNode, ldJson, sharedGraph, webPageNode } from '../seo';
+import { type Lang, HREFLANG, LANGS, OG_LOCALE, path } from '../i18n';
 import { UI } from '../i18n/ui';
 
 interface Props {
@@ -22,7 +22,7 @@ interface Props {
   /** Lingua della pagina (default 'it'). */
   lang?: Lang;
   /**
-   * Percorsi della stessa pagina nelle altre lingue, es. `{ it: '/pricing', en: '/en/pricing' }`.
+   * Percorsi della stessa pagina nelle altre lingue, es. `{ it: '/pricing/', en: '/en/pricing/' }`.
    * Generano gli hreflang e il link di cambio lingua nella nav. Una pagina che esiste in una sola lingua non lo passa.
    */
   alternates?: Partial<Record<Lang, string>>;
@@ -42,7 +42,11 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const structuredData = ldJson([...sharedGraph(Astro.site!, lang), ...jsonLd]);
+const structuredData = ldJson([
+  ...sharedGraph(Astro.site!, lang),
+  webPageNode({ site: Astro.site!, url: canonical.href, name: title, description, lang }),
+  ...jsonLd,
+]);
 // hreflang: la pagina stessa più le sue traduzioni; x-default è l'inglese quando esiste (pubblico europeo).
 const hreflang = LANGS.filter((l) => alternates[l]).map((l) => ({ l, href: new URL(alternates[l]!, Astro.site).href }));
 const xDefault = alternates.en ?? alternates.it;
@@ -71,12 +75,12 @@ const home = path(lang, '/');
     <meta property="og:image:alt" content={t.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={canonical} />
-    {hreflang.length > 1 && hreflang.map(({ l, href }) => <link rel="alternate" hreflang={LOCALE[l]} href={href} />)}
+    {hreflang.length > 1 && hreflang.map(({ l, href }) => <link rel="alternate" hreflang={HREFLANG[l]} href={href} />)}
     {hreflang.length > 1 && xDefault && <link rel="alternate" hreflang="x-default" href={new URL(xDefault, Astro.site).href} />}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — Showcase`} href={path(lang, '/rss.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — Showcase`} href={path(lang, '/rss.xml')} hreflang={HREFLANG[lang]} />
     <script is:inline type="application/ld+json" set:html={structuredData} />
   </head>
   <body>
@@ -93,8 +97,8 @@ const home = path(lang, '/');
               <a href={`${home}#modello`}>{t.nav.how}</a>
               <a href={`${home}#confronto`}>{t.nav.compare}</a>
               <a href={path(lang, '/showcase/')} class:list={[{ 'active-link': active === 'showcase' }]} aria-current={active === 'showcase' ? 'page' : undefined}>{t.nav.showcase}</a>
-              <a href={path(lang, '/pricing')} class:list={[{ 'active-link': active === 'pricing' }]} aria-current={active === 'pricing' ? 'page' : undefined}>{t.nav.pricing}</a>
-              {other && <a class="lang-switch" href={alternates[other]} hreflang={LOCALE[other]} lang={other} title={t.langSwitch.title}><span class="ls-long">{t.langSwitch.label}</span><span class="ls-short">{t.langSwitch.short}</span></a>}
+              <a href={path(lang, '/pricing/')} class:list={[{ 'active-link': active === 'pricing' }]} aria-current={active === 'pricing' ? 'page' : undefined}>{t.nav.pricing}</a>
+              {other && <a class="lang-switch" href={alternates[other]} hreflang={HREFLANG[other]} lang={other} title={t.langSwitch.title}><span class="ls-long">{t.langSwitch.label}</span><span class="ls-short">{t.langSwitch.short}</span></a>}
               <a class="btn btn-primary" href={SITE.calUrl} target="_blank" rel="noopener">{t.nav.cta}</a>
             </div>
           )
@@ -110,8 +114,8 @@ const home = path(lang, '/');
         <span>
           <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a> ·
           <a href={`mailto:${SITE.email}`}>Email</a> ·
-          <a href="/termini" hreflang={lang === 'it' ? undefined : 'it'}>{t.terms}</a>
-          {other && <> · <a href={alternates[other]} hreflang={LOCALE[other]} lang={other}>{t.langSwitch.label}</a></>}
+          <a href="/termini/" hreflang={lang === 'it' ? undefined : 'it'}>{t.terms}</a>
+          {other && <> · <a href={alternates[other]} hreflang={HREFLANG[other]} lang={other}>{t.langSwitch.label}</a></>}
         </span>
       </div>
     </footer>

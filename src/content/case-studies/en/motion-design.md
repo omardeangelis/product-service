@@ -3,6 +3,8 @@ lang: en
 translationOf: motion-design
 title: "UX and animation to build a product users want to use."
 excerpt: "Polishing the experience is almost never the priority: animation feels like a luxury, visual feedback something to do «later». Yet that is exactly where a product you have to use parts ways with one you want to use. This is the story of a systematic refinement of motion, and I won't just tell it: the demos are live, you can click them."
+seo:
+  description: "A systematic refinement of motion in a product: visual feedback, easing and timing, with live demos you can click to feel the difference."
 tags: ["Real shipped code", "Talent platform · SaaS", "UX & motion engineering"]
 order: 4
 draft: false

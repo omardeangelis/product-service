@@ -3,6 +3,8 @@ lang: en
 translationOf: cv-anonimo-ai-report
 title: "CVs and AI Report: less manual work and fewer anonymisation errors"
 excerpt: "Two new tools on SeVedemo: <strong>up to 20 anonymous CVs in one click</strong> and a job offer report with applications ranked by fit."
+seo:
+  title: "CVs and AI Report: less manual work, fewer errors"
 published: "2026-11-17"
 project: "SeVedemo"
 cover:

@@ -3,6 +3,8 @@ lang: en
 translationOf: offerte-ai
 title: "Automating a project brief in 3 questions"
 excerpt: "An interactive chat where the AI interviews you, reads PDFs, images and text files, and walks you through creating the job offer: it suggests a market rate and, in 3 questions, delivers a complete listing ready to publish."
+seo:
+  description: "A chat where the AI interviews you and reads PDFs, images and text files: it suggests a market rate and writes a ready-to-publish listing in 3 questions."
 tags: ["Real shipped code", "Talent platform · SaaS", "AI integration"]
 order: 2
 published: "2026-04-30"
