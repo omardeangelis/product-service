@@ -6,38 +6,29 @@
 import { GUARANTEE, PRICES, formatEuro } from '../config';
 import type { Lang } from './index';
 
-const g = GUARANTEE.days;
 const e = (n: number, lang: Lang) => formatEuro(n, lang);
 
 export const HOME = {
   it: {
     slots: { full: 'Slot al completo: lista d’attesa aperta', one: 'Ultimo slot disponibile', many: (n: number) => `${n} slot disponibili` },
     hero: {
-      h1: 'Il product team senior<br />che la tua startup <em>non deve assumere</em>.',
-      lead: `<strong>Fractional product team per startup</strong>: product lead, engineer e designer senior a prezzo fisso, con un metodo che definisce i requisiti prima di scrivere codice. <strong>Oppure un product engineer dedicato, in abbonamento.</strong> Stesso fuso orario, fatturazione in euro, pausa quando vuoi.`,
+      h1: 'Building products that<br />solve <em>real problems</em>.',
+      lead: `<strong>Product engineering in abbonamento</strong>: un prezzo fisso al mese e un senior che pensa al prodotto, non solo al codice. <strong>Nel tuo team, o sotto il tuo marchio in white label.</strong> Attivi in 24 ore, in pausa quando vuoi.`,
       cta: 'Prenota una call di 30 min',
-      secondary: 'Vedi cosa abbiamo rilasciato ↓',
+      secondary: 'Vedi portfolio ↓',
       proof: [
         ['10 anni', 'di prodotti in produzione'],
         ['24h', 'per iniziare, non mesi'],
-        [`${g} giorni`, 'al primo deploy in produzione'],
+        ['0', 'meeting inutili'],
         ['∞', 'pause quando vuoi'],
       ],
     },
     who: {
       eyebrow: 'Per chi',
-      chips: ['Startup', 'Scale-up', 'Software house'],
+      chips: ['Scale-up', 'Agency', 'Startup'],
       panes: [
         {
-          big: 'MVP validato, ora serve un team di prodotto.<br />Un <em>fractional team</em> ti porta dal prototipo al prodotto.',
-          proof: [
-            ['Product lead, engineer e designer', 'senior dal primo sprint'],
-            ['Requisiti prima del codice', 'refinement a ogni sprint'],
-            ['Zero hiring', 'si parte in 24h'],
-          ],
-        },
-        {
-          big: 'Il backlog è più veloce dell’hiring?<br /><em>Sblocchiamo le feature</em> mentre il recruiting fa il suo corso.',
+          big: 'Il backlog è più veloce dell\'hiring?<br /><em>Sblocco le feature</em> mentre il recruiting fa il suo corso.',
           proof: [
             ['Seniority garantita', '10 anni di produzione'],
             ['Visione di prodotto', 'non solo esecuzione'],
@@ -45,11 +36,19 @@ export const HOME = {
           ],
         },
         {
-          big: 'Il commerciale corre, lo sviluppo rincorre?<br />Capacità senior in <em>white label</em> che segue i tuoi processi.',
+          big: 'Il commerciale corre, lo sviluppo rincorre?<br />Un senior <em>white-label</em> che si integra nel tuo processo.',
           proof: [
-            ['White label', 'il cliente resta tuo'],
-            ['I tuoi standard', 'ci adattiamo al tuo stack'],
-            ['Capacità elastica', 'attivi solo nei picchi'],
+            ['White-label', 'il cliente resta tuo'],
+            ['I tuoi standard', 'mi adatto al tuo stack'],
+            ['Capacity elastica', 'attivi solo nei picchi'],
+          ],
+        },
+        {
+          big: 'Hai validato l\'MVP e ora vuoi costruire un prodotto.<br />Ti porto <em>dal prototipo al prodotto</em> mentre ti concentri sul go-to-market.',
+          proof: [
+            ['Fondamenta che reggono', 'l\'MVP smette di essere un prototipo'],
+            ['Product thinking', 'ragioniamo insieme sulle feature'],
+            ['Zero hiring', 'si parte in 24h'],
           ],
         },
       ],
@@ -95,39 +94,16 @@ export const HOME = {
     },
     model: {
       eyebrow: 'Il modello',
-      h2: 'Un abbonamento.<br />Un team di prodotto.',
-      lead: 'Un partner tecnico che capisce il problema di business e lo porta in produzione, sprint dopo sprint.',
+      h2: 'Un abbonamento.<br />Un product engineer.',
+      lead: 'Non un esecutore di ticket: un partner tecnico che capisce il problema di business e lo porta in produzione.',
       sub: 'Abbonamento attivo',
       board: ['Nuovo onboarding', 'Refactor billing', 'Export PDF'],
       pr: ['feat: nuovo onboarding', '+34% attivazione'],
       steps: [
-        ['Attivi l’abbonamento', 'Call di 30 minuti, poi si parte entro 24 ore. Pausa o disdetta quando vuoi.'],
-        ['Definiamo le priorità', 'Board condivisa, demo settimanali e update async su Slack. Ti aiutiamo a scegliere <em>cosa</em> costruire, oltre a costruirlo.'],
-        ['Codice in produzione', 'PR pronte per il merge, impatto misurato dopo il rilascio. Finito vuol dire che il problema è risolto.'],
+        ['Attivi l\'abbonamento', 'Call di 30 minuti, poi si parte entro 24 ore. Pausa o disdetta quando vuoi.'],
+        ['Definiamo le priorità', 'Board condivisa, demo settimanali e update async su Slack. Ti aiuto a scegliere <em>cosa</em> costruire, non solo a costruirlo.'],
+        ['Codice in produzione', 'PR pronte per il merge, impatto misurato dopo il rilascio. Finito = risolve il problema.'],
       ],
-    },
-    method: {
-      eyebrow: 'Il metodo',
-      h2: 'Requisiti prima del codice.<br />Qualità prima della quantità.',
-      lead: 'Con l’AI scrivere codice costa meno, e il collo di bottiglia si sposta sulla definizione di cosa costruire. Il tempo che ci fa risparmiare lo reinvestiamo in stati, casi limite e guardrail.',
-      steps: [
-        ['Spec', 'Il problema prima della soluzione: per chi, perché, e i criteri di accettazione che diranno se è finito.'],
-        ['Plan', 'La spec diventa task con dipendenze, rischi e i test che devono fallire prima di scrivere il codice.'],
-        ['Implement', 'Agent e codice, un task alla volta, ognuno rivisto da una persona del team prima di andare avanti.'],
-        ['Review', 'Una review indipendente cerca i punti deboli prima del merge. Dopo il rilascio misuriamo l’impatto.'],
-      ],
-      proof: 'Lo stesso flusso costruisce questo sito: specifiche, piani e review sono nel repository.',
-      ai: 'Gli strumenti AI li usiamo con termini commerciali che escludono l’addestramento sui dati del cliente.',
-    },
-    europe: {
-      eyebrow: 'Perché noi',
-      h2: 'Uno studio europeo,<br />per startup europee.',
-      cards: [
-        ['Stesso fuso orario', 'Lavoriamo in CET: call, demo e risposte cadono nella tua giornata lavorativa, senza turni sfalsati.'],
-        ['Fatturazione in euro', 'Prezzi fissi in euro, IVA esclusa, fattura elettronica a inizio periodo. Niente cambi valuta né costi a sorpresa.'],
-        ['I tuoi dati restano tuoi', 'Codice e dati vivono nei tuoi sistemi dal primo giorno. Nessun addestramento di modelli AI sui dati del cliente.'],
-      ],
-      langs: 'Lavoriamo in italiano e in inglese.',
     },
     pricing: {
       eyebrow: 'Prezzi',
@@ -135,7 +111,7 @@ export const HOME = {
       lead: 'Scegli con chi lavorare, poi il ritmo. Ti mostriamo subito il piano consigliato.',
       seg: {
         partner: ['Partner', `Un product engineer dedicato · da ${e(PRICES.partner.from, 'it')}€/mese`],
-        team: ['Fractional Team', `Product team completo · da ${e(PRICES.team.from, 'it')}€/sprint`],
+        team: ['Fractional Team', `Il product team della tua startup · da ${e(PRICES.team.from, 'it')}€/sprint`],
       },
       partner: {
         desc: 'Un product engineer dedicato. Per chi ha una direzione chiara e vuole eseguirla in fretta.',
@@ -154,7 +130,7 @@ export const HOME = {
         unsure: ['Non sei sicuro?', 'Parla col founder', '30 minuti per capire se Partner o Fractional Team è la scelta giusta per te.', 'Prenota una call →'],
       },
       team: {
-        desc: 'Product lead, engineer e designer senior. Per la startup che deve costruire direzione e prodotto insieme, senza assumere un team.',
+        desc: 'Un product team senior per la tua startup, senza assumerlo: product lead, engineer e designer. Per chi deve costruire direzione e prodotto insieme.',
         slot: 'Un team senior è disponibile: il prossimo sprint può partire subito',
         badge: 'Miglior valore',
         kicker: 'Trimestre',
@@ -175,23 +151,20 @@ export const HOME = {
       eyebrow: 'FAQ',
       h2: 'Domande frequenti.',
       items: [
-        ['Perché un abbonamento invece di un preventivo a progetto?', 'Perché i prodotti evolvono e non finiscono mai davvero. L’abbonamento elimina la negoziazione continua di preventivi e ti dà una velocità costante e prevedibile. Quando hai un obiettivo davvero chiuso e definito, esiste comunque l’opzione "A progetto".'],
-        ['Cos’è un fractional product team?', 'Un team di prodotto senior che lavora per la tua startup una parte del tempo, a prezzo fisso: Omar come product lead, un product engineer e un product designer. Hai le competenze di un team completo senza assumerlo, e lo scali o lo metti in pausa sprint per sprint.'],
-        ['Cosa significa "Product Engineer" esattamente?', 'Un ingegnere che parte dal problema di business prima che dal ticket. Partecipa alle decisioni di prodotto, propone la soluzione più semplice che risolve il problema e misura l’impatto dopo il rilascio. Meno codice, più risultato.'],
-        ['Quante ore lavorate sul mio prodotto?', 'Nessun numero di ore: lavoriamo a delivery. L’abbonamento compra una priorità vera portata in produzione, settimana dopo settimana. Un timesheet pieno non ti dice se il prodotto avanza; la board aggiornata e le PR in produzione sì. E se il ritmo non ti convince, pausa e disdetta sono libere.'],
-        ['E se ho un’urgenza mentre state lavorando ad altro?', 'I bug bloccanti passano davanti a tutto, sempre. Per il resto la priorità la decidi tu e puoi cambiarla in qualsiasi momento sulla board: una priorità alla volta vuol dire che il lavoro attivo non si diluisce su tre fronti a metà.'],
-        ['Quanto velocemente vedo il primo risultato?', `Si parte entro 24 ore dall’attivazione. Il primo deploy in produzione arriva entro ${g} giorni lavorativi dal kickoff: sul piano Partner, se non succede, il primo mese è gratis.`],
-        ['Lavorate con startup fuori dall’Italia?', 'Sì, in tutta Europa, in italiano o in inglese. Siamo nel tuo fuso orario, fatturiamo in euro e il codice vive nei tuoi sistemi dal primo giorno.'],
-        ['Come usate l’AI, e con i miei dati?', 'Usiamo agent di sviluppo dentro un flusso con spec, piano e review, quindi ogni riga che arriva in produzione è stata rivista da una persona. Gli strumenti AI li usiamo con termini commerciali che escludono l’addestramento sui dati del cliente.'],
-        ['Posso mettere in pausa l’abbonamento?', 'Sì, in qualsiasi momento e senza penali. I giorni non utilizzati restano tuoi: riprendi quando ti serve.'],
-        ['Qual è la differenza tra "Partner" e "Fractional Team"?', 'Con "Partner" lavori direttamente e solo con Omar, il founder dello studio: massima profondità, una priorità alla volta. Con il "Fractional Team" Omar guida come product lead un engineer e un designer dedicati: più superficie di lavoro in parallelo, con un unico referente.'],
-        ['Con quali tecnologie lavorate?', 'Il grosso del lavoro è su stack web moderno: TypeScript, React e Next.js, Node, PostgreSQL, integrazioni come Stripe. Se il tuo prodotto vive su tecnologie diverse, dillo in call: ti rispondiamo onestamente se siamo il fit giusto, prima che tu spenda un euro.'],
-        ['Come funziona il servizio MVP?', 'Partiamo da una discovery per ridurre lo scope al minimo che valida la tua tesi. Poi costruiamo solo quello, con analytics già configurate per misurare se funziona. L’obiettivo è la risposta più rapida possibile alla domanda "qualcuno lo pagherà?".'],
+        ['Perché un abbonamento invece di un preventivo a progetto?', 'Perché i prodotti non finiscono: evolvono. L\'abbonamento elimina la negoziazione continua di preventivi e ti dà una velocità costante e prevedibile. Quando hai un obiettivo davvero chiuso e definito, esiste comunque l\'opzione "A progetto".'],
+        ['Cosa significa "Product Engineer" esattamente?', 'Un ingegnere che parte dal problema di business, non dal ticket. Significa che partecipo alle decisioni di prodotto, propongo la soluzione più semplice che risolve il problema e misuro l\'impatto dopo il rilascio. Meno codice, più risultato.'],
+        ['Quante ore lavorate sul mio prodotto?', 'Nessun numero di ore, ed è il punto: non lavoriamo a ore, lavoriamo a delivery. L\'abbonamento non compra presenza, compra una priorità vera portata in produzione, settimana dopo settimana. Un timesheet pieno non ti dice se il prodotto avanza; la board aggiornata e le PR in produzione sì. E se il ritmo non ti convince, pausa e disdetta sono libere.'],
+        ['E se ho un\'urgenza mentre stai lavorando ad altro?', 'I bug bloccanti passano davanti a tutto, sempre. Per il resto la priorità la decidi tu e puoi cambiarla in qualsiasi momento sulla board: "una alla volta" non significa rigidità, significa che il lavoro attivo non si diluisce su tre fronti a metà.'],
+        ['Quanto velocemente vedo il primo risultato?', 'Si parte entro 24 ore dall\'attivazione. La prima PR arriva tipicamente entro la prima settimana, a seconda della complessità del contesto.'],
+        ['Posso mettere in pausa l\'abbonamento?', 'Sì, in qualsiasi momento e senza penali. I giorni non utilizzati restano tuoi: riprendi quando ti serve.'],
+        ['Qual è la differenza tra "Partner" e "Fractional Team"?', 'Con "Partner" lavori direttamente e solo con me, Omar, il founder dello studio: massima profondità, una priorità alla volta. Con il "Fractional Team" guido come product lead un engineer e un designer dedicati: più superficie di lavoro in parallelo, io resto il tuo unico referente.'],
+        ['Con quali tecnologie lavori?', 'Il grosso del lavoro è su stack web moderno: TypeScript, React e Next.js, Node, PostgreSQL, integrazioni come Stripe. Se il tuo prodotto vive su tecnologie diverse, dimmelo in call: ti rispondo onestamente se sono il fit giusto, prima che tu spenda un euro.'],
+        ['Come funziona il servizio MVP?', 'Partiamo da una discovery per ridurre lo scope al minimo che valida la tua tesi. Poi costruisco solo quello, con analytics già configurate per misurare se funziona. L\'obiettivo non è "un\'app completa": è la risposta più rapida possibile alla domanda "qualcuno lo pagherà?".'],
       ],
     },
     final: {
       h2: 'Parliamo del tuo prodotto.',
-      text: '30 minuti, zero vincoli. Ci racconti il problema, ti diciamo onestamente se e come possiamo aiutarti.',
+      text: '30 minuti, zero vincoli. Mi racconti il problema, ti dico onestamente se e come posso aiutarti.',
       cta: 'Prenota una call di 30 min',
     },
   },
@@ -199,31 +172,23 @@ export const HOME = {
   en: {
     slots: { full: 'Fully booked: waiting list open', one: 'One slot left', many: (n: number) => `${n} slots available` },
     hero: {
-      h1: 'The senior product team<br />your startup <em>doesn’t have to hire</em>.',
-      lead: `<strong>A fractional product team for startups</strong>: senior product lead, engineer and designer at a fixed price, with a method that defines requirements before anyone writes code. <strong>Or a dedicated product engineer on subscription.</strong> Your time zone, invoiced in euro, pause anytime.`,
+      h1: 'Building products that<br />solve <em>real problems</em>.',
+      lead: `<strong>Product engineering on subscription</strong>: a fixed monthly price and a senior who thinks about the product as well as the code. <strong>Inside your team, or under your brand as white label.</strong> Up and running in 24 hours, paused whenever you want.`,
       cta: 'Book a 30-minute call',
-      secondary: 'See what we shipped ↓',
+      secondary: 'See the portfolio ↓',
       proof: [
         ['10 years', 'of products in production'],
         ['24h', 'to start, not months'],
-        [`${g} days`, 'to the first production deploy'],
+        ['0', 'useless meetings'],
         ['∞', 'pauses when you need them'],
       ],
     },
     who: {
       eyebrow: 'Who it’s for',
-      chips: ['Startup', 'Scale-up', 'Software house'],
+      chips: ['Scale-up', 'Agency', 'Startup'],
       panes: [
         {
-          big: 'MVP validated, now you need a product team.<br />A <em>fractional team</em> takes you from prototype to product.',
-          proof: [
-            ['Product lead, engineer and designer', 'senior from sprint one'],
-            ['Requirements before code', 'refinement every sprint'],
-            ['Zero hiring', 'start in 24h'],
-          ],
-        },
-        {
-          big: 'Is the backlog moving faster than hiring?<br />We <em>unblock features</em> while recruiting runs its course.',
+          big: 'Is the backlog moving faster than hiring?<br />I <em>unblock features</em> while recruiting runs its course.',
           proof: [
             ['Guaranteed seniority', '10 years in production'],
             ['Product thinking', 'beyond execution'],
@@ -231,11 +196,19 @@ export const HOME = {
           ],
         },
         {
-          big: 'Sales is sprinting and delivery is catching up?<br />Senior <em>white-label</em> capacity that follows your process.',
+          big: 'Sales is sprinting and delivery is catching up?<br />A senior <em>white-label</em> engineer who fits into your process.',
           proof: [
             ['White label', 'the client stays yours'],
-            ['Your standards', 'we adapt to your stack'],
+            ['Your standards', 'I adapt to your stack'],
             ['Elastic capacity', 'active only at peaks'],
+          ],
+        },
+        {
+          big: 'You validated the MVP and now want to build a product.<br />I take you <em>from prototype to product</em> while you focus on go-to-market.',
+          proof: [
+            ['Foundations that hold', 'the MVP stops being a prototype'],
+            ['Product thinking', 'we reason about features together'],
+            ['Zero hiring', 'start in 24h'],
           ],
         },
       ],
@@ -281,39 +254,16 @@ export const HOME = {
     },
     model: {
       eyebrow: 'The model',
-      h2: 'One subscription.<br />One product team.',
-      lead: 'A technical partner who understands the business problem and ships it to production, sprint after sprint.',
+      h2: 'One subscription.<br />One product engineer.',
+      lead: 'A technical partner who understands the business problem and ships it to production, rather than someone who just closes tickets.',
       sub: 'Subscription active',
       board: ['New onboarding', 'Billing refactor', 'PDF export'],
       pr: ['feat: new onboarding', '+34% activation'],
       steps: [
         ['Start the subscription', 'A 30-minute call, then we start within 24 hours. Pause or cancel whenever you want.'],
-        ['We set priorities together', 'Shared board, weekly demos and async updates on Slack. We help you decide <em>what</em> to build, as well as building it.'],
-        ['Code in production', 'PRs ready to merge, impact measured after release. Done means the problem is solved.'],
+        ['We set priorities together', 'Shared board, weekly demos and async updates on Slack. I help you decide <em>what</em> to build, as well as building it.'],
+        ['Code in production', 'PRs ready to merge, impact measured after release. Done = the problem is solved.'],
       ],
-    },
-    method: {
-      eyebrow: 'The method',
-      h2: 'Requirements before code.<br />Quality over quantity.',
-      lead: 'AI makes code cheaper to write, so the bottleneck moves to deciding what to build. We reinvest the time it saves in states, edge cases and guardrails.',
-      steps: [
-        ['Spec', 'The problem before the solution: who it’s for, why, and the acceptance criteria that say when it’s done.'],
-        ['Plan', 'The spec becomes tasks with dependencies, risks and the tests that must fail before any code is written.'],
-        ['Implement', 'Agents and code, one task at a time, each one reviewed by a person on the team before moving on.'],
-        ['Review', 'An independent review hunts for weak spots before the merge. After release, we measure the impact.'],
-      ],
-      proof: 'The same flow builds this website: specs, plans and reviews live in the repository.',
-      ai: 'We use AI tools under commercial terms that exclude training on client data.',
-    },
-    europe: {
-      eyebrow: 'Why us',
-      h2: 'A European studio<br />for European startups.',
-      cards: [
-        ['Same time zone', 'We work on CET: calls, demos and answers land inside your working day, with no shifted hours.'],
-        ['Invoiced in euro', 'Fixed prices in euro, VAT excluded, invoiced at the start of each period. No currency exchange, no surprise costs.'],
-        ['Your data stays yours', 'Code and data live in your systems from day one. No AI model is trained on client data.'],
-      ],
-      langs: 'We work in English and Italian.',
     },
     pricing: {
       eyebrow: 'Pricing',
@@ -321,7 +271,7 @@ export const HOME = {
       lead: 'Choose who you work with, then the pace. We show you the recommended plan first.',
       seg: {
         partner: ['Partner', `A dedicated product engineer · from €${e(PRICES.partner.from, 'en')}/month`],
-        team: ['Fractional Team', `A full product team · from €${e(PRICES.team.from, 'en')}/sprint`],
+        team: ['Fractional Team', `Your startup’s product team · from €${e(PRICES.team.from, 'en')}/sprint`],
       },
       partner: {
         desc: 'A dedicated product engineer. For teams with a clear direction who want to execute it fast.',
@@ -340,7 +290,7 @@ export const HOME = {
         unsure: ['Not sure?', 'Talk to the founder', '30 minutes to work out whether Partner or Fractional Team fits you best.', 'Book a call →'],
       },
       team: {
-        desc: 'Senior product lead, engineer and designer. For the startup that needs to build direction and product together, without hiring a team.',
+        desc: 'A senior product team for your startup, without hiring one: product lead, engineer and designer. For those who need to build direction and product together.',
         slot: 'A senior team is available: the next sprint can start right away',
         badge: 'Best value',
         kicker: 'Quarter',
@@ -354,7 +304,7 @@ export const HOME = {
         project: ['Per project', 'Scope based', 'A defined goal, a defined price. Milestones with acceptance criteria.', 'Request an estimate →'],
       },
       guarantee: (_label: string, _claim: string) =>
-        `🛡️ <strong>First-month guarantee:</strong> first production deploy within ${g} working days of kickoff, or the first month is free.`,
+        `🛡️ <strong>First-month guarantee:</strong> first production deploy within ${GUARANTEE.days} working days of kickoff, or the first month is free.`,
       footnote: 'All prices exclude VAT. Not sure which plan fits? <a href="#contatto">Book a call</a> and we’ll choose together in 30 minutes.',
       more: 'See the full pricing page: guarantee, terms and FAQ →',
     },
@@ -362,23 +312,20 @@ export const HOME = {
       eyebrow: 'FAQ',
       h2: 'Frequently asked questions.',
       items: [
-        ['Why a subscription instead of a project quote?', 'Because products keep evolving and are never really finished. A subscription removes the constant negotiation of quotes and gives you a steady, predictable pace. When you do have a closed, well-defined goal, the "Per project" option is there.'],
-        ['What is a fractional product team?', 'A senior product team that works for your startup part of the time, at a fixed price: Omar as product lead, a product engineer and a product designer. You get the skills of a full team without hiring it, and you scale it up, down or pause it sprint by sprint.'],
-        ['What does "Product Engineer" mean, exactly?', 'An engineer who starts from the business problem before the ticket. They take part in product decisions, propose the simplest solution that solves the problem and measure the impact after release. Less code, more outcome.'],
-        ['How many hours do you work on my product?', 'No hour count: we work on delivery. The subscription buys a real priority shipped to production, week after week. A full timesheet doesn’t tell you whether the product is moving; an up-to-date board and PRs in production do. And if the pace doesn’t convince you, pausing and cancelling are free.'],
-        ['What if something urgent comes up while you’re working on something else?', 'Blocking bugs jump the queue, always. Everything else is prioritised by you, and you can change it on the board anytime: one priority at a time means active work never gets spread across three half-finished fronts.'],
-        ['How fast will I see the first result?', `We start within 24 hours of activation. The first production deploy lands within ${g} working days of kickoff: on the Partner plan, if it doesn’t, the first month is free.`],
-        ['Do you work with startups outside Italy?', 'Yes, across Europe, in English or Italian. We’re in your time zone, we invoice in euro and the code lives in your systems from day one.'],
-        ['How do you use AI, and what about my data?', 'We use coding agents inside a flow with spec, plan and review, so every line that reaches production has been reviewed by a person. We use AI tools under commercial terms that exclude training on client data.'],
+        ['Why a subscription instead of a project quote?', 'Because products keep evolving. A subscription removes the constant negotiation of quotes and gives you a steady, predictable pace. When you do have a closed, well-defined goal, the "Per project" option is there.'],
+        ['What does "Product Engineer" mean, exactly?', 'An engineer who starts from the business problem before the ticket. I take part in product decisions, propose the simplest solution that solves the problem and measure the impact after release. Less code, more outcome.'],
+        ['How many hours do you work on my product?', 'No hour count, and that’s the point: we work on delivery. The subscription buys a real priority shipped to production, week after week. A full timesheet doesn’t tell you whether the product is moving; an up-to-date board and PRs in production do. And if the pace doesn’t convince you, pausing and cancelling are free.'],
+        ['What if something urgent comes up while you’re working on something else?', 'Blocking bugs jump the queue, always. Everything else is prioritised by you, and you can change it on the board anytime: one at a time means active work never gets spread across three half-finished fronts.'],
+        ['How fast will I see the first result?', 'We start within 24 hours of activation. The first PR typically lands within the first week, depending on how complex the context is.'],
         ['Can I pause the subscription?', 'Yes, anytime and with no penalties. Unused days stay yours: resume when you need to.'],
-        ['What’s the difference between "Partner" and "Fractional Team"?', 'With "Partner" you work directly and only with Omar, the studio’s founder: maximum depth, one priority at a time. With the "Fractional Team" Omar leads a dedicated engineer and designer as product lead: more work in parallel, with a single point of contact.'],
-        ['Which technologies do you work with?', 'Most of the work is on a modern web stack: TypeScript, React and Next.js, Node, PostgreSQL, integrations such as Stripe. If your product runs on something else, tell us on the call: we’ll say honestly whether we’re the right fit before you spend a euro.'],
-        ['How does the MVP service work?', 'We start with discovery to cut the scope down to the minimum that validates your thesis. Then we build only that, with analytics already set up to measure whether it works. The goal is the fastest possible answer to "will anyone pay for this?".'],
+        ['What’s the difference between "Partner" and "Fractional Team"?', 'With "Partner" you work directly and only with me, Omar, the studio’s founder: maximum depth, one priority at a time. With the "Fractional Team" I lead a dedicated engineer and designer as product lead: more work in parallel, and I stay your single point of contact.'],
+        ['Which technologies do you work with?', 'Most of the work is on a modern web stack: TypeScript, React and Next.js, Node, PostgreSQL, integrations such as Stripe. If your product runs on something else, tell me on the call: I’ll say honestly whether I’m the right fit before you spend a euro.'],
+        ['How does the MVP service work?', 'We start with discovery to cut the scope down to the minimum that validates your thesis. Then I build only that, with analytics already set up to measure whether it works. The goal is the fastest possible answer to "will anyone pay for this?".'],
       ],
     },
     final: {
       h2: 'Let’s talk about your product.',
-      text: '30 minutes, no strings attached. Tell us the problem, and we’ll tell you honestly whether and how we can help.',
+      text: '30 minutes, no strings attached. Tell me the problem, and I’ll tell you honestly whether and how I can help.',
       cta: 'Book a 30-minute call',
     },
   },

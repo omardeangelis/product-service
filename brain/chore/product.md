@@ -8,7 +8,7 @@ updated: 2026-12-04
 
 # Prodotto — cosa promuove il sito
 
-**spatalo.tech** è la marketing page di Spatalo, studio di product engineering fondato da Omar De Angelis (Freelance Product Engineer, 10 anni di esperienza). Vende un **Fractional Product Team** per startup (dal 2026-12-04 l'offerta da spingere) e **product engineering in abbonamento**, anche in **white label**. Il sito è in italiano sulla radice e in inglese su `/en/` (mercato europeo).
+**spatalo.tech** è la marketing page di Spatalo, studio di product engineering fondato da Omar De Angelis (Freelance Product Engineer, 10 anni di esperienza). Vende un servizio di **product engineering in abbonamento**, anche in **white label**; il piano Team si chiama **Fractional Team** (dal 2026-12-04). Il sito è in italiano sulla radice e in inglese su `/en/` (mercato europeo).
 
 ## Obiettivo del sito
 
@@ -28,7 +28,7 @@ Curato, creativo e scenico: il sito stesso è la prova della qualità che vende.
 - **Fractional Team** (ex Team): Omar come Product Lead + un Product Engineer + un Product Designer, a sprint o a trimestre; opzione "a progetto".
 - **Garanzia:** primo deploy in produzione entro 5 giorni lavorativi o il primo mese è gratis (nuovi clienti, piano Partner); pausa e disdetta libere; codice del cliente dal primo giorno.
 
-## Argomenti europei
+## Argomenti europei (per i post, non sul sito)
 
 Stesso fuso orario (CET), fatturazione in euro, codice e dati nei sistemi del cliente, strumenti AI usati con termini commerciali che escludono l'addestramento sui dati del cliente. Non si promette un DPA dello studio né hosting UE dei modelli (decisione di Omar, 2026-12-04).
 

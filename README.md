@@ -30,7 +30,7 @@ npm run preview   # anteprima della build
 
 | Percorso | Contenuto |
 |---|---|
-| `src/views/Home.astro` | Homepage, in italiano su `/` e in inglese su `/en/`: hero, per chi, problema, modello, metodo, confronto, prova, perché noi, prezzi, FAQ |
+| `src/views/Home.astro` | Homepage, in italiano su `/` e in inglese su `/en/`: hero, per chi, problema, modello, confronto, prova, prezzi, FAQ |
 | `src/views/Pricing.astro` | Pagina prezzi, su `/pricing` e `/en/pricing`: piani Partner e Fractional Team, MVP e a progetto, garanzia, FAQ |
 | `src/views/CaseStudy.astro` | Template caso studio, su `/case-study/<slug>/` e `/en/case-study/<slug>/`: problema → soluzione → risultati, con funnel chart animato, count-up e prima/dopo |
 | `src/pages/` | Le rotte: ogni pagina tradotta è un file sottile che passa `lang` alla sua vista; quelle inglesi stanno in `src/pages/en/` |

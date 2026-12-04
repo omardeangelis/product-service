@@ -19,9 +19,9 @@ export const GET: APIRoute = async ({ site }) => {
 
   const text = `# ${SITE.name}
 
-> ${SITE.name} è lo studio europeo di product engineering fondato da ${SITE.founder}: fractional product team per startup e product engineering in abbonamento. ${descrizione}
+> ${SITE.name} è lo studio di product engineering in abbonamento fondato da ${SITE.founder}. ${descrizione}
 
-Vende un fractional product team (product lead, product engineer e product designer senior a prezzo fisso) e product engineering in abbonamento: un senior che pensa al prodotto e porta in produzione ogni settimana, nel team del cliente o sotto il suo marchio in white label. È pensato per founder e CTO di startup e scale-up europee, agenzie di design e software house. Lavora in CET, fattura in euro, in italiano e in inglese. Il metodo definisce i requisiti prima del codice: spec, piano, implementazione con agent e review indipendente. Gli strumenti AI sono usati con termini commerciali che escludono l'addestramento sui dati del cliente. ${SITE.founder} ha 10 anni di prodotti in produzione. Il sito ha una versione inglese su ${url('/en/')}.
+Vende product engineering in abbonamento: un senior che pensa al prodotto, non solo al codice, e porta in produzione ogni settimana, nel team del cliente o sotto il suo marchio in white label. Per le startup offre anche il Fractional Team: un product team senior (product lead, product engineer e product designer) senza doverlo assumere. È pensato per CTO di startup e scale-up, agenzie di design e software house. ${SITE.founder} ha 10 anni di prodotti in produzione. Il sito ha una versione inglese su ${url('/en/')}.
 
 Come funziona:
 
@@ -36,7 +36,7 @@ Come funziona:
 Prezzi IVA esclusa, fattura a inizio periodo, nessun costo di setup.
 
 - Partner: un product engineer senior dedicato, in abbonamento, con accesso diretto al founder. ${formatEuro(PRICES.partner.monthly)} € al mese (mensile) o ${formatEuro(PRICES.partner.quarterlyMonthly)} € al mese (trimestrale, pagato mese per mese). Al massimo ${SLOTS.total} clienti attivi.
-- Fractional Product Team: ${SITE.founder} come product lead, più un product engineer e un product designer senior. ${formatEuro(PRICES.team.sprint)} € a sprint di 2 settimane o ${formatEuro(PRICES.team.quarter)} € a trimestre (${PRICES.team.sprintsPerQuarter} sprint). Si rinnova sprint per sprint.
+- Fractional Team: ${SITE.founder} come product lead, più un product engineer e un product designer senior. ${formatEuro(PRICES.team.sprint)} € a sprint di 2 settimane o ${formatEuro(PRICES.team.quarter)} € a trimestre (${PRICES.team.sprintsPerQuarter} sprint). Si rinnova sprint per sprint.
 - MVP in 6 settimane: dalla discovery al primo rilascio in produzione, ${formatEuro(PRICES.mvp.monthly)} € al mese.
 - A progetto: scope chiuso, prezzo fisso concordato prima di iniziare, preventivo in 48 ore.
 
@@ -44,7 +44,7 @@ Prezzi IVA esclusa, fattura a inizio periodo, nessun costo di setup.
 
 - [Home](${url('/')}): il modello in abbonamento, il confronto con le alternative e gli articoli: casi studio e release
 - [Prezzi](${url('/pricing/')}): piani Partner e Fractional Team, MVP, lavoro a progetto e domande frequenti su prezzi, pause e garanzia
-- [Home in inglese](${url('/en/')}) e [prezzi in inglese](${url('/en/pricing/')}): la stessa offerta per founder e CTO europei
+- [Home in inglese](${url('/en/')}) e [prezzi in inglese](${url('/en/pricing/')}): la stessa offerta in inglese
 
 ## Casi studio
 

@@ -7,7 +7,7 @@ created: 2026-12-04
 updated: 2026-12-04
 ---
 
-# Spec: versione inglese e riposizionamento come Fractional Team
+# Spec: versione inglese e piano Team rinominato Fractional Team
 
 ---
 
@@ -17,13 +17,15 @@ updated: 2026-12-04
 
 > (decisione) Inglese su /en, l'italiano resta sulla radice.
 
-> DPA direi quello di Anthropic usando io Claude Code unicamente, e per AI Act la cosa più sicura è promettere il non addestramento sui dati del cliente; per i modelli con hosting in UE al momento non penso.
+> Vorrei che tu mantenessi ancora il concetto di product engineering che era già presente prima e la variazione sul "Team" la facessi solo sul piano Team che c'è in home e nel pricing. Il resto dei testi andava bene come prima, non modificarlo.
+
+> (decisione) Togli le sezioni Metodo e Perché noi: home come prima.
 
 ---
 
 ## Context
 
-La strategia di pubblicazione LinkedIn (dicembre 2026) sposta il pubblico su founder e CTO di startup europee, con post in inglese che portano a casi studio e prezzi. Oggi il sito è solo in italiano: un CTO di Berlino che arriva da un post legge una pagina che non capisce. La strategia sposta anche l'offerta da vendere: il piano Team diventa il **Fractional Product Team**, il prodotto da far crescere verso la software house.
+La strategia di pubblicazione LinkedIn (dicembre 2026) sposta il pubblico su founder e CTO di startup europee, con post in inglese che portano a casi studio e prezzi. Oggi il sito è solo in italiano: un CTO di Berlino che arriva da un post legge una pagina che non capisce. La strategia sposta anche l'offerta da vendere: il piano Team diventa il **Fractional Team**. Il resto del posizionamento (product engineering in abbonamento) resta com'è.
 
 Persone (da [[personas]]): **Founder o CTO di startup europea** (nuova, primaria), CTO di scale-up, software house e agenzie (white label).
 
@@ -33,8 +35,8 @@ Persone (da [[personas]]): **Founder o CTO di startup europea** (nuova, primaria
 
 - Tradurre /showcase/, le release, /termini e /benvenuto: restano in italiano. La home inglese mostra solo gli articoli scritti in inglese e linka il log italiano dicendolo.
 - Tradurre i casi studio dati-da-excel e motion-design (MotionDemos ha testi italiani): si aggiungono quando servono a un post.
-- Promettere un DPA dello studio o modelli AI ospitati in UE.
-- Un servizio MCP-first sul sito: resta un tema dei post finché l'MCP di SeVedemo non è in produzione.
+- Riscrivere i testi italiani esistenti, oltre al piano Team.
+- Sezioni nuove in home (metodo, vantaggi europei) e un servizio MCP-first: restano temi dei post.
 - Rifare og.png: l'immagine resta quella attuale.
 
 ---
@@ -52,13 +54,10 @@ Persone (da [[personas]]): **Founder o CTO di startup europea** (nuova, primaria
 
 **Offerta e messaggi (entrambe le lingue)**
 
-- **AC7.** Il piano Team si chiama "Fractional Team" in home, prezzi, FAQ, JSON-LD e `/llms.txt`. Il Partner resta product engineering in abbonamento.
-- **AC8.** La hero parla a founder e CTO di startup e nomina fractional team, metodo, stesso fuso, fatturazione in euro. Il primo pubblico del selettore "Per chi" è la startup; il terzo nomina le software house.
-- **AC9.** Una sezione "Metodo" mostra il flusso spec → plan → implement → review e linka le specifiche pubbliche del repository come prova.
-- **AC10.** Una sezione "Perché noi" mostra stesso fuso orario, fatturazione in euro, dati del cliente nei suoi sistemi e nessun addestramento AI sui dati del cliente. Nessun testo promette un DPA o hosting UE dei modelli.
-- **AC11.** Le FAQ rispondono a: cos'è un fractional product team, se lo studio lavora fuori dall'Italia, come usa l'AI con i dati del cliente.
-- **AC12.** I testi nuovi sono in prosa asciutta, alla prima persona plurale, senza formule "non è X, è Y".
+- **AC7.** Il piano Team si chiama "Fractional Team" nella sezione prezzi della home, nella pagina prezzi (con le FAQ che lo nominano), nel JSON-LD e in `/llms.txt`, e la sua descrizione lo presenta come il product team senior della startup, senza doverlo assumere. Il Partner resta product engineering in abbonamento.
+- **AC8.** Tutti gli altri testi italiani restano quelli di prima (decisione di Omar, 2026-12-04): hero, per chi, problema, modello, confronto, prova, FAQ, CTA e meta description. I testi inglesi ne sono la traduzione fedele, alla stessa persona (prima singolare dove l'italiano la usa).
+- **AC9.** La home non ha sezioni nuove: metodo e vantaggi europei restano temi dei post.
 
 **Gate**
 
-- **AC13.** `npm run build` passa.
+- **AC10.** `npm run build` passa.

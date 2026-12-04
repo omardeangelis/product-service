@@ -91,7 +91,7 @@ const home = path(lang, '/');
           ) : nav === 'minimal' ? null : (
             <div class="nav-links">
               <a href={`${home}#modello`}>{t.nav.how}</a>
-              <a href={`${home}#metodo`}>{t.nav.method}</a>
+              <a href={`${home}#confronto`}>{t.nav.compare}</a>
               <a href={lang === 'it' ? '/showcase/' : '/en/#shipped'} class:list={[{ 'active-link': active === 'showcase' }]} aria-current={active === 'showcase' ? 'page' : undefined}>{t.nav.showcase}</a>
               <a href={path(lang, '/pricing')} class:list={[{ 'active-link': active === 'pricing' }]} aria-current={active === 'pricing' ? 'page' : undefined}>{t.nav.pricing}</a>
               {other && <a class="lang-switch" href={alternates[other]} hreflang={LOCALE[other]} lang={other} title={t.langSwitch.title}>{t.langSwitch.label}</a>}

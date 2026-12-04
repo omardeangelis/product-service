@@ -17,8 +17,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = HOME[lang];
 const alternates = { it: path('it', '/'), en: path('en', '/') };
-// Prove del metodo: le specifiche del sito stesso, nel repository pubblico.
-const SPECS_URL = 'https://github.com/omardeangelis/product-service/tree/main/brain/specs';
 
 const slotsFree = SLOTS.total - SLOTS.taken;
 const slotsLabel = slotsFree === 0 ? t.slots.full : slotsFree === 1 ? t.slots.one : t.slots.many(slotsFree);
@@ -200,64 +198,17 @@ const delays = ['.15s', '.65s', '1.15s', '1.65s'];
     </div>
   </section>
 
-  <!-- ============ 03 METODO — spec → plan → implement → review ============ -->
-  <section id="metodo" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head center reveal">
-        <div class="eyebrow"><span class="num">03</span> {t.method.eyebrow}</div>
-        <h2 set:html={t.method.h2} />
-        <p class="lead">{t.method.lead}</p>
-      </div>
-      <ol class="method-steps">
-        {
-          t.method.steps.map(([h, p], i) => (
-            <li class:list={['card', 'method-step', 'reveal', i > 0 && `d${Math.min(i, 3)}`]}>
-              <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
-              <h3 lang="en">{h}</h3>
-              <p>{p}</p>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="method-note reveal">
-        <a href={SPECS_URL} target="_blank" rel="noopener">{t.method.proof} ↗</a>
-        <span>{t.method.ai}</span>
-      </p>
-    </div>
-  </section>
+  <!-- ============ 03 CONFRONTO ============ -->
+  <Confronto lang={lang} num="03" />
 
-  <!-- ============ 04 CONFRONTO ============ -->
-  <Confronto lang={lang} num="04" />
+  <!-- ============ 04 LA PROVA ============ -->
+  <Showcase lang={lang} num="04" />
 
-  <!-- ============ 05 LA PROVA ============ -->
-  <Showcase lang={lang} num="05" />
-
-  <!-- ============ 06 EUROPA — vantaggi di uno studio europeo ============ -->
-  <section id="europa">
+  <!-- ============ 05 PRICING ============ -->
+  <section id="pricing">
     <div class="wrap">
       <div class="section-head reveal">
-        <div class="eyebrow"><span class="num">06</span> {t.europe.eyebrow}</div>
-        <h2 set:html={t.europe.h2} />
-      </div>
-      <div class="grid grid-3">
-        {
-          t.europe.cards.map(([h, p], i) => (
-            <div class:list={['card', 'eu-card', 'reveal', i > 0 && `d${i}`]}>
-              <h3>{h}</h3>
-              <p>{p}</p>
-            </div>
-          ))
-        }
-      </div>
-      <p class="eu-langs reveal">{t.europe.langs}</p>
-    </div>
-  </section>
-
-  <!-- ============ 07 PRICING ============ -->
-  <section id="pricing" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="eyebrow"><span class="num">07</span> {t.pricing.eyebrow}</div>
+        <div class="eyebrow"><span class="num">05</span> {t.pricing.eyebrow}</div>
         <h2>{t.pricing.h2}</h2>
         <p class="lead">{t.pricing.lead}</p>
       </div>
@@ -349,11 +300,11 @@ const delays = ['.15s', '.65s', '1.15s', '1.65s'];
     </div>
   </section>
 
-  <!-- ============ 08 FAQ ============ -->
+  <!-- ============ 06 FAQ ============ -->
   <section class="faq" id="faq" style="padding-top:0">
     <div class="wrap" style="max-width:800px">
       <div class="section-head reveal">
-        <div class="eyebrow"><span class="num">08</span> {t.faq.eyebrow}</div>
+        <div class="eyebrow"><span class="num">06</span> {t.faq.eyebrow}</div>
         <h2>{t.faq.h2}</h2>
       </div>
       {
@@ -733,21 +684,6 @@ const delays = ['.15s', '.65s', '1.15s', '1.65s'];
     .bubble{max-width:88%;padding:10px 14px;font-size:.9rem}
   }
 
-  /* ---------- metodo ---------- */
-  .method-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:none}
-  .method-step{padding:28px 26px}
-  .method-step h3{margin:6px 0 10px}
-  .method-step p{color:var(--muted);font-size:.95rem;margin:0}
-  .method-note{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.92rem;color:var(--muted)}
-  .method-note a{color:var(--ink);font-weight:600}
-  @media(max-width:960px){.method-steps{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:640px){.method-steps{grid-template-columns:1fr}}
-
-  /* ---------- europa ---------- */
-  .eu-card{padding:28px 30px}
-  .eu-card h3{margin:0 0 10px}
-  .eu-card p{color:var(--muted);margin:0}
-  .eu-langs{margin-top:24px;color:var(--muted);font-size:.92rem}
 </style>
 
 <script>
