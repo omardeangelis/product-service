@@ -87,15 +87,26 @@ nav{
 .nav-links a.active-link{color:var(--ink);font-weight:600}
 .nav-links .btn{padding:10px 20px;font-size:.9rem}
 .back{font-size:.95rem;color:var(--muted);text-decoration:none}
-/* cambio lingua nella nav: resta visibile anche sotto i 900px, accanto al bottone */
+/* cambio lingua nella nav: resta visibile anche sotto i 900px, accanto al bottone. Sotto i 900px diventa la sigla
+   (EN/IT) e lo spazio fra i due si stringe, così il bottone non va a capo e non tocca il logo, fino a 280px. */
 .nav-links a.lang-switch{font-size:.85rem;font-weight:600;letter-spacing:.02em;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.lang-switch .ls-short{display:none}
 .back:hover{color:var(--ink)}
-@media(max-width:900px){.nav-links a:not(.btn):not(.lang-switch){display:none}}
+@media(max-width:900px){
+  .nav-links a:not(.btn):not(.lang-switch){display:none}
+  .nav-links{gap:12px}
+  .nav-links .btn{white-space:nowrap}
+  .nav-links a.lang-switch{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:32px;padding:0 9px;font-size:.78rem;letter-spacing:.04em}
+  .lang-switch .ls-long{display:none}
+  .lang-switch .ls-short{display:inline}
+}
 /* 280 px: «Prenota una call» resta su una riga e lascia respiro al logo, anche col testo a 1,25x (AC28) */
 @media(max-width:360px){
   nav .wrap{padding:0 16px}
   .logo{font-size:.85rem}
   .nav-links .btn{white-space:nowrap;padding:10px 9px;font-size:.8rem}
+  .nav-links{gap:8px}
+  .nav-links a.lang-switch{min-width:34px;padding:0 6px}
 }
 
 /* ---------- buttons ---------- */

@@ -20,7 +20,7 @@ export const SITE = {
   // Titolo e descrizione di default delle pagine, per lingua, stanno in src/i18n/ui.ts.
   calUrl: 'https://cal.com/omar-de-angelis-n0ghex/just-talk',
   email: 'omardeangelis.business@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/omar-de-angelis-879b5614b/',
+  linkedin: 'https://www.linkedin.com/in/omar-de-angelis/',
 } as const;
 
 // Capienza del piano Partner. Quando un abbonamento parte o si chiude,
