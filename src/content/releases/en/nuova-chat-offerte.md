@@ -37,7 +37,7 @@ The assistant works out role, skills, category, areas and seniority, writes them
 
 On the right you see the offer as freelancers will read it, with a bar showing how far along you are and what's missing. Every answer goes into the right field and stays in the chat as a row with its own «Change», so you can go back without starting over.
 
-If you don't have a precise budget, just say so: the assistant proposes the range of freelancers with similar skills on the platform and marks it in the offer as its own proposal. You can change it whenever you want.
+If you don't have a precise budget, just say so. When there are enough freelancers with similar skills on the platform, the assistant proposes the range most of them ask for. When there are only a few, it estimates one and stays close to what they ask. Either way it marks the rate in the offer as its own proposal, and the rate goes in only when you confirm it.
 
 ![The user says they don't have a precise budget and the assistant proposes €300–350 a day, the range of freelancers with similar skills](/releases/nuova-chat/2-tariffa.jpg)
 
@@ -47,7 +47,7 @@ Once it has everything, the assistant writes the description from what you told 
 
 ## The chat stays during review
 
-During review the offer is split into sections: title and category, details, skills, description. The assistant sits next to it. You select a section and tell it what to change: «Write Product Engineer Senior» rewrites the title, «I'd like to raise the rate to 350-410» updates the rate and shows you the before and after.
+During review the offer is split into sections: title and category, details, skills, description. The assistant sits next to it. You select a section and tell it what to change: «Write Product Engineer Senior» rewrites the title, «I'd like to raise the rate to 350-410» updates the rate and shows you the before and after. The assistant changes only what you asked for, and tells you when a request goes beyond the platform's limits.
 
 Every change can be undone, the suggestions under the chat follow the section you're on (shorter, more specific, more technical description) and if you'd rather do it yourself there's a pencil on every section.
 
@@ -64,4 +64,4 @@ We rebuilt the UI and the motion too. In a chat that writes a document for you, 
 - with no budget, the assistant proposes the rate of freelancers with similar skills;
 - during review you tell the assistant what to change, section by section, and you can always undo.
 
-More and more users will reach SeVedemo through an agent. Whoever comes in through the interface should find the same care.
+More and more people get things done every day by talking to a model. Our focus is bringing this way of interacting into the products we build, inside the interface people already use, with the same care as everything else.

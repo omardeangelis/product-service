@@ -35,7 +35,7 @@ L'assistente ricava ruolo, competenze, categoria, ambiti e livello, li scrive ne
 
 A destra c'è l'offerta così come la leggeranno i freelance, con una barra che segna a che punto sei e cosa manca. Ogni risposta entra nel campo giusto e resta in chat come una riga con il suo «Cambia», così torni indietro senza ricominciare.
 
-Se non hai un budget preciso basta dirlo: l'assistente propone la fascia dei freelance con competenze simili in piattaforma e la segna nell'offerta come sua proposta. La puoi cambiare quando vuoi.
+Se non hai un budget preciso basta dirlo. Quando in piattaforma ci sono abbastanza freelance con competenze simili, l'assistente propone la fascia che chiede la maggior parte di loro. Quando sono pochi, la stima restando vicino a quello che chiedono. In entrambi i casi la segna nell'offerta come sua proposta, e la tariffa entra solo quando la confermi.
 
 ![L'utente risponde di non avere un budget preciso e l'assistente propone 300–350 € al giorno, la fascia dei freelance con competenze simili](/releases/nuova-chat/2-tariffa.jpg)
 
@@ -45,7 +45,7 @@ Quando ha tutto, l'assistente scrive la descrizione a partire da quello che gli 
 
 ## La chat resta anche in revisione
 
-In revisione l'offerta è divisa in sezioni: titolo e categoria, dettagli, competenze, descrizione. Accanto c'è l'assistente. Selezioni una sezione e gli dici cosa cambiare: «Scrivi Product Engineer Senior» riscrive il titolo, «Vorrei che alzassimo la tariffa a 350-410» aggiorna la tariffa e ti mostra il prima e il dopo.
+In revisione l'offerta è divisa in sezioni: titolo e categoria, dettagli, competenze, descrizione. Accanto c'è l'assistente. Selezioni una sezione e gli dici cosa cambiare: «Scrivi Product Engineer Senior» riscrive il titolo, «Vorrei che alzassimo la tariffa a 350-410» aggiorna la tariffa e ti mostra il prima e il dopo. L'assistente cambia solo quello che hai chiesto, e se una richiesta va oltre i limiti della piattaforma te lo dice.
 
 Ogni modifica si può annullare, i suggerimenti sotto la chat cambiano con la sezione (più corto, più specifico, descrizione più tecnica) e chi preferisce fare da sé ha la matita su ogni sezione.
 
@@ -62,4 +62,4 @@ Abbiamo rifatto anche UI e motion. In una chat che scrive un documento al posto 
 - senza budget, l'assistente propone la tariffa dei freelance con competenze simili;
 - in revisione chiedi all'assistente cosa cambiare, sezione per sezione, e puoi sempre annullare.
 
-Sempre più utenti arriveranno a SeVedemo tramite un agent. Chi entra dall'interfaccia deve trovare la stessa cura.
+Sempre più persone, ogni giorno, sbrigano le proprie cose parlando con un modello. La nostra attenzione è portare questo modo di interagire dentro i prodotti che sviluppiamo, nell'interfaccia che le persone usano già, con la stessa cura del resto.
