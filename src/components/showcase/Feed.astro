@@ -4,22 +4,31 @@
  * Le due etichette del bottone sono impilate nella stessa cella: la larghezza è quella della più lunga e non
  * cambia quando si scambiano. L'esito passa dalla regione di stato: "copiato" la legge solo lo screen reader
  * (a vista c'è già l'etichetta), l'errore si vede sotto il riquadro, in posizione assoluta, senza spingere niente.
- * Il comportamento sta in `src/scripts/showcase.ts` (bindFeed).
+ * Il comportamento sta in `src/scripts/showcase.ts` (bindFeed). In inglese il feed è /en/rss.xml.
  */
+import type { Lang } from '../../i18n';
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'it' } = Astro.props;
+const T = {
+  it: { copy: 'Copia il feed RSS', ok: 'Link del feed copiato', error: 'Copia non riuscita: ', link: 'Feed RSS', path: '/rss.xml' },
+  en: { copy: 'Copy the RSS feed', ok: 'Feed link copied', error: 'Copy failed: ', link: 'RSS feed', path: '/en/rss.xml' },
+}[lang];
 ---
 
 <div class="feed-box">
-  <button type="button" class="feed solo-js" data-copy-feed data-feed-url="https://spatalo.tech/rss.xml" hidden>
+  <button type="button" class="feed solo-js" data-copy-feed data-feed-url={new URL(T.path, Astro.site).href} data-feed-error={T.error} hidden>
     <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
       <circle cx="3" cy="13" r="1.8" fill="currentColor"></circle>
       <path d="M1.5 7.2a7.3 7.3 0 0 1 7.3 7.3M1.5 1.8a12.7 12.7 0 0 1 12.7 12.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
     </svg>
     <span class="feed-labels">
-      <span data-feed-label>Copia il feed RSS</span>
-      <span data-feed-label-ok>Link del feed copiato</span>
+      <span data-feed-label>{T.copy}</span>
+      <span data-feed-label-ok>{T.ok}</span>
     </span>
   </button>
-  <a class="feed-link" href="/rss.xml">Feed RSS</a>
+  <a class="feed-link" href={T.path}>{T.link}</a>
   <p class="feed-status" role="status" data-feed-status></p>
 </div>
 

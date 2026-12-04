@@ -13,59 +13,87 @@ import Scheda from './showcase/Scheda.astro';
 import Filtri from './showcase/Filtri.astro';
 import Feed from './showcase/Feed.astro';
 import { getArticles, annoRif } from '../data/articoli';
-import { ctaLabel, dayMonth, monthOf } from '../data/articoli-testi';
+import { ctaLabel, dayMonth, monthOf, showcasePath } from '../data/articoli-testi';
+import type { Lang } from '../i18n';
+
+/* In inglese (/en/) la sezione mostra gli articoli tradotti e porta a /en/showcase/. */
+interface Props {
+  lang?: Lang;
+  /** numero della sezione nella home */
+  num?: string;
+}
+const { lang = 'it', num = '04' } = Astro.props;
+const en = lang === 'en';
 
 const LIMITE = 8;
-const articoli = await getArticles();
+const articoli = await getArticles(lang);
 const anno = annoRif(articoli);
 const n = articoli.length;
 const piuRecente = articoli[0].date;
-const daMese = monthOf(articoli[n - 1].date);
+const daMese = monthOf(articoli[n - 1].date, lang);
 
 const primi = (tag?: string) => articoli.filter((a) => !tag || a.tag === tag).slice(0, LIMITE);
 const visibili = new Set(primi().map((a) => a.id));
 const unione = new Set([...visibili, ...primi('caso-studio').map((a) => a.id), ...primi('release').map((a) => a.id)]);
 const schede = articoli.filter((a) => unione.has(a.id));
-const etichetta = ctaLabel('all', n);
+const etichetta = ctaLabel('all', n, lang);
+const tutti = showcasePath(lang);
 ---
 
-<section class="showcase" id="shipped" data-showcase-home>
+<section class="showcase" id="shipped" data-showcase-home data-lang={lang}>
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow"><span class="num">04</span> La prova</div>
-      <h2 lang="en">Code is cheap. Show me production.</h2>
-      <p class="lead">
-        Cosa ho portato davvero in produzione: singole feature, casi studio di grandi progetti e ricerche personali che
-        porto avanti.
-      </p>
-      <p class="sh-stat">
-        <b>{n} articoli da {daMese}</b> · l'ultimo <time datetime={piuRecente} data-rel-riga>il {dayMonth(piuRecente, anno)}</time>
-      </p>
+      <div class="eyebrow"><span class="num">{num}</span> {en ? 'The proof' : 'La prova'}</div>
+      <h2 lang={en ? undefined : 'en'}>Code is cheap. Show me production.</h2>
+      {
+        en ? (
+          <p class="lead">
+            What I’ve actually shipped to production: individual features, case studies of large projects and personal
+            research I keep pursuing.
+          </p>
+        ) : (
+          <p class="lead">
+            Cosa ho portato davvero in produzione: singole feature, casi studio di grandi progetti e ricerche personali
+            che porto avanti.
+          </p>
+        )
+      }
+      {
+        en ? (
+          <p class="sh-stat">
+            <b>{n} articles since {daMese}</b> · last published <time datetime={piuRecente} data-rel-riga>on {dayMonth(piuRecente, anno, 'en')}</time>
+          </p>
+        ) : (
+          <p class="sh-stat">
+            <b>{n} articoli da {daMese}</b> · l'ultimo <time datetime={piuRecente} data-rel-riga>il {dayMonth(piuRecente, anno)}</time>
+          </p>
+        )
+      }
     </div>
     <div class="sh-tools">
-      <Filtri articoli={articoli} />
+      <Filtri articoli={articoli} lang={lang} />
       {/* frecce della fila: solo con JS e con un puntatore fine (src/scripts/fila.ts) */}
       <div class="sc-arrows" data-arrows>
-        <button type="button" class="sc-arrow solo-js" data-fila-prev aria-label="Articoli più recenti" aria-disabled="true" hidden>
+        <button type="button" class="sc-arrow solo-js" data-fila-prev aria-label={en ? 'More recent articles' : 'Articoli più recenti'} aria-disabled="true" hidden>
           <span aria-hidden="true">←</span>
         </button>
-        <button type="button" class="sc-arrow solo-js" data-fila-next aria-label="Articoli meno recenti" hidden>
+        <button type="button" class="sc-arrow solo-js" data-fila-next aria-label={en ? 'Older articles' : 'Articoli meno recenti'} hidden>
           <span aria-hidden="true">→</span>
         </button>
       </div>
     </div>
   </div>
 
-  <ol class="sc-strip" aria-label="Ultimi articoli">
+  <ol class="sc-strip" aria-label={en ? 'Latest articles' : 'Ultimi articoli'}>
     {
       schede.map((a) => (
         <li data-tag={a.tag} hidden={!visibili.has(a.id)}>
-          <Scheda a={a} anno={anno} variant="home" />
+          <Scheda a={a} anno={anno} variant="home" pagina={lang} />
         </li>
       ))
     }
     <li class="sc-strip-fine" aria-hidden="true">
-      <a class="sc-card sc-all" href="/showcase/" tabindex="-1" data-cta>
+      <a class="sc-card sc-all" href={tutti} tabindex="-1" data-cta>
         <b data-cta-label>{etichetta}</b> <span>→</span>
       </a>
     </li>
@@ -73,10 +101,10 @@ const etichetta = ctaLabel('all', n);
 
   <div class="wrap">
     <div class="hf">
-      <a class="hf-all" href="/showcase/" data-cta>
+      <a class="hf-all" href={tutti} data-cta>
         <span data-cta-label>{etichetta}</span> <span aria-hidden="true">→</span>
       </a>
-      <Feed />
+      <Feed lang={lang} />
     </div>
   </div>
 </section>

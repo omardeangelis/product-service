@@ -16,7 +16,7 @@
  *   e `[data-feed-status]` con `role="status"`;
  * - date: `time[datetime][data-rel]` (scheda) e `[data-rel-riga]` (riga della home), vedi aggiornaDate.
  */
-import { ctaLabel, countAnnouncement, isTag, oggiLocale, relDay, type TagFilter } from '../data/articoli-testi';
+import { ctaLabel, countAnnouncement, isTag, linguaPagina, oggiLocale, relDay, showcasePath, type TagFilter } from '../data/articoli-testi';
 
 /** Rivela i controlli `.solo-js` dentro `root` e segna il contenitore con `data-js`. */
 export function rivelaControlli(root: HTMLElement) {
@@ -47,6 +47,7 @@ export function bindTags(
   const groups = [...root.querySelectorAll<HTMLElement>('[data-group]')];
   const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
   const count = root.querySelector<HTMLElement>('[data-count]');
+  const lang = linguaPagina(root.ownerDocument);
   const totale = (tag: TagFilter) => Number(chips.find((c) => c.dataset.filter === tag)?.dataset.total ?? 0);
 
   const apply = (richiesto: string, { iniziale = false }: { iniziale?: boolean } = {}) => {
@@ -62,12 +63,12 @@ export function bindTags(
     groups.forEach((g) => (g.hidden = !g.querySelector('[data-tag]:not([hidden])')));
     const total = totale(tag);
     root.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((a) => {
-      a.href = tag === 'all' ? '/showcase/' : `/showcase/?tag=${tag}`;
+      a.href = tag === 'all' ? showcasePath(lang) : `${showcasePath(lang)}?tag=${tag}`;
       const label = a.querySelector<HTMLElement>('[data-cta-label]');
-      if (label) label.textContent = ctaLabel(tag, total);
+      if (label) label.textContent = ctaLabel(tag, total, lang);
     });
     // al caricamento non si annuncia niente: si annuncia solo un cambio scelto da chi visita
-    if (count && !iniziale) count.textContent = countAnnouncement(tag, shown.length, total);
+    if (count && !iniziale) count.textContent = countAnnouncement(tag, shown.length, total, lang);
     onChange?.(tag, { iniziale, shown, groups: groups.filter((g) => !g.hidden) });
     return tag;
   };
@@ -125,7 +126,8 @@ export function bindFeed(root: HTMLElement) {
         btn.setAttribute('data-copiato', '');
         if (status) {
           status.setAttribute('data-esito', 'ok');
-          status.textContent = 'Link del feed copiato';
+          // stesso testo dell'etichetta «copiato», già nella lingua della pagina
+          status.textContent = btn.querySelector('[data-feed-label-ok]')?.textContent ?? '';
         }
         timer = window.setTimeout(reset, DURATA_COPIATO);
       } catch {
@@ -134,7 +136,7 @@ export function bindFeed(root: HTMLElement) {
         const link = document.createElement('span');
         link.className = 'feed-url';
         link.textContent = url;
-        status.replaceChildren('Copia non riuscita: ', link);
+        status.replaceChildren(btn.dataset.feedError ?? 'Copia non riuscita: ', link);
       }
     };
     btn.addEventListener('click', onClick);
@@ -159,11 +161,12 @@ export function bindFeed(root: HTMLElement) {
  *   diventa «l'ultimo ieri», «l'ultimo 5 giorni fa», «l'ultimo oggi»; oltre 6 giorni resta «l'ultimo il 15 nov».
  */
 export function aggiornaDate(root: ParentNode, oggi: string = oggiLocale()) {
+  const lang = linguaPagina();
   root.querySelectorAll<HTMLElement>('[data-rel], [data-rel-riga]').forEach((el) => {
     const iso = el.getAttribute('datetime') ?? el.dataset.date;
     if (!iso) return;
     el.dataset.abs ??= el.textContent ?? '';
-    el.textContent = relDay(iso, oggi) ?? el.dataset.abs;
+    el.textContent = relDay(iso, oggi, lang) ?? el.dataset.abs;
   });
 }
 

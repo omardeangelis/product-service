@@ -1,0 +1,16 @@
+---
+import CaseStudy from '../../../views/CaseStudy.astro';
+import { getCaseStudies } from '../../../data/casi-studio';
+import { path } from '../../../i18n';
+
+export async function getStaticPaths() {
+  return (await getCaseStudies('en')).map((cs) => ({
+    params: { slug: cs.slug },
+    props: { cs, alternates: { it: path('it', `/case-study/${cs.slug}/`), en: cs.href } },
+  }));
+}
+
+const { cs, alternates } = Astro.props;
+---
+
+<CaseStudy cs={cs} lang="en" alternates={alternates} />

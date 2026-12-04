@@ -5,12 +5,30 @@
  * data-nasconde-float segna la sezione che nasconde la CTA flottante mentre la Firma è in vista.
  */
 import { SITE } from '../../config';
+import { path, type Lang } from '../../i18n';
 
 interface Props {
   caseStudy?: { href: string };
+  lang?: Lang;
 }
 
-const { caseStudy } = Astro.props;
+const { caseStudy, lang = 'it' } = Astro.props;
+const T = {
+  it: {
+    role: 'Product Engineer · 10 anni di release in produzione',
+    text: 'In questi articoli e su LinkedIn racconto le release dei prodotti dei miei clienti. Vuoi lo stesso ritmo di rilasci per i tuoi prodotti? Prenota una chiamata di 30 minuti: guardiamo insieme il prodotto e ti dico se posso aiutarti.',
+    cta: 'Prenota una call di 30 min',
+    caseStudy: 'Leggi il caso studio completo',
+    more: 'Altri articoli',
+  },
+  en: {
+    role: 'Product Engineer · 10 years of releases in production',
+    text: 'In these articles and on LinkedIn I write about the releases of my clients’ products. Want the same release pace for your products? Book a 30-minute call: we look at the product together and I’ll tell you whether I can help.',
+    cta: 'Book a 30-minute call',
+    caseStudy: 'Read the full case study',
+    more: 'More articles',
+  },
+}[lang];
 ---
 
 <section class="firma" data-nasconde-float>
@@ -20,18 +38,14 @@ const { caseStudy } = Astro.props;
         <img class="firma-avatar" src={SITE.founderPhoto} width="48" height="48" alt="" loading="lazy" decoding="async" />
         <div>
           <b>{SITE.founder}</b>
-          <span>Product Engineer · 10 anni di release in produzione</span>
+          <span>{T.role}</span>
         </div>
       </div>
-      <p>
-        In questi articoli e su LinkedIn racconto le release dei prodotti dei miei clienti. Vuoi lo stesso ritmo di
-        rilasci per i tuoi prodotti? Prenota una chiamata di 30 minuti: guardiamo insieme il prodotto e ti dico se posso
-        aiutarti.
-      </p>
+      <p>{T.text}</p>
       <div class="firma-actions">
-        <a class="btn btn-primary" href={SITE.calUrl} target="_blank" rel="noopener">Prenota una call di 30 min</a>
-        <a class="firma-link" href={caseStudy?.href ?? '/showcase/'}>
-          {caseStudy ? 'Leggi il caso studio completo' : 'Altri articoli'}
+        <a class="btn btn-primary" href={SITE.calUrl} target="_blank" rel="noopener">{T.cta}</a>
+        <a class="firma-link" href={caseStudy?.href ?? path(lang, '/showcase/')}>
+          {caseStudy ? T.caseStudy : T.more}
         </a>
       </div>
     </div>

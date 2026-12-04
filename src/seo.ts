@@ -1,4 +1,6 @@
-import { PRICES, SITE } from './config';
+import { GUARANTEE, PRICES, SITE } from './config';
+import { type Lang, LOCALE, path } from './i18n';
+import { UI } from './i18n/ui';
 
 /*
  * Dati strutturati (JSON-LD) per motori di ricerca e motori AI.
@@ -12,15 +14,18 @@ export type LdNode = Record<string, unknown>;
 export const ldId = (site: URL, node: 'org' | 'founder' | 'website') => new URL(`/#${node}`, site).href;
 
 /** Lo studio, il suo fondatore e il sito: uguali su ogni pagina. */
-export function sharedGraph(site: URL): LdNode[] {
+export function sharedGraph(site: URL, lang: Lang = 'it'): LdNode[] {
+  // @id e url restano quelli della radice: è lo stesso studio e lo stesso sito in entrambe le lingue.
   const home = new URL('/', site).href;
+  const description = UI[lang].description.replace('{days}', String(GUARANTEE.days));
   return [
     {
       '@type': 'Organization',
       '@id': ldId(site, 'org'),
       name: SITE.name,
       url: home,
-      description: SITE.description,
+      description,
+      areaServed: 'Europe',
       founder: { '@id': ldId(site, 'founder') },
     },
     {
@@ -37,7 +42,7 @@ export function sharedGraph(site: URL): LdNode[] {
       '@id': ldId(site, 'website'),
       name: SITE.name,
       url: home,
-      inLanguage: 'it-IT',
+      inLanguage: [LOCALE.it, LOCALE.en],
       publisher: { '@id': ldId(site, 'org') },
     },
   ];
@@ -60,14 +65,43 @@ function offerta(name: string, price: number, unit: LdNode): LdNode {
   };
 }
 
-const alMese: LdNode = { unitCode: 'MON', unitText: 'mese' };
+const PIANI = {
+  it: {
+    month: 'mese',
+    partner: ['Partner', 'Un product engineer senior dedicato, nel team del cliente, in abbonamento.', 'Partner mensile', 'Partner trimestrale'],
+    team: [
+      'Fractional Team',
+      `${SITE.founder} come product lead, più un product engineer e un product designer senior. Si rinnova sprint per sprint.`,
+      'Fractional Team a sprint',
+      'Fractional Team a trimestre',
+    ],
+    sprint: 'sprint di 2 settimane',
+    quarter: (n: number) => `trimestre (${n} sprint)`,
+    mvp: ['MVP in 6 settimane', 'Dalla discovery al primo rilascio in produzione, con metriche dal giorno uno.'],
+  },
+  en: {
+    month: 'month',
+    partner: ['Partner', 'A dedicated senior product engineer inside your team, on a monthly subscription.', 'Partner monthly', 'Partner quarterly'],
+    team: [
+      'Fractional Team',
+      `${SITE.founder} as product lead, plus a senior product engineer and a senior product designer. Renews sprint by sprint.`,
+      'Fractional Team per sprint',
+      'Fractional Team per quarter',
+    ],
+    sprint: '2-week sprint',
+    quarter: (n: number) => `quarter (${n} sprints)`,
+    mvp: ['MVP in 6 weeks', 'From discovery to the first production release, with metrics from day one.'],
+  },
+} as const;
 
 /**
  * I piani della pagina /pricing come servizi dello studio, con le loro offerte.
  * I prezzi arrivano da PRICES (src/config.ts), come in home, /pricing e /llms.txt.
  */
-export function pricingGraph(site: URL): LdNode[] {
-  const pricing = new URL('/pricing/', site).href;
+export function pricingGraph(site: URL, lang: Lang = 'it'): LdNode[] {
+  const pricing = new URL(path(lang, '/pricing/'), site).href;
+  const p = PIANI[lang];
+  const alMese: LdNode = { unitCode: 'MON', unitText: p.month };
   const servizio = (slug: string, name: string, description: string, offers: LdNode[]): LdNode => ({
     '@type': 'Service',
     '@id': `${pricing}#${slug}`,
@@ -79,29 +113,22 @@ export function pricingGraph(site: URL): LdNode[] {
   });
 
   return [
-    servizio('partner', 'Partner', 'Un product engineer senior dedicato, nel team del cliente, in abbonamento.', [
-      offerta('Partner mensile', PRICES.partner.monthly, alMese),
-      offerta('Partner trimestrale', PRICES.partner.quarterlyMonthly, {
+    servizio('partner', p.partner[0], p.partner[1], [
+      offerta(p.partner[2], PRICES.partner.monthly, alMese),
+      offerta(p.partner[3], PRICES.partner.quarterlyMonthly, {
         ...alMese,
         // Impegno di 3 mesi, pagato mese per mese.
         billingDuration: { '@type': 'QuantitativeValue', value: 3, unitCode: 'MON' },
       }),
     ]),
-    servizio(
-      'team',
-      'Team',
-      `${SITE.founder} come product lead, più un product engineer e un product designer senior. Si rinnova sprint per sprint.`,
-      [
-        offerta('Team a sprint', PRICES.team.sprint, { unitText: 'sprint di 2 settimane' }),
-        offerta('Team a trimestre', PRICES.team.quarter, {
-          unitCode: 'QAN',
-          unitText: `trimestre (${PRICES.team.sprintsPerQuarter} sprint)`,
-        }),
-      ],
-    ),
-    servizio('mvp', 'MVP in 6 settimane', 'Dalla discovery al primo rilascio in produzione, con metriche dal giorno uno.', [
-      offerta('MVP in 6 settimane', PRICES.mvp.monthly, alMese),
+    servizio('team', p.team[0], p.team[1], [
+      offerta(p.team[2], PRICES.team.sprint, { unitText: p.sprint }),
+      offerta(p.team[3], PRICES.team.quarter, {
+        unitCode: 'QAN',
+        unitText: p.quarter(PRICES.team.sprintsPerQuarter),
+      }),
     ]),
+    servizio('mvp', p.mvp[0], p.mvp[1], [offerta(p.mvp[0], PRICES.mvp.monthly, alMese)]),
   ];
 }
 
@@ -153,7 +180,7 @@ export function articleNode({
     description: description.replace(/<[^>]*>/g, ''),
     url,
     mainEntityOfPage: url,
-    inLanguage: lang === 'en' ? 'en-US' : 'it-IT',
+    inLanguage: LOCALE[lang],
     author: { '@id': ldId(site, 'founder') },
     publisher: { '@id': ldId(site, 'org') },
     ...(published && { datePublished: published }),

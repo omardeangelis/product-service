@@ -3,12 +3,21 @@ domain: _root
 type: personas
 links: ["[[index]]", "[[chore/product]]"]
 created: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-04
 ---
 
 # Personas
 
 Chi visita spatalo.tech e deve uscirne con una call prenotata. Il sito è una marketing page: lo leggono una o due volte, spesso da desktop durante l'orario di lavoro, decidendo se fidarsi di uno studio esterno. Fonte: indicazioni di Omar (2026-11-12).
+
+## Founder o CTO di startup europea
+
+Aggiunta il 2026-12-04 con la strategia LinkedIn: è il pubblico primario, raggiunto con post in inglese.
+
+- **Chi è:** founder o CTO di una startup seed o Series A in un hub europeo (Berlino, Amsterdam, Londra, Parigi, Barcellona, Monaco, Italia). Ha validato l'MVP e deve costruire il prodotto senza ancora un team di prodotto completo.
+- **Cosa cerca:** un team di prodotto senior subito (Fractional Team), con un metodo che definisce i requisiti prima del codice.
+- **Cosa lo convince:** casi studio in inglese con numeri prima/dopo, prezzo fisso; nei post anche stesso fuso orario, fatturazione in euro e nessun addestramento AI sui suoi dati.
+- **Cosa lo fa andare via:** pagine solo in italiano, un'offerta che sembra un freelance singolo, contratti e fatturazione complicati.
 
 ## CTO di startup o scale-up
 
@@ -33,4 +42,4 @@ Chi visita spatalo.tech e deve uscirne con una call prenotata. Il sito è una ma
 
 ## Gap aperti
 
-- Il copy attuale della home parla a "Scale-up / Agency / Startup" (`src/pages/index.astro`, sezione "per chi"): non nomina ancora le software house né il white label.
+- Il copy attuale della home parla a "Scale-up / Agency / Startup" (`src/i18n/home.ts`, sezione "per chi"): non nomina ancora le software house. Il 2026-12-04 Omar ha scelto di lasciare i testi come sono.

@@ -13,21 +13,23 @@ interface Props {
   a: Articolo;
   anno: number;
   variant?: 'home' | 'pagina';
+  /** lingua della pagina che ospita la scheda */
+  pagina?: 'it' | 'en';
 }
-const { a, anno, variant = 'pagina' } = Astro.props;
+const { a, anno, variant = 'pagina', pagina = 'it' } = Astro.props;
 const base = `sc-${a.id}-${variant}`;
 const titleId = `${base}-t`;
 const metaId = `${base}-m`;
 const textId = `${base}-x`;
 const coverIsTitle = !a.cover && !a.metric;
-const lang = langAttr(a);
+const lang = langAttr(a, pagina);
 ---
 
 <a class:list={['sc-card', `is-${variant}`]} href={a.href} aria-labelledby={titleId} aria-describedby={`${metaId} ${textId}`}>
-  <Copertina a={a} titleId={titleId} />
+  <Copertina a={a} titleId={titleId} pagina={pagina} />
   <div class="sc-body">
     <p class="sc-meta" id={metaId}>
-      <time datetime={a.date} data-rel>{dayMonth(a.date, anno)}</time> · {a.project}
+      <time datetime={a.date} data-rel>{dayMonth(a.date, anno, pagina)}</time> · {a.project}
     </p>
     {!coverIsTitle && <h3 class="sc-title" id={titleId} lang={lang}>{a.title}</h3>}
     <p class="sc-text" id={textId} lang={lang} set:html={inlineHtml(a.excerpt)} />

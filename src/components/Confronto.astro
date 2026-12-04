@@ -5,8 +5,17 @@
  * Lo script della simulazione arriva dopo e parte da questo markup.
  * Fino a 760px la board è nascosta e al suo posto c'è la vista statica "Stesso ticket" (AC18), calcolata qui in build.
  */
-import { SPRINTS, SPRINT_DAYS, COLUMNS, LANES, EVENTS, SEED_CODE, SEED_TITLE, stateAt } from '../data/confronto';
+import { SPRINTS, SPRINT_DAYS, COLUMNS, LANES, EVENTS, SEED_CODE, SEED_TITLE, UI_BOARD, stateAt, tr } from '../data/confronto';
+import type { Lang } from '../i18n';
 
+interface Props {
+  lang?: Lang;
+  /** numero della sezione nella home */
+  num?: string;
+}
+const { lang = 'it', num = '03' } = Astro.props;
+const u = UI_BOARD[lang];
+const T = (s: string) => tr(s, lang);
 const final = stateAt(30);
 
 /* vista statica: dove è finito "Nuovo onboarding" in ogni corsia, e in che sprint è andato in produzione */
@@ -21,16 +30,16 @@ const phone = LANES.map((l, li) => {
     .filter((t) => t.shipped && t.id !== seedId)
     .sort((a, b) => (shipDay.get(a.id) ?? 0) - (shipDay.get(b.id) ?? 0))
     .map((t) => t.title);
-  return { key: l.key, name: l.name, col, seed, sprint: seed.shipped ? sprintOf(seedId) : null, others };
+  return { key: l.key, name: T(l.name), col, seed, sprint: seed.shipped ? sprintOf(seedId) : null, others: others.map(T) };
 });
 ---
 
-<section id="confronto" class="confronto" style="padding-top:0">
+<section id="confronto" class="confronto" style="padding-top:0" data-lang={lang}>
   <div class="wrap">
     <div class="section-head center">
-      <div class="eyebrow"><span class="num">03</span> Confronto</div>
-      <h2>Diverso nel modello.<br />Migliore nel metodo.</h2>
-      <p class="lead">Abbonamento, priorità decise a ogni sprint, demo settimanali e rilasci continui.</p>
+      <div class="eyebrow"><span class="num">{num}</span> {u.eyebrow}</div>
+      <h2 set:html={u.title} />
+      <p class="lead">{u.lead}</p>
     </div>
     <script is:inline>document.currentScript.previousElementSibling.classList.add('reveal');</script>
 
@@ -38,7 +47,7 @@ const phone = LANES.map((l, li) => {
       <div class="board-top">
         <div class="day" aria-live="off">
           <b data-sprint>Sprint {SPRINTS}</b>
-          <span class="of">di {SPRINTS}</span>
+          <span class="of">{u.of} {SPRINTS}</span>
         </div>
         <div class="track" aria-hidden="true">
           {
@@ -50,22 +59,22 @@ const phone = LANES.map((l, li) => {
             ))
           }
         </div>
-        <button type="button" class="replay" data-replay aria-label="Rivedi gli sprint" hidden>↻<span class="replay-l"> Rivedi gli sprint</span></button>
+        <button type="button" class="replay" data-replay aria-label={u.replay} hidden>↻<span class="replay-l"> {u.replay}</span></button>
       </div>
 
-      <div class="board" role="table" aria-label="Board dei primi tre sprint">
+      <div class="board" role="table" aria-label={u.board}>
         <div class="b-row b-head" role="row">
-          <span role="columnheader" class="corner"><span class="sr-only">Modo di lavorare</span></span>
-          {COLUMNS.map((c, i) => <span role="columnheader" class:list={{ prod: i === 3 }}>{c}</span>)}
+          <span role="columnheader" class="corner"><span class="sr-only">{u.mode}</span></span>
+          {COLUMNS.map((c, i) => <span role="columnheader" class:list={{ prod: i === 3 }}>{T(c)}</span>)}
         </div>
         {
           LANES.map((l, li) => (
             <div class:list={['b-row', 'lane', l.key]} role="row" data-lane={l.key}>
               <div class="lane-name" role="rowheader">
-                <b>{l.name}</b>
-                {l.sub && <small>{l.sub}</small>}
+                <b>{T(l.name)}</b>
+                {l.sub && <small>{T(l.sub)}</small>}
                 <span class="shipped" data-count data-some={final.lanes[li].shipped > 0 ? '' : undefined}>
-                  {final.lanes[li].shipped} in produzione
+                  {u.inProd(final.lanes[li].shipped)}
                 </span>
               </div>
               {final.lanes[li].cells.map((tickets, i) => (
@@ -73,8 +82,8 @@ const phone = LANES.map((l, li) => {
                   {tickets.map((t) => (
                     <article class="tk" data-ticket={t.id} data-lane={l.key} data-shipped={t.shipped ? '' : undefined} data-warn={t.warn ? '' : undefined}>
                       <span class="tk-id">{t.code}</span>
-                      <b class="tk-title">{t.title}</b>
-                      <span class="tk-st">{t.status}</span>
+                      <b class="tk-title">{T(t.title)}</b>
+                      <span class="tk-st">{T(t.status)}</span>
                     </article>
                   ))}
                 </div>
@@ -90,8 +99,8 @@ const phone = LANES.map((l, li) => {
           LANES.map((l) => (
             <article class="tk" data-ticket={`${l.key}-1`} data-lane={l.key}>
               <span class="tk-id">{SEED_CODE}</span>
-              <b class="tk-title">{SEED_TITLE}</b>
-              <span class="tk-st">{l.seedStatus}</span>
+              <b class="tk-title">{T(SEED_TITLE)}</b>
+              <span class="tk-st">{T(l.seedStatus)}</span>
             </article>
           ))
         }
@@ -108,7 +117,7 @@ const phone = LANES.map((l, li) => {
           var t = s.cloneNode(true);
           c.querySelector('.lane[data-lane="' + t.dataset.lane + '"] [data-col="0"]').appendChild(t);
         });
-        c.querySelectorAll('[data-count]').forEach(function (n) { n.textContent = '0 in produzione'; n.removeAttribute('data-some'); });
+        c.querySelectorAll('[data-count]').forEach(function (n) { n.textContent = c.closest('[data-lang]').dataset.lang === 'en' ? '0 in production' : '0 in produzione'; n.removeAttribute('data-some'); });
         c.querySelector('[data-sprint]').textContent = 'Sprint 1';
         c.querySelectorAll('.seg-fill').forEach(function (f) { f.style.transform = 'scaleX(0)'; });
         c.querySelectorAll('.seg').forEach(function (g, i) { g.toggleAttribute('data-on', i === 0); });
@@ -119,34 +128,34 @@ const phone = LANES.map((l, li) => {
     <div class="phone">
       <div class="ph-ticket">
         <span class="ph-code">{SEED_CODE}</span>
-        <b>{SEED_TITLE}</b>
-        <small>Lo stesso ticket, dato a tutti. Dopo {SPRINTS} sprint:</small>
+        <b>{T(SEED_TITLE)}</b>
+        <small>{u.sameTicket(SPRINTS)}</small>
       </div>
       <div class="ph-head" aria-hidden="true">
-        {COLUMNS.map((c, i) => <span class:list={{ prod: i === 3 }}>{c}</span>)}
+        {COLUMNS.map((c, i) => <span class:list={{ prod: i === 3 }}>{T(c)}</span>)}
       </div>
-      <ul class="ph-lanes" aria-label={`${SEED_TITLE} dopo ${SPRINTS} sprint`}>
+      <ul class="ph-lanes" aria-label={u.after(T(SEED_TITLE), SPRINTS)}>
         {
           phone.map((p) => (
             <li class:list={['ph-lane', p.key, { 'ph-done': p.sprint !== null }]}>
               <b class="ph-name">{p.name}</b>
-              <div class="ph-steps" role="img" aria-label={`Arrivato a: ${COLUMNS[p.col]}`}>
+              <div class="ph-steps" role="img" aria-label={u.reached(T(COLUMNS[p.col]))}>
                 {COLUMNS.map((_, i) => <span class:list={{ on: i <= p.col, here: i === p.col }} />)}
               </div>
               {p.sprint !== null ? (
                 <p class="ph-res ok">
-                  In produzione nello sprint {p.sprint}
-                  {p.others.length > 0 && <span class="ph-more">poi altri {p.others.length}: {p.others.join(', ')}</span>}
+                  {u.shippedIn(p.sprint)}
+                  {p.others.length > 0 && <span class="ph-more">{u.more(p.others.length, p.others.join(', '))}</span>}
                 </p>
               ) : (
-                <p class:list={['ph-res', { warn: p.seed.warn }]}>{p.seed.status}</p>
+                <p class:list={['ph-res', { warn: p.seed.warn }]}>{T(p.seed.status)}</p>
               )}
             </li>
           ))
         }
       </ul>
     </div>
-    <p class="board-note">Scenario tipico: tempi medi di partenza, non un cliente reale.</p>
+    <p class="board-note">{u.note}</p>
   </div>
 </section>
 
