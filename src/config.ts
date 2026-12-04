@@ -17,8 +17,7 @@ export const SITE = {
   // Foto della Firma in fondo alle release: 192×192, ritagliata sul viso.
   founderPhoto: '/firma/omar.jpg',
   role: 'Studio di product engineering',
-  title: 'Spatalo — Product engineering in abbonamento',
-  description: `Un product engineer senior nel tuo team, a prezzo fisso mensile. Primo deploy in produzione entro ${guaranteeDays} giorni o il primo mese è gratis. Pause libere.`,
+  // Titolo e descrizione di default delle pagine, per lingua, stanno in src/i18n/ui.ts.
   calUrl: 'https://cal.com/omar-de-angelis-n0ghex/just-talk',
   email: 'omardeangelis.business@gmail.com',
   linkedin: 'https://www.linkedin.com/in/omar-de-angelis-879b5614b/',
@@ -63,8 +62,8 @@ export const PRICES = {
 // Solo il numero con il separatore delle migliaia ("2.400"): il simbolo € lo
 // aggiunge chi lo usa. Il formattatore è creato qui dentro perché questo file
 // finisce anche nel bundle del client.
-export function formatEuro(n: number): string {
-  return new Intl.NumberFormat('it-IT', { useGrouping: 'always', maximumFractionDigits: 0 }).format(n);
+export function formatEuro(n: number, lang: 'it' | 'en' = 'it'): string {
+  return new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'it-IT', { useGrouping: 'always', maximumFractionDigits: 0 }).format(n);
 }
 
 // Prototipi da mandare ai clienti, serviti su /p/<slug>. Il codice di ognuno

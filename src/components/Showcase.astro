@@ -14,9 +14,22 @@ import Filtri from './showcase/Filtri.astro';
 import Feed from './showcase/Feed.astro';
 import { getArticles, annoRif } from '../data/articoli';
 import { ctaLabel, dayMonth, monthOf } from '../data/articoli-testi';
+import type { Lang } from '../i18n';
+
+/*
+ * In inglese (/en/) la sezione mostra solo gli articoli scritti in inglese, senza filtri, feed e date relative:
+ * il log completo su /showcase/ resta in italiano e il link lo dice.
+ */
+interface Props {
+  lang?: Lang;
+  /** numero della sezione nella home */
+  num?: string;
+}
+const { lang = 'it', num = '04' } = Astro.props;
+const en = lang === 'en';
 
 const LIMITE = 8;
-const articoli = await getArticles();
+const articoli = await getArticles(lang);
 const anno = annoRif(articoli);
 const n = articoli.length;
 const piuRecente = articoli[0].date;
@@ -29,54 +42,64 @@ const schede = articoli.filter((a) => unione.has(a.id));
 const etichetta = ctaLabel('all', n);
 ---
 
-<section class="showcase" id="shipped" data-showcase-home>
+<section class="showcase" id="shipped" data-showcase-home data-lang={lang}>
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow"><span class="num">04</span> La prova</div>
-      <h2 lang="en">Code is cheap. Show me production.</h2>
-      <p class="lead">
-        Cosa ho portato davvero in produzione: singole feature, casi studio di grandi progetti e ricerche personali che
-        porto avanti.
-      </p>
-      <p class="sh-stat">
-        <b>{n} articoli da {daMese}</b> · l'ultimo <time datetime={piuRecente} data-rel-riga>il {dayMonth(piuRecente, anno)}</time>
-      </p>
+      <div class="eyebrow"><span class="num">{num}</span> {en ? 'The proof' : 'La prova'}</div>
+      <h2 lang={en ? undefined : 'en'}>Code is cheap. Show me production.</h2>
+      {
+        en ? (
+          <p class="lead">What we actually shipped to production: real features, measured before and after.</p>
+        ) : (
+          <p class="lead">
+            Cosa ho portato davvero in produzione: singole feature, casi studio di grandi progetti e ricerche personali
+            che porto avanti.
+          </p>
+        )
+      }
+      {
+        !en && (
+          <p class="sh-stat">
+            <b>{n} articoli da {daMese}</b> · l'ultimo <time datetime={piuRecente} data-rel-riga>il {dayMonth(piuRecente, anno)}</time>
+          </p>
+        )
+      }
     </div>
     <div class="sh-tools">
-      <Filtri articoli={articoli} />
+      {!en && <Filtri articoli={articoli} />}
       {/* frecce della fila: solo con JS e con un puntatore fine (src/scripts/fila.ts) */}
       <div class="sc-arrows" data-arrows>
-        <button type="button" class="sc-arrow solo-js" data-fila-prev aria-label="Articoli più recenti" aria-disabled="true" hidden>
+        <button type="button" class="sc-arrow solo-js" data-fila-prev aria-label={en ? 'More recent' : 'Articoli più recenti'} aria-disabled="true" hidden>
           <span aria-hidden="true">←</span>
         </button>
-        <button type="button" class="sc-arrow solo-js" data-fila-next aria-label="Articoli meno recenti" hidden>
+        <button type="button" class="sc-arrow solo-js" data-fila-next aria-label={en ? 'Older' : 'Articoli meno recenti'} hidden>
           <span aria-hidden="true">→</span>
         </button>
       </div>
     </div>
   </div>
 
-  <ol class="sc-strip" aria-label="Ultimi articoli">
+  <ol class="sc-strip" aria-label={en ? 'Latest work' : 'Ultimi articoli'}>
     {
       schede.map((a) => (
         <li data-tag={a.tag} hidden={!visibili.has(a.id)}>
-          <Scheda a={a} anno={anno} variant="home" />
+          <Scheda a={a} anno={anno} variant="home" pagina={lang} />
         </li>
       ))
     }
     <li class="sc-strip-fine" aria-hidden="true">
       <a class="sc-card sc-all" href="/showcase/" tabindex="-1" data-cta>
-        <b data-cta-label>{etichetta}</b> <span>→</span>
+        <b data-cta-label>{en ? 'Full log, in Italian' : etichetta}</b> <span>→</span>
       </a>
     </li>
   </ol>
 
   <div class="wrap">
     <div class="hf">
-      <a class="hf-all" href="/showcase/" data-cta>
-        <span data-cta-label>{etichetta}</span> <span aria-hidden="true">→</span>
+      <a class="hf-all" href="/showcase/" data-cta hreflang={en ? 'it' : undefined}>
+        <span data-cta-label>{en ? 'Full log, in Italian' : etichetta}</span> <span aria-hidden="true">→</span>
       </a>
-      <Feed />
+      {!en && <Feed />}
     </div>
   </div>
 </section>
@@ -120,7 +143,9 @@ const etichetta = ctaLabel('all', n);
     };
 
     const fila = bindFila(section, { onFermo: salva });
-    const tags = bindTags(section, {
+    // in inglese niente filtri, feed né date relative (in italiano): solo la fila
+    const soloFila = section.dataset.lang === 'en';
+    const tags = soloFila ? null : bindTags(section, {
       limit: 8,
       onChange: (tag, { iniziale, shown }) => {
         tagCorrente = tag;
@@ -136,19 +161,23 @@ const etichetta = ctaLabel('all', n);
       },
     });
 
+    if (soloFila) fila.reset();
+
     const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
     const salvato = history.state?.fila as { tag?: unknown; left?: unknown } | undefined;
     if (nav?.type === 'back_forward' && salvato) {
       // filtro di prima senza animazione né annuncio; la posizione dopo il reset (il suo rAF gira prima di questo)
-      tags.apply(typeof salvato.tag === 'string' && isTag(salvato.tag) ? salvato.tag : 'all', { iniziale: true });
+      tags?.apply(typeof salvato.tag === 'string' && isTag(salvato.tag) ? salvato.tag : 'all', { iniziale: true });
       const left = Number(salvato.left) || 0;
       requestAnimationFrame(() => {
         fila.ripristina(left);
         salva();
       });
     }
-    bindFeed(section);
-    aggiornaDate(section);
+    if (!soloFila) {
+      bindFeed(section);
+      aggiornaDate(section);
+    }
     tieniVisibile(section);
   }
 </script>

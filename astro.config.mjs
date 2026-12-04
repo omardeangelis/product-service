@@ -65,6 +65,17 @@ export default defineConfig({
   // (es. "la mia email: <a>") e attaccherebbe le parole nei template.
   // true mantiene la compressione senza perdere spazi visibili.
   compressHTML: true,
+  // Italiano sulla radice, inglese sotto /en/. Le pagine tradotte passano `lang` alle viste di src/views/ (src/i18n/).
+  i18n: {
+    locales: ['it', 'en'],
+    defaultLocale: 'it',
+    routing: { prefixDefaultLocale: false },
+  },
   // React serve solo ai prototipi in /p: le altre pagine restano senza JS framework.
-  integrations: [react(), prototipi(), sitemap({ filter: indicizzabile })],
+  // La sitemap con i18n aggiunge gli xhtml:link alternate tra le pagine che esistono in entrambe le lingue.
+  integrations: [
+    react(),
+    prototipi(),
+    sitemap({ filter: indicizzabile, i18n: { defaultLocale: 'it', locales: { it: 'it-IT', en: 'en-GB' } } }),
+  ],
 });

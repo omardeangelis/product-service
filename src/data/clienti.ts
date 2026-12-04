@@ -17,6 +17,8 @@ export type Cliente = {
   /** colore del nome: come `tint`, schiarito dove il colore di marca non regge sullo sfondo scuro */
   nameTint: string;
   line: string;
+  /** `line` in inglese, per /en/; senza, vale `line` */
+  lineEn?: string;
   confirmed: boolean;
   screens: Screen[];
 };
@@ -58,6 +60,7 @@ export const CLIENTI: Cliente[] = [
     tint: '#c4a97a',
     nameTint: '#c4a97a',
     line: 'Con il mio team · 9 settimane',
+    lineEn: 'With my team · 9 weeks',
     confirmed: true,
     screens: [
       screen('valueize-1-home', 'valueize.com'),
@@ -107,7 +110,7 @@ export const CLIENTI: Cliente[] = [
   },
 ];
 
-type CasoStudio = { id: string; data: { meta: { cliente: string } } };
+type CasoStudio = { href: string; data: { meta: { cliente: string } } };
 
 /** Nome cliente di un caso studio: la parte di `meta.cliente` prima di " · ". */
 const nomeCliente = (cs: CasoStudio) => cs.data.meta.cliente.split(' · ')[0].trim();
@@ -116,7 +119,7 @@ const nomeCliente = (cs: CasoStudio) => cs.data.meta.cliente.split(' · ')[0].tr
  * Clienti da mostrare, con link derivati dai casi studio pubblicati (D9).
  * Se un caso studio pubblicato ha un cliente non presente in CLIENTI la build fallisce (D19).
  */
-export function clientiVisibili(caseStudies: CasoStudio[]): ClienteVisibile[] {
+export function clientiVisibili(caseStudies: CasoStudio[], lang: 'it' | 'en' = 'it'): ClienteVisibile[] {
   const noti = new Set(CLIENTI.map((c) => c.name));
   const mancanti = [...new Set(caseStudies.map(nomeCliente))].filter((n) => !noti.has(n));
   if (mancanti.length) {
@@ -127,13 +130,13 @@ export function clientiVisibili(caseStudies: CasoStudio[]): ClienteVisibile[] {
 
   return CLIENTI.filter((c) => c.confirmed && c.line.trim() !== '').map((c, index) => {
     const casi = caseStudies.filter((cs) => nomeCliente(cs) === c.name);
-    const visibile: ClienteVisibile = { ...c, index };
+    const visibile: ClienteVisibile = { ...c, line: lang === 'en' ? (c.lineEn ?? c.line) : c.line, index };
     if (casi.length === 1) {
-      visibile.href = `/case-study/${casi[0].id}`;
-      visibile.caseLabel = 'caso studio →';
+      visibile.href = casi[0].href;
+      visibile.caseLabel = lang === 'en' ? 'case study →' : 'caso studio →';
     } else if (casi.length > 1) {
-      visibile.href = '/#shipped';
-      visibile.caseLabel = `${casi.length} casi studio ↓`;
+      visibile.href = lang === 'en' ? '/en/#shipped' : '/#shipped';
+      visibile.caseLabel = lang === 'en' ? `${casi.length} case studies ↓` : `${casi.length} casi studio ↓`;
     }
     return visibile;
   });

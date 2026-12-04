@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
-import { SITE } from '../config';
+import { GUARANTEE, SITE } from '../config';
 import { type LdNode, ldJson, sharedGraph } from '../seo';
+import { type Lang, LANGS, LOCALE, OG_LOCALE, path } from '../i18n';
+import { UI } from '../i18n/ui';
 
 interface Props {
   title?: string;
@@ -17,11 +19,20 @@ interface Props {
   ogType?: 'website' | 'article';
   /** Nodi JSON-LD della pagina (es. Article), aggiunti al grafo condiviso di src/seo.ts */
   jsonLd?: LdNode[];
+  /** Lingua della pagina (default 'it'). */
+  lang?: Lang;
+  /**
+   * Percorsi della stessa pagina nelle altre lingue, es. `{ it: '/pricing', en: '/en/pricing' }`.
+   * Generano gli hreflang e il link di cambio lingua nella nav. Una pagina che esiste in una sola lingua non lo passa.
+   */
+  alternates?: Partial<Record<Lang, string>>;
 }
 
+const { lang = 'it', alternates = {} } = Astro.props;
+const t = UI[lang];
 const {
-  title = SITE.title,
-  description = SITE.description,
+  title = t.title,
+  description = t.description.replace('{days}', String(GUARANTEE.days)),
   nav = 'default',
   active,
   floatCta = true,
@@ -31,11 +42,16 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const structuredData = ldJson([...sharedGraph(Astro.site!), ...jsonLd]);
+const structuredData = ldJson([...sharedGraph(Astro.site!, lang), ...jsonLd]);
+// hreflang: la pagina stessa più le sue traduzioni; x-default è l'inglese quando esiste (pubblico europeo).
+const hreflang = LANGS.filter((l) => alternates[l]).map((l) => ({ l, href: new URL(alternates[l]!, Astro.site).href }));
+const xDefault = alternates.en ?? alternates.it;
+const other = LANGS.find((l) => l !== lang && alternates[l]);
+const home = path(lang, '/');
 ---
 
 <!doctype html>
-<html lang="it">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,14 +62,17 @@ const structuredData = ldJson([...sharedGraph(Astro.site!), ...jsonLd]);
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:locale" content="it_IT" />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {LANGS.filter((l) => l !== lang && alternates[l]).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
     {/* Anteprima social generica (public/og.png): logo, titolo della hero e claim, niente dati che invecchiano */}
     <meta property="og:image" content={new URL('/og.png', Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="spatalo.tech — Building products that solve real problems. Product engineering in abbonamento." />
+    <meta property="og:image:alt" content={t.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={canonical} />
+    {hreflang.length > 1 && hreflang.map(({ l, href }) => <link rel="alternate" hreflang={LOCALE[l]} href={href} />)}
+    {hreflang.length > 1 && xDefault && <link rel="alternate" hreflang="x-default" href={new URL(xDefault, Astro.site).href} />}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -63,19 +82,20 @@ const structuredData = ldJson([...sharedGraph(Astro.site!), ...jsonLd]);
   <body>
     <nav>
       <div class="wrap nav-inner">
-        <a class="logo" href="/">spatalo<span>.</span>tech</a>
+        <a class="logo" href={home}>spatalo<span>.</span>tech</a>
         {
           nav === 'case-study' ? (
-            <a class="back" href="/showcase/?tag=caso-studio">← Tutti i casi studio</a>
+            <a class="back" href={lang === 'it' ? '/showcase/?tag=caso-studio' : '/en/#shipped'}>{t.backCases}</a>
           ) : nav === 'article' ? (
-            <a class="back" href="/showcase/" data-back-showcase>← Tutti gli articoli</a>
+            <a class="back" href="/showcase/" data-back-showcase>{t.backArticles}</a>
           ) : nav === 'minimal' ? null : (
             <div class="nav-links">
-              <a href="/#modello">Come funziona</a>
-              <a href="/#confronto">Confronto</a>
-              <a href="/showcase/" class:list={[{ 'active-link': active === 'showcase' }]} aria-current={active === 'showcase' ? 'page' : undefined}>Showcase</a>
-              <a href="/pricing" class:list={[{ 'active-link': active === 'pricing' }]} aria-current={active === 'pricing' ? 'page' : undefined}>Prezzi</a>
-              <a class="btn btn-primary" href={SITE.calUrl} target="_blank" rel="noopener">Prenota una call</a>
+              <a href={`${home}#modello`}>{t.nav.how}</a>
+              <a href={`${home}#metodo`}>{t.nav.method}</a>
+              <a href={lang === 'it' ? '/showcase/' : '/en/#shipped'} class:list={[{ 'active-link': active === 'showcase' }]} aria-current={active === 'showcase' ? 'page' : undefined}>{t.nav.showcase}</a>
+              <a href={path(lang, '/pricing')} class:list={[{ 'active-link': active === 'pricing' }]} aria-current={active === 'pricing' ? 'page' : undefined}>{t.nav.pricing}</a>
+              {other && <a class="lang-switch" href={alternates[other]} hreflang={LOCALE[other]} lang={other} title={t.langSwitch.title}>{t.langSwitch.label}</a>}
+              <a class="btn btn-primary" href={SITE.calUrl} target="_blank" rel="noopener">{t.nav.cta}</a>
             </div>
           )
         }
@@ -86,11 +106,12 @@ const structuredData = ldJson([...sharedGraph(Astro.site!), ...jsonLd]);
 
     <footer>
       <div class="wrap footer-inner">
-        <span>© 2026 {SITE.name}, lo studio di product engineering fondato da {SITE.founder}</span>
+        <span>{t.footer(SITE.name, SITE.founder)}</span>
         <span>
           <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a> ·
           <a href={`mailto:${SITE.email}`}>Email</a> ·
-          <a href="/termini">Termini</a>
+          <a href="/termini" hreflang={lang === 'it' ? undefined : 'it'}>{t.terms}</a>
+          {other && <> · <a href={alternates[other]} hreflang={LOCALE[other]} lang={other}>{t.langSwitch.label}</a></>}
         </span>
       </div>
     </footer>
@@ -98,8 +119,8 @@ const structuredData = ldJson([...sharedGraph(Astro.site!), ...jsonLd]);
     {
       floatCta && (
         <a class="float-cta" href={SITE.calUrl} target="_blank" rel="noopener">
-          <span class="fc-long">Review gratuita del tuo prodotto.&nbsp;</span>
-          <strong>Prenota 30 minuti&nbsp;→</strong>
+          <span class="fc-long">{t.float.long}&nbsp;</span>
+          <strong>{t.float.short}&nbsp;→</strong>
         </a>
       )
     }

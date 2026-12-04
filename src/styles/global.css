@@ -87,8 +87,10 @@ nav{
 .nav-links a.active-link{color:var(--ink);font-weight:600}
 .nav-links .btn{padding:10px 20px;font-size:.9rem}
 .back{font-size:.95rem;color:var(--muted);text-decoration:none}
+/* cambio lingua nella nav: resta visibile anche sotto i 900px, accanto al bottone */
+.nav-links a.lang-switch{font-size:.85rem;font-weight:600;letter-spacing:.02em;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .back:hover{color:var(--ink)}
-@media(max-width:900px){.nav-links a:not(.btn){display:none}}
+@media(max-width:900px){.nav-links a:not(.btn):not(.lang-switch){display:none}}
 /* 280 px: «Prenota una call» resta su una riga e lascia respiro al logo, anche col testo a 1,25x (AC28) */
 @media(max-width:360px){
   nav .wrap{padding:0 16px}

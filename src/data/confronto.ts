@@ -21,6 +21,90 @@ export const LANES = [
 export const SEED_CODE = 'ONB-142';
 export const SEED_TITLE = 'Nuovo onboarding';
 
+/**
+ * Testi in inglese della board, per /en/. Le chiavi sono i testi italiani scritti sopra e negli eventi:
+ * `tr` li traduce in build (componente) e nel browser (script). Un testo senza voce resta in italiano,
+ * e il controllo in fondo al modulo fa fallire la build se ne manca uno.
+ */
+export const EN: Record<string, string> = {
+  'Da fare': 'To do',
+  'In corso': 'In progress',
+  'In review': 'In review',
+  'In produzione': 'In production',
+  'Product Engineer': 'Product Engineer',
+  'in abbonamento': 'on subscription',
+  Freelancer: 'Freelancer',
+  classico: 'classic',
+  Agenzia: 'Agency',
+  Assunzione: 'Hiring',
+  interna: 'in-house',
+  'Kickoff fatto, si parte': 'Kickoff done, starting',
+  'Cerco un freelancer': 'Looking for a freelancer',
+  'Richiesta di preventivo': 'Quote requested',
+  'Annuncio pubblicato': 'Job post published',
+  'Nuovo onboarding': 'New onboarding',
+  'Scope deciso con te': 'Scope agreed with you',
+  'PR aperta': 'PR open',
+  'Trovato: inizia tra 2 settimane': 'Found: starts in 2 weeks',
+  'Preventivo: 3 settimane di stima': 'Quote: 3 weeks to estimate',
+  'Export PDF': 'PDF export',
+  'Prossimo sprint': 'Next sprint',
+  '48 candidature da leggere': '48 applications to read',
+  'In sviluppo': 'In development',
+  'In sviluppo, 3 giorni a settimana': 'In development, 3 days a week',
+  'Preventivo approvato, rev. 2': 'Quote approved, rev. 2',
+  'Colloqui: 2 di 8': 'Interviews: 2 of 8',
+  'Refactor billing': 'Billing refactor',
+  'Offline da 2 giorni': 'Offline for 2 days',
+  'In attesa del team': 'Waiting for the team',
+  'Di nuovo online': 'Back online',
+  'Kickoff con il team assegnato': 'Kickoff with the assigned team',
+  'Colloqui: 6 di 8': 'Interviews: 6 of 8',
+  'PR aperta: brief da chiarire': 'PR open: brief unclear',
+  'Dashboard attivazione': 'Activation dashboard',
+  'Ancora in recruiting: 4-6 mesi': 'Still recruiting: 4-6 months',
+};
+
+export type BoardLang = 'it' | 'en';
+/** Il testo nella lingua della board. */
+export const tr = (s: string, lang: BoardLang) => (lang === 'en' ? (EN[s] ?? s) : s);
+
+/** Etichette fisse della board e della vista statica, per lingua. */
+export const UI_BOARD = {
+  it: {
+    eyebrow: 'Confronto',
+    title: 'Diverso nel modello.<br />Migliore nel metodo.',
+    lead: 'Abbonamento, priorità decise a ogni sprint, demo settimanali e rilasci continui.',
+    of: 'di',
+    replay: 'Rivedi gli sprint',
+    board: 'Board dei primi tre sprint',
+    mode: 'Modo di lavorare',
+    inProd: (n: number) => `${n} in produzione`,
+    sameTicket: (n: number) => `Lo stesso ticket, dato a tutti. Dopo ${n} sprint:`,
+    after: (title: string, n: number) => `${title} dopo ${n} sprint`,
+    reached: (col: string) => `Arrivato a: ${col}`,
+    shippedIn: (n: number) => `In produzione nello sprint ${n}`,
+    more: (n: number, list: string) => `poi altri ${n}: ${list}`,
+    note: 'Scenario tipico: tempi medi di partenza, non un cliente reale.',
+  },
+  en: {
+    eyebrow: 'Compare',
+    title: 'A different model.<br />A better method.',
+    lead: 'Subscription, priorities set every sprint, weekly demos and continuous releases.',
+    of: 'of',
+    replay: 'Replay the sprints',
+    board: 'Board of the first three sprints',
+    mode: 'Way of working',
+    inProd: (n: number) => `${n} in production`,
+    sameTicket: (n: number) => `The same ticket, given to everyone. After ${n} sprints:`,
+    after: (title: string, n: number) => `${title} after ${n} sprints`,
+    reached: (col: string) => `Reached: ${col}`,
+    shippedIn: (n: number) => `In production in sprint ${n}`,
+    more: (n: number, list: string) => `then ${n} more: ${list}`,
+    note: 'Typical scenario: average start-up times, not a real client.',
+  },
+} as const;
+
 export type Ev = {
   d: number;
   id: string;
@@ -96,6 +180,18 @@ export function buildEvents(days: number): Ev[] {
 }
 
 export const EVENTS: Ev[] = buildEvents(GUARANTEE.days);
+
+// Ogni testo visibile della board deve avere la sua traduzione: un evento nuovo senza voce in EN fa fallire la build.
+{
+  const testi = [
+    ...COLUMNS,
+    SEED_TITLE,
+    ...LANES.flatMap((l) => [l.name, l.sub, l.seedStatus].filter(Boolean)),
+    ...EVENTS.flatMap((e) => [e.st, e.add?.title].filter((x): x is string => !!x)),
+  ];
+  const mancanti = [...new Set(testi)].filter((t) => !(t in EN));
+  if (mancanti.length) throw new Error(`src/data/confronto.ts: manca la traduzione inglese di ${mancanti.map((t) => `"${t}"`).join(', ')}`);
+}
 
 /** Stato della board dopo aver applicato tutti gli eventi con `d <= day`. Pura: oggetti nuovi a ogni chiamata. */
 export function stateAt(day: number, events: Ev[] = EVENTS): BoardState {

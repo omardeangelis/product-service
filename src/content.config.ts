@@ -96,6 +96,10 @@ const caseStudies = defineCollection({
     tags: z.array(z.string()),
     order: z.number(),
     draft: z.boolean().default(false),
+    // Lingua del caso studio. Le traduzioni inglesi vivono in src/content/case-studies/en/ e sono servite su
+    // /en/case-study/<translationOf>/: `translationOf` è lo slug (nome file) dell'originale italiano.
+    lang: z.enum(['it', 'en']).default('it'),
+    translationOf: z.string().optional(),
     // Obbligatoria per un caso studio pubblicato (vedi il refine in fondo): ordina il log e alimenta l'Article in JSON-LD.
     published: isoDay.optional(),
     updated: isoDay.optional(),
@@ -245,6 +249,10 @@ const caseStudies = defineCollection({
     .refine((d) => d.draft || d.published, {
       error: 'published è obbligatorio per un caso studio pubblicato: aggiungi published: "YYYY-MM-DD"',
       path: ['published'],
+    })
+    .refine((d) => d.lang === 'it' || d.translationOf, {
+      error: 'un caso studio in inglese vuole translationOf: lo slug del caso studio italiano che traduce',
+      path: ['translationOf'],
     }),
 });
 

@@ -11,8 +11,10 @@ interface Props {
   a: Articolo;
   /** id del titolo della scheda: lo porta la copertina solo quando è lei il titolo */
   titleId?: string;
+  /** lingua della pagina che ospita la scheda */
+  pagina?: 'it' | 'en';
 }
-const { a, titleId } = Astro.props;
+const { a, titleId, pagina = 'it' } = Astro.props;
 const media = a.cover;
 const tipo = media ? 'media' : a.metric ? 'metric' : 'title';
 const P = media?.kind === 'curve' ? media.value.match(/[\d.]+/g)!.map(Number) : [];
@@ -57,7 +59,7 @@ const src = media?.kind === 'img' ? media.src : media?.kind === 'video' ? media.
       </p>
     )
   }
-  {tipo === 'title' && <h3 class="sc-cover-title" id={titleId} lang={langAttr(a)}>{a.title}</h3>}
+  {tipo === 'title' && <h3 class="sc-cover-title" id={titleId} lang={langAttr(a, pagina)}>{a.title}</h3>}
   {
     /* ripiego: nascosto finché il media si carica; il titolo è già nel corpo, quindi qui è decorativo */
     tipo === 'media' && (

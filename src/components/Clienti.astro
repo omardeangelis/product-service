@@ -6,10 +6,18 @@
  * Lo stato "acceso" è guidato da `data-hot="<indice cliente>"` sulla sezione e da `data-on` sul <li>.
  */
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import { clientiVisibili } from '../data/clienti';
+import { getCaseStudies } from '../data/casi-studio';
+import type { Lang } from '../i18n';
 
-const clienti = clientiVisibili(await getCollection('case-studies', ({ data }) => !data.draft));
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'it' } = Astro.props;
+// Il controllo dei clienti mancanti gira sui casi italiani (sono tutti); i link vanno alla lingua della pagina,
+// e in inglese un cliente senza caso tradotto resta senza link.
+clientiVisibili(await getCaseStudies('it'));
+const clienti = clientiVisibili(await getCaseStudies(lang), lang);
 
 // Sequenza delle schermate a round-robin tra i clienti: A1, B1, C1, …, poi i secondi, ecc.
 const sequenza: { client: (typeof clienti)[number]; screen: (typeof clienti)[number]['screens'][number] }[] = [];
@@ -45,9 +53,9 @@ const hotCss = clienti
     <section class="clienti" aria-labelledby="clienti-h">
       <style is:global set:html={hotCss} />
       <div class="wrap clienti-head">
-        <p class="clienti-eyebrow">Clienti</p>
+        <p class="clienti-eyebrow">{lang === 'en' ? 'Clients' : 'Clienti'}</p>
         <h2 class="clienti-title" id="clienti-h">
-          Hanno scelto un Product Engineer.
+          {lang === 'en' ? 'They chose a Product Engineer.' : 'Hanno scelto un Product Engineer.'}
         </h2>
       </div>
 

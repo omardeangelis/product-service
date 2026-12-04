@@ -32,15 +32,17 @@ export function countAnnouncement(tag: string, shown: number, total: number): st
 
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const MESI_BREVI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 // Mezzogiorno UTC + getter UTC: il risultato non dipende dal fuso della macchina.
 const parse = (iso: string) => new Date(`${iso}T12:00:00Z`);
 
-/** "13 nov", con l'anno ("21 mag 2025") quando è diverso da `annoRif`. */
-export function dayMonth(iso: string, annoRif: number): string {
+/** "13 nov", con l'anno ("21 mag 2025") quando è diverso da `annoRif`. In inglese "13 Nov". */
+export function dayMonth(iso: string, annoRif: number, lang: 'it' | 'en' = 'it'): string {
   const d = parse(iso);
   const anno = d.getUTCFullYear();
-  return `${d.getUTCDate()} ${MESI_BREVI[d.getUTCMonth()]}${anno === annoRif ? '' : ` ${anno}`}`;
+  const mesi = lang === 'en' ? MONTHS_SHORT : MESI_BREVI;
+  return `${d.getUTCDate()} ${mesi[d.getUTCMonth()]}${anno === annoRif ? '' : ` ${anno}`}`;
 }
 
 /** "13 novembre 2026" */

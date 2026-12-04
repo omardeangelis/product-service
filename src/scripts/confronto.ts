@@ -5,7 +5,7 @@
  * - Qui: riserva delle altezze delle corsie (prova a vuoto), partenza al 35% di visibilità, orologio a passi
  *   di frame, eventi nel loro giorno, replay. Ogni animazione è WAAPI con i token di global.css.
  */
-import { EVENTS, LANES, SPRINTS, SPRINT_DAYS, MS_PER_DAY, laneOf, type Ev } from '../data/confronto';
+import { EVENTS, LANES, SPRINTS, SPRINT_DAYS, MS_PER_DAY, UI_BOARD, laneOf, tr, type BoardLang, type Ev } from '../data/confronto';
 
 const DAYS = SPRINTS * SPRINT_DAYS;
 
@@ -41,6 +41,7 @@ export function initConfronto(root: HTMLElement): () => void {
   const replay = root.querySelector<HTMLButtonElement>('[data-replay]');
   if (!card || !seed || !sprintEl || !replay) return () => {};
   const fills = [...root.querySelectorAll<HTMLElement>('.seg-fill[data-seg]')];
+  const lang: BoardLang = root.dataset.lang === 'en' ? 'en' : 'it';
   const keys = LANES.map((l) => l.key as string);
   const lane = (k: string) => root.querySelector<HTMLElement>(`.lane[data-lane="${k}"]`)!;
   const cell = (k: string, col: number) => lane(k).querySelector<HTMLElement>(`[data-col="${col}"]`)!;
@@ -72,7 +73,7 @@ export function initConfronto(root: HTMLElement): () => void {
   const countShipped = (k: string) => {
     const n = lane(k).querySelectorAll('.tk[data-shipped]').length;
     const el = lane(k).querySelector<HTMLElement>('[data-count]')!;
-    el.textContent = `${n} in produzione`;
+    el.textContent = UI_BOARD[lang].inProd(n);
     el.toggleAttribute('data-some', n > 0);
   };
 
@@ -120,8 +121,8 @@ export function initConfronto(root: HTMLElement): () => void {
       el.dataset.ticket = ev.id;
       el.dataset.lane = k;
       el.querySelector('.tk-id')!.textContent = ev.add.code;
-      el.querySelector('.tk-title')!.textContent = ev.add.title;
-      el.querySelector('.tk-st')!.textContent = ev.st ?? '';
+      el.querySelector('.tk-title')!.textContent = tr(ev.add.title, lang);
+      el.querySelector('.tk-st')!.textContent = tr(ev.st ?? '', lang);
       cell(k, 0).append(el);
       if (animate)
         el.animate(
@@ -135,7 +136,7 @@ export function initConfronto(root: HTMLElement): () => void {
     if (!el) return;
     if (ev.st !== undefined && !ev.add) {
       const st = el.querySelector('.tk-st')!;
-      st.textContent = ev.st;
+      st.textContent = tr(ev.st, lang);
       if (animate) swapIn(st);
     }
     if (ev.warn !== undefined) el.toggleAttribute('data-warn', ev.warn);
