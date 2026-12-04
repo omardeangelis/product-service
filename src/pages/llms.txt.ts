@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
 import { GUARANTEE, PRICES, SITE, SLOTS, formatEuro } from '../config';
 import { getArticles } from '../data/articoli';
 import { testoPiano } from '../data/articoli-testi';
+import { getCaseStudies } from '../data/casi-studio';
+import { UI } from '../i18n/ui';
 
 /*
  * /llms.txt (https://llmstxt.org): chi è Spatalo e cosa vende, per i motori AI.
@@ -11,16 +12,16 @@ import { testoPiano } from '../data/articoli-testi';
  */
 export const GET: APIRoute = async ({ site }) => {
   const url = (path: string) => new URL(path, site).href;
-  const caseStudies = (await getCollection('case-studies', ({ data }) => !data.draft)).sort(
-    (a, b) => a.data.order - b.data.order
-  );
+  const caseStudies = await getCaseStudies('it');
+  const caseStudiesEn = await getCaseStudies('en');
+  const descrizione = UI.it.description.replace('{days}', String(GUARANTEE.days));
   const releases = (await getArticles()).filter((a) => a.tag === 'release');
 
   const text = `# ${SITE.name}
 
-> ${SITE.name} è lo studio di product engineering in abbonamento fondato da ${SITE.founder}. ${SITE.description}
+> ${SITE.name} è lo studio europeo di product engineering fondato da ${SITE.founder}: fractional product team per startup e product engineering in abbonamento. ${descrizione}
 
-Vende product engineering in abbonamento: un senior che pensa al prodotto, non solo al codice, e porta in produzione ogni settimana, nel team del cliente o sotto il suo marchio in white label. È pensato per CTO di startup e scale-up, agenzie di design e software house. ${SITE.founder} ha 10 anni di prodotti in produzione.
+Vende un fractional product team (product lead, product engineer e product designer senior a prezzo fisso) e product engineering in abbonamento: un senior che pensa al prodotto e porta in produzione ogni settimana, nel team del cliente o sotto il suo marchio in white label. È pensato per founder e CTO di startup e scale-up europee, agenzie di design e software house. Lavora in CET, fattura in euro, in italiano e in inglese. Il metodo definisce i requisiti prima del codice: spec, piano, implementazione con agent e review indipendente. Gli strumenti AI sono usati con termini commerciali che escludono l'addestramento sui dati del cliente. ${SITE.founder} ha 10 anni di prodotti in produzione. Il sito ha una versione inglese su ${url('/en/')}.
 
 Come funziona:
 
@@ -35,18 +36,23 @@ Come funziona:
 Prezzi IVA esclusa, fattura a inizio periodo, nessun costo di setup.
 
 - Partner: un product engineer senior dedicato, in abbonamento, con accesso diretto al founder. ${formatEuro(PRICES.partner.monthly)} € al mese (mensile) o ${formatEuro(PRICES.partner.quarterlyMonthly)} € al mese (trimestrale, pagato mese per mese). Al massimo ${SLOTS.total} clienti attivi.
-- Team: ${SITE.founder} come product lead, più un product engineer e un product designer senior. ${formatEuro(PRICES.team.sprint)} € a sprint di 2 settimane o ${formatEuro(PRICES.team.quarter)} € a trimestre (${PRICES.team.sprintsPerQuarter} sprint). Si rinnova sprint per sprint.
+- Fractional Product Team: ${SITE.founder} come product lead, più un product engineer e un product designer senior. ${formatEuro(PRICES.team.sprint)} € a sprint di 2 settimane o ${formatEuro(PRICES.team.quarter)} € a trimestre (${PRICES.team.sprintsPerQuarter} sprint). Si rinnova sprint per sprint.
 - MVP in 6 settimane: dalla discovery al primo rilascio in produzione, ${formatEuro(PRICES.mvp.monthly)} € al mese.
 - A progetto: scope chiuso, prezzo fisso concordato prima di iniziare, preventivo in 48 ore.
 
 ## Pagine
 
 - [Home](${url('/')}): il modello in abbonamento, il confronto con le alternative e gli articoli: casi studio e release
-- [Prezzi](${url('/pricing/')}): piani Partner e Team, MVP, lavoro a progetto e domande frequenti su prezzi, pause e garanzia
+- [Prezzi](${url('/pricing/')}): piani Partner e Fractional Team, MVP, lavoro a progetto e domande frequenti su prezzi, pause e garanzia
+- [Home in inglese](${url('/en/')}) e [prezzi in inglese](${url('/en/pricing/')}): la stessa offerta per founder e CTO europei
 
 ## Casi studio
 
-${caseStudies.map((cs) => `- [${cs.data.title}](${url(`/case-study/${cs.id}/`)}): ${cs.data.excerpt}`).join('\n')}
+${caseStudies.map((cs) => `- [${cs.data.title}](${url(cs.href)}): ${cs.data.excerpt}`).join('\n')}
+
+### In inglese
+
+${caseStudiesEn.map((cs) => `- [${cs.data.title}](${url(cs.href)}): ${cs.data.excerpt}`).join('\n')}
 
 ## Showcase
 

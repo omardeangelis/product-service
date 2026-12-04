@@ -30,10 +30,12 @@ npm run preview   # anteprima della build
 
 | Percorso | Contenuto |
 |---|---|
-| `src/pages/index.astro` | Homepage: hero, problema, modello ad abbonamento, confronto, vetrina casi studio, prezzi, FAQ |
-| `src/pages/pricing.astro` | Pagina prezzi dedicata: piani Solo/Team, MVP e a progetto, garanzia, FAQ |
-| `src/pages/case-study/[slug].astro` | Template caso studio: problema → soluzione → risultati, con funnel chart animato, count-up e prima/dopo |
-| `src/content/case-studies/*.md` | I casi studio: tutto il contenuto è nel frontmatter, validato dallo schema in `src/content.config.ts` |
+| `src/views/Home.astro` | Homepage, in italiano su `/` e in inglese su `/en/`: hero, per chi, problema, modello, metodo, confronto, prova, perché noi, prezzi, FAQ |
+| `src/views/Pricing.astro` | Pagina prezzi, su `/pricing` e `/en/pricing`: piani Partner e Fractional Team, MVP e a progetto, garanzia, FAQ |
+| `src/views/CaseStudy.astro` | Template caso studio, su `/case-study/<slug>/` e `/en/case-study/<slug>/`: problema → soluzione → risultati, con funnel chart animato, count-up e prima/dopo |
+| `src/pages/` | Le rotte: ogni pagina tradotta è un file sottile che passa `lang` alla sua vista; quelle inglesi stanno in `src/pages/en/` |
+| `src/i18n/` | Le lingue (`index.ts`: rotte, codici, hreflang) e i dizionari IT/EN dei testi: layout, home, prezzi, casi studio |
+| `src/content/case-studies/*.md` | I casi studio: tutto il contenuto è nel frontmatter, validato dallo schema in `src/content.config.ts`. Le traduzioni inglesi sono in `en/` |
 | `src/layouts/Base.astro` | Layout condiviso: head/SEO (Open Graph, JSON-LD), nav, footer, CTA flottante, scroll reveal |
 | `src/seo.ts` | Dati strutturati JSON-LD: studio, fondatore e sito su ogni pagina; le pagine aggiungono i propri nodi (es. `Article` nei casi studio, i piani con i prezzi in `/pricing`) |
 | `src/pages/llms.txt.ts` | Genera `/llms.txt` per i motori AI: chi è Spatalo, offerta e link ai casi studio pubblicati |
@@ -59,6 +61,15 @@ npm run preview   # anteprima della build
    - `img`: `src`, `alt` obbligatorio, `width` e `height` facoltativi;
    - `video`: `src`, `poster` obbligatorio (l'immagine di anteprima, es. `qlmanage -t -s 1600 -o <cartella> <video.mp4>`) e `alt`;
    - `curve`: `value` che inizia con `cubic-bezier(` e `alt`.
+
+## Lingue
+
+L'italiano è sulla radice, l'inglese su `/en/` (i18n di Astro in `astro.config.mjs`). Home, prezzi e i casi studio tradotti esistono in entrambe le lingue; showcase, release, termini e `/benvenuto` solo in italiano.
+
+- **Cambiare un testo:** home, prezzi, layout e etichette dei casi studio stanno nei dizionari di `src/i18n/`, una voce `it` e una `en`. Le stringhe con `<br />`, `<em>` o `<strong>` sono rese come HTML.
+- **Tradurre un caso studio:** copia il file in `src/content/case-studies/en/` con lo stesso nome, traduci i valori (le chiavi YAML restano uguali) e aggiungi in cima `lang: en` e `translationOf: <slug italiano>`. La pagina nasce su `/en/case-study/<slug>/`, con hreflang, cambio lingua e voce in sitemap e `/llms.txt`.
+- **Una pagina nuova in due lingue:** scrivi la vista in `src/views/` con una prop `lang`, i testi in un dizionario di `src/i18n/`, e due file sottili in `src/pages/` e `src/pages/en/`. Passa `alternates` a `Base.astro` per avere hreflang e cambio lingua.
+- **La board del confronto:** ogni testo nuovo in `src/data/confronto.ts` vuole la sua voce in `EN`, altrimenti la build fallisce.
 
 ## Aggiungere una release
 

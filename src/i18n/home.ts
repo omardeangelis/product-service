@@ -29,7 +29,7 @@ export const HOME = {
       chips: ['Startup', 'Scale-up', 'Software house'],
       panes: [
         {
-          big: 'Hai validato l’MVP e ti serve un team di prodotto, subito.<br />Un <em>fractional product team</em> ti porta dal prototipo al prodotto mentre tu pensi al go-to-market.',
+          big: 'MVP validato, ora serve un team di prodotto.<br />Un <em>fractional team</em> ti porta dal prototipo al prodotto.',
           proof: [
             ['Product lead, engineer e designer', 'senior dal primo sprint'],
             ['Requisiti prima del codice', 'refinement a ogni sprint'],
@@ -215,7 +215,7 @@ export const HOME = {
       chips: ['Startup', 'Scale-up', 'Software house'],
       panes: [
         {
-          big: 'You validated the MVP and need a product team now.<br />A <em>fractional product team</em> takes you from prototype to product while you focus on go-to-market.',
+          big: 'MVP validated, now you need a product team.<br />A <em>fractional team</em> takes you from prototype to product.',
           proof: [
             ['Product lead, engineer and designer', 'senior from sprint one'],
             ['Requirements before code', 'refinement every sprint'],
