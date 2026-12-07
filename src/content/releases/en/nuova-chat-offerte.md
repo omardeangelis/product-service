@@ -53,9 +53,15 @@ Every change can be undone, the suggestions under the chat follow the section yo
 
 ![Reviewing the offer: the sections on the left, on the right the assistant that rewrote the title and raised the rate, with a link to undo each change](/releases/nuova-chat/4-modifica.jpg)
 
-## UI and motion, rebuilt
+## The details
 
-We rebuilt the UI and the motion too. In a chat that writes a document for you, it matters to see what changed and where: the video shows it better than any description.
+Most of the work went into details you only notice when they're missing.
+
+Every animation in the chat uses the same curve and a closed set of durations, so the whole flow moves the same way. The offer panel and the conversation move together, with the same timing.
+
+The assistant's reply enters only once: the text you're reading doesn't disappear and come back in. While it's thinking, three small spheres move in 3D in place of the usual dots, and they show up only if the wait goes past 120 milliseconds, so a fast reply doesn't flash. The open question doesn't pulse: in the product a pulse means «loading», and there the system is waiting for you. The conversation scrolls by itself only if you're already at the bottom, and during review the value that just changed lights up for a moment, so you see where the assistant stepped in.
+
+With reduced motion only opacity is left. Every screen went through a motion review and a UI review at every width, from 320 to 1440 pixels, and on short or landscape phones, where the input must always stay within reach.
 
 ## In short
 

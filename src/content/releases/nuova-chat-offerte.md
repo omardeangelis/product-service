@@ -51,9 +51,15 @@ Ogni modifica si può annullare, i suggerimenti sotto la chat cambiano con la se
 
 ![La revisione dell'offerta: a sinistra le sezioni, a destra l'assistente che ha riscritto il titolo e alzato la tariffa, con il link per annullare ogni modifica](/releases/nuova-chat/4-modifica.jpg)
 
-## UI e motion rifatti
+## I dettagli
 
-Abbiamo rifatto anche UI e motion. In una chat che scrive un documento al posto tuo conta vedere cosa è cambiato e dove: il video lo racconta meglio di qualsiasi descrizione.
+Gran parte del lavoro è andata in dettagli che si notano solo quando mancano.
+
+Ogni animazione della chat usa la stessa curva e un insieme chiuso di durate, così tutto il flusso si muove allo stesso modo. Il pannello dell'offerta e la conversazione si spostano insieme, con lo stesso tempo.
+
+La risposta dell'assistente entra una volta sola: il testo che stai leggendo non sparisce per poi rientrare. Mentre pensa, al posto dei soliti puntini ci sono tre piccole sfere che si muovono in 3D, e compaiono solo se l'attesa supera i 120 millisecondi, così una risposta veloce non lampeggia. La domanda aperta non pulsa: nel prodotto una pulsazione vuol dire «sta caricando», e lì è il sistema che aspetta te. La conversazione scorre da sola solo se sei già in fondo, e in revisione il valore appena cambiato si illumina per un attimo, così vedi dove è intervenuto l'assistente.
+
+Con il movimento ridotto resta solo l'opacità. Ogni schermata è passata da una review del motion e da una review della UI a ogni larghezza, da 320 a 1440 pixel, e sui telefoni bassi o in orizzontale, dove il campo deve restare sempre raggiungibile.
 
 ## In breve
 
