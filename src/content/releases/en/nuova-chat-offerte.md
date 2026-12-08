@@ -19,7 +19,7 @@ metric:
   label: "one at a time, with the answers ready"
 ---
 
-At some point you have to raise the quality. You can't keep producing good-enough solutions forever: you have to raise the quality of the product, take care of the interactions and of all those details a user doesn't notice until they use a product that isn't yours.
+At some point you have to raise the quality. You can't keep producing good-enough solutions forever: you have to take care of the product, of the interactions and of all those details a user doesn't notice until they use a product that isn't yours.
 
 And no: the fact that users interact with your product more and more through agents is not a good reason to skip building a great experience.
 

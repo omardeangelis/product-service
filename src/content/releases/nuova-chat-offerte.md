@@ -17,7 +17,7 @@ metric:
   label: "una alla volta, con le risposte già pronte"
 ---
 
-Ad un certo punto devi alzare la qualità. Non puoi produrre all'infinito soluzioni abbastanza buone: devi alzare la qualità del prodotto, curare le interazioni e tutti quei dettagli di cui un utente non si accorge finché non usa un prodotto che non è il tuo.
+Ad un certo punto devi alzare la qualità. Non puoi produrre all'infinito soluzioni abbastanza buone: devi curare il prodotto, le interazioni e tutti quei dettagli di cui un utente non si accorge finché non usa un prodotto che non è il tuo.
 
 E no: il fatto che gli utenti interagiscano sempre di più tramite agent con il tuo prodotto non è un buon motivo per non creare un'ottima esperienza.
 
