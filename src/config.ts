@@ -27,7 +27,7 @@ export const SITE = {
 // aggiorna `taken` e pusha: badge e note sul sito si aggiornano da soli.
 export const SLOTS = {
   total: 2,
-  taken: 1,
+  taken: 2,
 };
 
 // Prezzi, in euro interi. Cambia qui: home, pricing (testo e JSON-LD) e /llms.txt si aggiornano
