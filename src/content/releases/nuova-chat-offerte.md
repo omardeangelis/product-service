@@ -1,9 +1,9 @@
 ---
-title: "La nuova chat di SeVedemo: alzare la qualità dell'offerta"
-excerpt: "Abbiamo rifatto la chat con cui un'azienda crea l'offerta: <strong>il modello fa le domande</strong>, l'offerta si compila mentre rispondi e l'assistente resta anche in revisione."
+title: "Una chat AI che crea l'offerta di lavoro insieme a te"
+excerpt: "Costruiamo MCP-first, così il tuo agent può lavorare con il prodotto al posto tuo. Chi apre l'app merita la stessa cura: <strong>l'offerta si completa a ogni risposta</strong> e un agent ti accompagna anche in revisione."
 seo:
-  title: "La nuova chat di SeVedemo per creare le offerte"
-  description: "Su SeVedemo il modello fa le domande, l'offerta si compila mentre rispondi e in revisione chiedi all'assistente cosa cambiare, sezione per sezione."
+  title: "Chat AI per creare offerte di lavoro, MCP-first e curata"
+  description: "Un prodotto MCP-first con la stessa cura in app: l'offerta di lavoro si completa a ogni risposta e un agent ti accompagna anche in revisione."
 published: "2026-12-04"
 project: "SeVedemo"
 caseStudy: offerte-ai

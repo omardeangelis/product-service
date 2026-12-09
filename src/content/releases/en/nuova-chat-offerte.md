@@ -1,11 +1,11 @@
 ---
 lang: en
 translationOf: nuova-chat-offerte
-title: "The new SeVedemo chat: raising the quality of job offers"
-excerpt: "We rebuilt the chat companies use to create a job offer: <strong>the model asks the questions</strong>, the offer fills in as you answer and the assistant stays with you during review."
+title: "An AI chat that builds the job offer with you"
+excerpt: "We build MCP-first, so your agent can work with the product for you. People who open the app deserve the same care: <strong>the offer completes with every answer</strong> and an agent stays with you during review."
 seo:
-  title: "The new SeVedemo chat for creating job offers"
-  description: "On SeVedemo the model asks the questions, the offer fills in as you answer and during review you tell the assistant what to change, section by section."
+  title: "An AI chat for job offers, MCP-first and well crafted"
+  description: "An MCP-first product with the same care in the app: the job offer completes with every answer and an agent stays with you during review."
 published: "2026-12-04"
 project: "SeVedemo"
 caseStudy: offerte-ai
