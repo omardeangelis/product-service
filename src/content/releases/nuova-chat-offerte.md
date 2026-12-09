@@ -1,9 +1,9 @@
 ---
 title: "Una chat AI che crea l'offerta di lavoro insieme a te"
-excerpt: "Costruiamo MCP-first, così il tuo agent può lavorare con il prodotto al posto tuo. Chi apre l'app merita la stessa cura: <strong>l'offerta si completa a ogni risposta</strong> e un agent ti accompagna anche in revisione."
+excerpt: "Un prodotto MCP-first che ti aiuta a velocizzare il lavoro e che, quando apri l'app, ti offre la stessa esperienza: <strong>l'offerta si completa a ogni risposta</strong> e un agent ti accompagna anche in revisione."
 seo:
-  title: "Chat AI per creare offerte di lavoro, MCP-first e curata"
-  description: "Un prodotto MCP-first con la stessa cura in app: l'offerta di lavoro si completa a ogni risposta e un agent ti accompagna anche in revisione."
+  title: "Chat AI per le offerte di lavoro in un prodotto MCP-first"
+  description: "In un prodotto MCP-first anche l'app merita la stessa cura: una chat AI in cui l'offerta di lavoro si completa a ogni risposta e un agent ti segue in revisione."
 published: "2026-12-04"
 project: "SeVedemo"
 caseStudy: offerte-ai

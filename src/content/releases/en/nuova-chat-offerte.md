@@ -2,10 +2,10 @@
 lang: en
 translationOf: nuova-chat-offerte
 title: "An AI chat that builds the job offer with you"
-excerpt: "We build MCP-first, so your agent can work with the product for you. People who open the app deserve the same care: <strong>the offer completes with every answer</strong> and an agent stays with you during review."
+excerpt: "An MCP-first product that helps you work faster and gives you the same experience when you open the app: <strong>the offer completes with every answer</strong> and an agent stays with you during review."
 seo:
-  title: "An AI chat for job offers, MCP-first and well crafted"
-  description: "An MCP-first product with the same care in the app: the job offer completes with every answer and an agent stays with you during review."
+  title: "An AI chat for job offers in an MCP-first product"
+  description: "In an MCP-first product the app deserves the same care: an AI chat where the job offer completes with every answer and an agent guides you through review."
 published: "2026-12-04"
 project: "SeVedemo"
 caseStudy: offerte-ai
