@@ -103,6 +103,9 @@ export const CLIENTI: Cliente[] = [
     confirmed: false,
     screens: [],
   },
+  // Cliente anonimo di un caso studio: una scheda per lingua per la build (D19), `confirmed: false` lo tiene fuori dal muro (AC6).
+  { name: 'Concierge AI per hotel', tint: '#888', nameTint: '#888', line: '', confirmed: false, screens: [] },
+  { name: 'AI concierge for hotels', tint: '#888', nameTint: '#888', line: '', confirmed: false, screens: [] },
 ];
 
 type CasoStudio = { href: string; data: { meta: { cliente: string } } };
