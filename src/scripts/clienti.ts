@@ -2,7 +2,7 @@
  * Sezione clienti: entrata, scatti delle file e cliente acceso.
  * - Entrata: `data-armed` lo mette lo script inline dopo la <section>; qui si aggiunge `data-in` una volta
  *   sola, al 15% di visibilità. Il resto è CSS nel componente.
- * - Scatti: ogni nastro contiene tre copie della sua sequenza ed è centrato (k = 0); finito un giro
+ * - Scatti: ogni nastro contiene un numero dispari di copie della sua sequenza ed è centrato (k = 0); finito un giro
  *   (|k| = lunghezza della sequenza) torna a k = 0 senza transizione, dove l'immagine è identica.
  *   Il ciclo requestAnimationFrame gira solo con la parete visibile al 25%, la tab visibile, il mouse
  *   fuori dalla parete e senza reduced motion; negli altri casi è fermo davvero e riparte dagli eventi.
