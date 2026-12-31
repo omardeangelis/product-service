@@ -84,9 +84,9 @@ export const CLIENTI: Cliente[] = [
       screen('devpunks-5-developer', 'devpunks.com/developers'),
     ],
   },
-  // MoMi prende il posto di Start Franchising (Omar, 2026-12-31). Senza schermate compare solo tra i nomi (AC3).
+  // MoMi AI prende il posto di Start Franchising (Omar, 2026-12-31). Senza schermate compare solo tra i nomi (AC3).
   {
-    name: 'MoMi',
+    name: 'MoMi AI',
     tint: '#d1e1cc',
     nameTint: '#d1e1cc',
     line: 'Product Engineer',
