@@ -24,6 +24,7 @@ Curato, creativo e scenico: il sito stesso è la prova della qualità che vende.
 
 ## Offerta (fonte di verità: `src/i18n/pricing.ts`, `src/views/Pricing.astro` e `src/config.ts`)
 
+- **Piano in primo piano:** con slot Partner liberi il sito vende il Partner, con gli slot finiti vende il Fractional Team. Lo decide `SLOTS` in `src/config.ts` ([[specs/sito/piano-in-primo-piano/SPEC]]).
 - **Partner:** accesso diretto al founder, posti limitati.
 - **Fractional Team** (ex Team): Omar come Product Lead + un Product Engineer + un Product Designer, a sprint o a trimestre; opzione "a progetto".
 - **Garanzia:** primo deploy in produzione entro 5 giorni lavorativi o il primo mese è gratis (nuovi clienti, piano Partner); pausa e disdetta libere; codice del cliente dal primo giorno.
