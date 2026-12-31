@@ -18,6 +18,10 @@ Append-only ingest/spec log. Newest first. Cap at 50 entries; drop the oldest wh
 - Concepts written: <count>
 -->
 
+## [2026-12-31] implemented | Il sito vende il Fractional Team quando gli slot Partner sono finiti
+- Source: [[specs/sito/piano-in-primo-piano/SPEC]]
+- Domain: sito
+
 ## [2026-11-18] ingest | Le CTA negli articoli di release
 - Source: [[specs/showcase/cta-articoli/SPEC]]
 - Dominio nuovo: [[domains/showcase/showcase]] con contract
