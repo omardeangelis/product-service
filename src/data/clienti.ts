@@ -1,7 +1,7 @@
 /*
  * Clienti mostrati nella sezione "Hanno lavorato con me" della home.
  * Righe di rapporto confermate da Omar il 2026-11-13: un cliente non confermato non compare mai
- * sul sito (AC6). Le schermate sono tutte lavoro di Omar.
+ * sul sito (AC6). Le schermate sono lavoro di Omar; quelle di MoMi AI vengono dal sito pubblico.
  */
 
 export type Screen = {
@@ -32,7 +32,7 @@ export type ClienteVisibile = Cliente & {
 
 const IMMAGINI = import.meta.glob<{ default: ImageMetadata }>('../assets/clienti/*.jpg', { eager: true });
 
-// Tutte le schermate sono lavoro di Omar (confermato il 2026-11-13).
+// Schermate lavoro di Omar (confermato il 2026-11-13), tranne MoMi AI: dal sito pubblico, scelta di Omar (2026-12-31).
 const screen = (file: string, label: string): Screen => {
   const image = IMMAGINI[`../assets/clienti/${file}.jpg`]?.default;
   if (!image) throw new Error(`Schermata mancante: src/assets/clienti/${file}.jpg`);
@@ -84,14 +84,20 @@ export const CLIENTI: Cliente[] = [
       screen('devpunks-5-developer', 'devpunks.com/developers'),
     ],
   },
-  // MoMi AI prende il posto di Start Franchising (Omar, 2026-12-31). Senza schermate compare solo tra i nomi (AC3).
+  // MoMi AI prende il posto di Start Franchising (Omar, 2026-12-31).
   {
     name: 'MoMi AI',
     tint: '#d1e1cc',
     nameTint: '#d1e1cc',
     line: 'Product Engineer',
     confirmed: true,
-    screens: [],
+    screens: [
+      screen('momi-ai-1-home', 'momi-ai.com'),
+      screen('momi-ai-2-ospite', 'momi-ai.com'),
+      screen('momi-ai-3-ticket', 'momi-ai.com'),
+      screen('momi-ai-4-panoramica', 'momi-ai.com'),
+      screen('momi-ai-5-chi-siamo', 'momi-ai.com/about'),
+    ],
   },
   // SeVedemo è un prodotto di Omar, non un cliente: non compare nella sezione (decisione del 2026-11-13,
   // il tema prodotti si affronta più avanti). Resta qui solo perché i suoi casi studio passino il controllo D19.
