@@ -4,7 +4,7 @@
  * in src/config.ts. Le sezioni numerate seguono l'ordine qui sotto: chi ne aggiunge una aggiorna i numeri.
  */
 import Base from '../layouts/Base.astro';
-import { GUARANTEE, SITE, SLOTS } from '../config';
+import { LEAD_PLAN, PARTNER_SLOTS_FREE, PLAN_ORDER, SITE } from '../config';
 import Clienti from '../components/Clienti.astro';
 import Confronto from '../components/Confronto.astro';
 import Showcase from '../components/Showcase.astro';
@@ -18,8 +18,9 @@ const { lang } = Astro.props;
 const t = HOME[lang];
 const alternates = { it: path('it', '/'), en: path('en', '/') };
 
-const slotsFree = SLOTS.total - SLOTS.taken;
-const slotsLabel = slotsFree === 0 ? t.slots.full : slotsFree === 1 ? t.slots.one : t.slots.many(slotsFree);
+const slotsFree = PARTNER_SLOTS_FREE;
+// Con gli slot Partner finiti la home vende il Fractional Team: badge sulla sua disponibilità, il suo tab per primo e già aperto.
+const slotsLabel = LEAD_PLAN === 'team' ? t.slots.team : slotsFree === 1 ? t.slots.one : t.slots.many(slotsFree);
 const partnerSlot =
   slotsFree === 0 ? t.pricing.partner.slotFull : slotsFree === 1 ? t.pricing.partner.slotOne : t.pricing.partner.slotMany(slotsFree);
 const icons = ['🐌', '🏢', '🎲'];
@@ -30,7 +31,7 @@ const delays = ['.15s', '.65s', '1.15s', '1.65s'];
   <!-- ============ HERO ============ -->
   <header class="hero">
     <div class="wrap">
-      <div class:list={['badge', { full: slotsFree === 0 }]}>{slotsLabel}</div>
+      <div class="badge">{slotsLabel}</div>
       <h1 set:html={t.hero.h1} />
       <p class="lead" set:html={t.hero.lead} />
       <div class="hero-ctas">
@@ -215,18 +216,18 @@ const delays = ['.15s', '.65s', '1.15s', '1.65s'];
 
       <div class="pricing-panel reveal d1">
         <div class="seg" role="tablist">
-          <button class="seg-btn active" data-group="partner" role="tab" aria-selected="true">
-            <span class="seg-name">{t.pricing.seg.partner[0]}</span>
-            <span class="seg-sub">{t.pricing.seg.partner[1]}</span>
-          </button>
-          <button class="seg-btn" data-group="team" role="tab" aria-selected="false">
-            <span class="seg-name">{t.pricing.seg.team[0]}</span>
-            <span class="seg-sub">{t.pricing.seg.team[1]}</span>
-          </button>
+          {
+            PLAN_ORDER.map((p) => (
+              <button class:list={['seg-btn', { active: p === LEAD_PLAN }]} data-group={p} role="tab" aria-selected={p === LEAD_PLAN ? 'true' : 'false'}>
+                <span class="seg-name">{t.pricing.seg[p][0]}</span>
+                <span class="seg-sub">{t.pricing.seg[p][1]}</span>
+              </button>
+            ))
+          }
         </div>
 
         <!-- PARTNER -->
-        <div class="price-group active" id="group-partner">
+        <div class:list={['price-group', { active: LEAD_PLAN === 'partner' }]} id="group-partner">
           <p class="group-desc">{t.pricing.partner.desc}</p>
           <p class:list={['slot-note', { full: slotsFree === 0 }]}>{partnerSlot}</p>
           <div class="plan-split">
@@ -259,7 +260,7 @@ const delays = ['.15s', '.65s', '1.15s', '1.65s'];
         </div>
 
         <!-- FRACTIONAL TEAM -->
-        <div class="price-group" id="group-team">
+        <div class:list={['price-group', { active: LEAD_PLAN === 'team' }]} id="group-team">
           <p class="group-desc">{t.pricing.team.desc}</p>
           <p class="slot-note">{t.pricing.team.slot}</p>
           <div class="plan-split">
@@ -292,7 +293,7 @@ const delays = ['.15s', '.65s', '1.15s', '1.65s'];
         </div>
       </div>
 
-      <p class="pricing-guarantee" set:html={t.pricing.guarantee(GUARANTEE.label, GUARANTEE.claim)} />
+      <p class="pricing-guarantee" set:html={t.pricing.guarantee} />
       <p class="pricing-footnote" set:html={t.pricing.footnote} />
       <p class="pricing-more">
         <a class="btn btn-ghost" href={path(lang, '/pricing/')}>{t.pricing.more}</a>
@@ -342,10 +343,8 @@ const delays = ['.15s', '.65s', '1.15s', '1.65s'];
     background:var(--ok-soft);color:var(--ok);
     padding:8px 16px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:28px;
   }
-  .hero .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+  .hero .badge::before{content:"";flex-shrink:0;width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(10,125,85,.4)}50%{box-shadow:0 0 0 6px rgba(10,125,85,0)}}
-  .hero .badge.full{background:#f7efe0;color:#9a6a1b}
-  .hero .badge.full::before{background:#c98a2b;animation:none}
   .hero h1 :global(em){font-style:normal;color:var(--accent)}
   .hero .lead{margin:24px 0 40px}
   .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}

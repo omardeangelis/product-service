@@ -1,4 +1,4 @@
-import { GUARANTEE, PRICES, SITE } from './config';
+import { GUARANTEE, PARTNER_SLOTS_FREE, PLAN_ORDER, PRICES, SITE } from './config';
 import { type Lang, LANGS, LOCALE, path } from './i18n';
 import { UI } from './i18n/ui';
 
@@ -121,22 +121,28 @@ export function pricingGraph(site: URL, lang: Lang = 'it'): LdNode[] {
     offers: offers.map((o) => ({ ...o, url: pricing })),
   });
 
-  return [
-    servizio('partner', p.partner[0], p.partner[1], [
+  // Con gli slot finiti le offerte Partner risultano esaurite.
+  const esaurito: LdNode = PARTNER_SLOTS_FREE === 0 ? { availability: 'https://schema.org/SoldOut' } : {};
+  const piani = {
+    partner: servizio('partner', p.partner[0], p.partner[1], [
       offerta(p.partner[2], PRICES.partner.monthly, alMese),
       offerta(p.partner[3], PRICES.partner.quarterlyMonthly, {
         ...alMese,
         // Impegno di 3 mesi, pagato mese per mese.
         billingDuration: { '@type': 'QuantitativeValue', value: 3, unitCode: 'MON' },
       }),
-    ]),
-    servizio('team', p.team[0], p.team[1], [
+    ].map((o) => ({ ...o, ...esaurito }))),
+    team: servizio('team', p.team[0], p.team[1], [
       offerta(p.team[2], PRICES.team.sprint, { unitText: p.sprint }),
       offerta(p.team[3], PRICES.team.quarter, {
         unitCode: 'QAN',
         unitText: p.quarter(PRICES.team.sprintsPerQuarter),
       }),
     ]),
+  };
+
+  return [
+    ...PLAN_ORDER.map((piano) => piani[piano]),
     servizio('mvp', p.mvp[0], p.mvp[1], [offerta(p.mvp[0], PRICES.mvp.monthly, alMese)]),
   ];
 }

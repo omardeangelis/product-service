@@ -24,11 +24,26 @@ export const SITE = {
 } as const;
 
 // Capienza del piano Partner. Quando un abbonamento parte o si chiude,
-// aggiorna `taken` e pusha: badge e note sul sito si aggiornano da soli.
+// aggiorna `taken` e pusha: con almeno uno slot libero il sito vende il Partner,
+// con gli slot finiti vende il Fractional Team (vedi LEAD_PLAN).
 export const SLOTS = {
   total: 2,
   taken: 2,
 };
+
+export const PARTNER_SLOTS_FREE = Math.max(0, SLOTS.total - SLOTS.taken);
+
+// Il piano che il sito mette davanti: badge e testi della home, tab e card aperte per prime,
+// confronto, metadati, dati strutturati, /llms.txt e banner delle release.
+export const LEAD_PLAN: 'partner' | 'team' = PARTNER_SLOTS_FREE > 0 ? 'partner' : 'team';
+
+// L'ordine in cui home, /pricing, JSON-LD e /llms.txt presentano i due piani: quello in primo piano per primo.
+export const PLAN_ORDER = LEAD_PLAN === 'team' ? (['team', 'partner'] as const) : (['partner', 'team'] as const);
+
+// Sceglie la variante di un testo (o di un dato) per il piano in primo piano.
+export function byLeadPlan<T>(variants: { partner: T; team: T }): T {
+  return variants[LEAD_PLAN];
+}
 
 // Prezzi, in euro interi. Cambia qui: home, pricing (testo e JSON-LD) e /llms.txt si aggiornano
 // da soli, compresi risparmi, prezzo a sprint e i "da …" (calcolati sotto).

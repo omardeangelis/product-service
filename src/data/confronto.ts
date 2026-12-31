@@ -2,7 +2,7 @@
  * Dati e logica della board "Confronto": 4 corsie x 4 colonne, 3 sprint da 10 giorni lavorativi.
  * Modulo puro: lo importano sia il componente Astro (build) sia lo script nel browser.
  */
-import { GUARANTEE } from '../config.ts';
+import { GUARANTEE, byLeadPlan } from '../config.ts';
 
 export const SPRINTS = 3;
 export const SPRINT_DAYS = 10;
@@ -12,7 +12,8 @@ export const MS_PER_DAY = 150;
 export const COLUMNS = ['Da fare', 'In corso', 'In review', 'In produzione'] as const;
 
 export const LANES = [
-  { key: 'pe', name: 'Product Engineer', sub: 'in abbonamento', seedStatus: 'Kickoff fatto, si parte' },
+  // la corsia di Spatalo porta il nome del piano in primo piano (LEAD_PLAN)
+  { key: 'pe', ...byLeadPlan({ partner: { name: 'Product Engineer', sub: 'in abbonamento' }, team: { name: 'Fractional Team', sub: 'a sprint' } }), seedStatus: 'Kickoff fatto, si parte' },
   { key: 'freelancer', name: 'Freelancer', sub: 'classico', seedStatus: 'Cerco un freelancer' },
   { key: 'agenzia', name: 'Agenzia', sub: '', seedStatus: 'Richiesta di preventivo' },
   { key: 'assunzione', name: 'Assunzione', sub: 'interna', seedStatus: 'Annuncio pubblicato' },
@@ -33,6 +34,8 @@ export const EN: Record<string, string> = {
   'In produzione': 'In production',
   'Product Engineer': 'Product Engineer',
   'in abbonamento': 'on subscription',
+  'Fractional Team': 'Fractional Team',
+  'a sprint': 'by the sprint',
   Freelancer: 'Freelancer',
   classico: 'classic',
   Agenzia: 'Agency',
@@ -74,7 +77,7 @@ export const UI_BOARD = {
   it: {
     eyebrow: 'Confronto',
     title: 'Diverso nel modello.<br />Migliore nel metodo.',
-    lead: 'Abbonamento, priorità decise a ogni sprint, demo settimanali e rilasci continui.',
+    lead: byLeadPlan({ partner: 'Abbonamento, priorità decise a ogni sprint, demo settimanali e rilasci continui.', team: 'Prezzo fisso a sprint, priorità decise insieme, demo settimanali e rilasci continui.' }),
     of: 'di',
     replay: 'Rivedi gli sprint',
     board: 'Board dei primi tre sprint',
@@ -90,7 +93,7 @@ export const UI_BOARD = {
   en: {
     eyebrow: 'Compare',
     title: 'A different model.<br />A better method.',
-    lead: 'Subscription, priorities set every sprint, weekly demos and continuous releases.',
+    lead: byLeadPlan({ partner: 'Subscription, priorities set every sprint, weekly demos and continuous releases.', team: 'Fixed price per sprint, priorities set together, weekly demos and continuous releases.' }),
     of: 'of',
     replay: 'Replay the sprints',
     board: 'Board of the first three sprints',

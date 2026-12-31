@@ -4,7 +4,7 @@
  * Testi in src/i18n/pricing.ts; prezzi, slot e garanzia in src/config.ts.
  */
 import Base from '../layouts/Base.astro';
-import { PRICES, SITE, SLOTS } from '../config';
+import { PARTNER_SLOTS_FREE, PLAN_ORDER, PRICES, SITE } from '../config';
 import { pricingGraph } from '../seo';
 import { type Lang, path } from '../i18n';
 import { PRICING } from '../i18n/pricing';
@@ -14,7 +14,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = PRICING[lang];
-const slotsFree = SLOTS.total - SLOTS.taken;
+const slotsFree = PARTNER_SLOTS_FREE;
 const alternates = { it: path('it', '/pricing/'), en: path('en', '/pricing/') };
 ---
 
@@ -34,71 +34,76 @@ const alternates = { it: path('it', '/pricing/'), en: path('en', '/pricing/') };
 
   <section class="plans wrap">
     <div class="plans-grid">
-      <!-- ===== 01 · PARTNER ===== -->
-      <article class="plan reveal">
-        <h2>{t.partner.name}</h2>
-        <p class="desc">{t.partner.desc}</p>
+      {
+        // il piano in primo piano (LEAD_PLAN) è la prima card, con il bottone pieno
+        PLAN_ORDER.map((plan, i) =>
+          plan === 'partner' ? (
+            <article class:list={['plan', 'reveal', { d1: i === 1 }]}>
+              <h2>{t.partner.name}</h2>
+              <p class="desc">{t.partner.desc}</p>
 
-        <div class="tiers">
-          <div class="tier">
-            <span class="t-label">{t.partner.monthly[0]}<span class="t-note">{t.partner.monthly[1]}</span></span>
-            <span class="t-price">{t.eur(PRICES.partner.monthly)} <small>{t.partner.per}</small></span>
-          </div>
-          <div class="tier hot">
-            <span class="t-label">{t.partner.quarterly[0]}<span class="t-note">{t.partner.quarterly[1]}</span></span>
-            <span class="t-price">{t.eur(PRICES.partner.quarterlyMonthly)} <small>{t.partner.per}</small></span>
-          </div>
-        </div>
+              <div class="tiers">
+                <div class="tier">
+                  <span class="t-label">{t.partner.monthly[0]}<span class="t-note">{t.partner.monthly[1]}</span></span>
+                  <span class="t-price">{t.eur(PRICES.partner.monthly)} <small>{t.partner.per}</small></span>
+                </div>
+                <div class="tier hot">
+                  <span class="t-label">{t.partner.quarterly[0]}<span class="t-note">{t.partner.quarterly[1]}</span></span>
+                  <span class="t-price">{t.eur(PRICES.partner.quarterlyMonthly)} <small>{t.partner.per}</small></span>
+                </div>
+              </div>
 
-        <div class="roster">
-          <span class:list={['member', 'slot-chip', { full: slotsFree === 0 }]}>
-            <span class="slot-dot"></span>
-            {slotsFree === 0 ? t.partner.slotFull : slotsFree === 1 ? t.partner.slotOne : t.partner.slotMany(slotsFree)}
-          </span>
-        </div>
+              <div class="roster">
+                <span class:list={['member', 'slot-chip', { full: slotsFree === 0 }]}>
+                  <span class="slot-dot"></span>
+                  {slotsFree === 0 ? t.partner.slotFull : slotsFree === 1 ? t.partner.slotOne : t.partner.slotMany(slotsFree)}
+                </span>
+              </div>
 
-        <ul>
-          {t.partner.checks.map((c) => <li><span class="ck">✓</span><span set:html={c} /></li>)}
-        </ul>
+              <ul>
+                {t.partner.checks.map((c) => <li><span class="ck">✓</span><span set:html={c} /></li>)}
+              </ul>
 
-        <div class="cta-row">
-          <a class="btn btn-primary" href={SITE.calUrl} target="_blank" rel="noopener">{t.partner.cta}</a>
-          <p class="guarantee">🛡️<span set:html={t.partner.guarantee} /></p>
-        </div>
-      </article>
+              <div class="cta-row">
+                <a class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']} href={SITE.calUrl} target="_blank" rel="noopener">{t.partner.cta}</a>
+                <p class="guarantee">🛡️<span set:html={t.partner.guarantee} /></p>
+              </div>
+            </article>
+          ) : (
+            <article class:list={['plan', 'reveal', { d1: i === 1 }]} id="team">
+              <h2>{t.team.name}</h2>
+              <p class="desc">{t.team.desc}</p>
 
-      <!-- ===== 02 · FRACTIONAL TEAM ===== -->
-      <article class="plan reveal d1" id="team">
-        <h2>{t.team.name}</h2>
-        <p class="desc">{t.team.desc}</p>
+              <div class="tiers">
+                <div class="tier">
+                  <span class="t-label">{t.team.sprint[0]}<span class="t-note">{t.team.sprint[1]}</span></span>
+                  <span class="t-price">{t.eur(PRICES.team.sprint)} <small>{t.team.perSprint}</small></span>
+                </div>
+                <div class="tier hot">
+                  <span class="t-label">{t.team.quarter[0]}<span class="t-note">{t.team.quarter[1]}</span></span>
+                  <span class="t-price">{t.eur(PRICES.team.quarter)} <small>{t.team.perQuarter}</small></span>
+                </div>
+              </div>
 
-        <div class="tiers">
-          <div class="tier">
-            <span class="t-label">{t.team.sprint[0]}<span class="t-note">{t.team.sprint[1]}</span></span>
-            <span class="t-price">{t.eur(PRICES.team.sprint)} <small>{t.team.perSprint}</small></span>
-          </div>
-          <div class="tier hot">
-            <span class="t-label">{t.team.quarter[0]}<span class="t-note">{t.team.quarter[1]}</span></span>
-            <span class="t-price">{t.eur(PRICES.team.quarter)} <small>{t.team.perQuarter}</small></span>
-          </div>
-        </div>
+              <div class="roster">
+                <span class="member slot-chip">
+                  <span class="slot-dot"></span>
+                  {t.team.slot}
+                </span>
+              </div>
 
-        <div class="roster">
-          <span class="member slot-chip">
-            <span class="slot-dot"></span>
-            {t.team.slot}
-          </span>
-        </div>
+              <ul>
+                {t.team.checks.map((c) => <li><span class="ck">✓</span><span set:html={c} /></li>)}
+              </ul>
 
-        <ul>
-          {t.team.checks.map((c) => <li><span class="ck">✓</span><span set:html={c} /></li>)}
-        </ul>
-
-        <div class="cta-row">
-          <a class="btn btn-ghost" href={SITE.calUrl} target="_blank" rel="noopener">{t.team.cta}</a>
-          <p class="guarantee">🛡️<span set:html={t.team.guarantee} /></p>
-        </div>
-      </article>
+              <div class="cta-row">
+                <a class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']} href={SITE.calUrl} target="_blank" rel="noopener">{t.team.cta}</a>
+                <p class="guarantee">🛡️<span set:html={t.team.guarantee} /></p>
+              </div>
+            </article>
+          )
+        )
+      }
     </div>
   </section>
 

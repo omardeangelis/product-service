@@ -3,7 +3,7 @@
  * Il banner a metà articolo prende il piano dal turno calcolato sulle release italiane: la traduzione mostra lo
  * stesso piano dell'originale. La posizione si calcola sull'HTML della lingua della pagina.
  */
-import { SLOTS } from '../config';
+import { LEAD_PLAN } from '../config';
 import type { Lang } from '../i18n';
 import { getArticles, getReleases, releaseSlugs } from './articoli';
 import { assegnaPiani, contaTitoli, dividiAlCentro, titoliAnnidati } from './cta-articoli';
@@ -34,7 +34,7 @@ async function pianiPerSlug() {
     const r = releases.find((x) => x.slug === a.id);
     return { id: a.id, titoli: r ? contaTitoli(html(r.entry)) : 0 };
   });
-  return assegnaPiani(lista, SLOTS.total - SLOTS.taken > 0);
+  return assegnaPiani(lista, LEAD_PLAN === 'partner');
 }
 
 export async function releasePaths(lang: Lang) {

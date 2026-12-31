@@ -1,8 +1,9 @@
 /*
  * Testi della pagina prezzi (src/views/Pricing.astro), in italiano e in inglese.
+ * Dove il testo cambia con gli slot Partner finiti ci sono le due varianti in byLeadPlan: la sceglie LEAD_PLAN.
  * Le stringhe con HTML inline (<strong>) sono rese con set:html. Prezzi e slot arrivano da src/config.ts.
  */
-import { GUARANTEE, PRICES, SLOTS, formatEuro } from '../config';
+import { GUARANTEE, PRICES, SLOTS, byLeadPlan, formatEuro } from '../config';
 import type { Lang } from './index';
 
 const g = GUARANTEE.days;
@@ -10,8 +11,8 @@ const g = GUARANTEE.days;
 export const PRICING = {
   it: {
     // <title> e meta description della pagina (il «— Spatalo» lo aggiunge la vista)
-    title: 'Prezzi: Partner, Fractional Team e MVP',
-    description: `Partner da ${formatEuro(PRICES.partner.from, 'it')} € al mese, Fractional Team da ${formatEuro(PRICES.team.from, 'it')} € a sprint, MVP in 6 settimane. Prezzi fissi IVA esclusa, pause libere e garanzia sul primo mese.`,
+    title: byLeadPlan({ partner: 'Prezzi: Partner, Fractional Team e MVP', team: 'Prezzi: Fractional Team, Partner e MVP' }),
+    description: byLeadPlan({ partner: `Partner da ${formatEuro(PRICES.partner.from, 'it')} € al mese, Fractional Team da ${formatEuro(PRICES.team.from, 'it')} € a sprint, MVP in 6 settimane. Prezzi fissi IVA esclusa, pause libere e garanzia sul primo mese.`, team: `Fractional Team da ${formatEuro(PRICES.team.from, 'it')} € a sprint: product lead, engineer e designer senior. MVP in 6 settimane, Partner in lista d’attesa. Prezzi fissi IVA esclusa, nessun rinnovo automatico.` }),
     kicker: 'Pricing',
     h1: 'Due modi di lavorare, prezzi semplici.',
     sub: 'Nessun costo nascosto, nessun conteggio a ore. Scegli il formato che si adatta a come il tuo team vuole muoversi.',
@@ -20,7 +21,7 @@ export const PRICING = {
       name: 'Partner',
       desc: 'Un product engineer dedicato nel tuo team, in abbonamento. Non eseguo ticket: ragiono sul prodotto, propongo, shippo ogni settimana.',
       monthly: ['Mensile', 'massima flessibilità'],
-      quarterly: ['Trimestrale', `risparmi ${formatEuro(PRICES.partner.quarterSaving, 'it')}€ e blocchi lo slot`],
+      quarterly: ['Trimestrale', byLeadPlan({ partner: `risparmi ${formatEuro(PRICES.partner.quarterSaving, 'it')}€ e blocchi lo slot`, team: `risparmi ${formatEuro(PRICES.partner.quarterSaving, 'it')}€` })],
       per: '/mese',
       slotFull: 'Gli slot sono al completo: entra in lista d’attesa',
       slotOne: 'È rimasto un solo slot disponibile',
@@ -32,7 +33,7 @@ export const PRICING = {
         '<strong>Canale Slack condiviso</strong>, risposta entro 24h lavorative',
         '<strong>Nessun vincolo a lungo termine</strong>: metti in pausa o disdici quando vuoi',
       ],
-      cta: 'Inizia con una call conoscitiva',
+      cta: byLeadPlan({ partner: 'Inizia con una call conoscitiva', team: 'Entra in lista d’attesa' }),
       guarantee: `<strong>${GUARANTEE.label}:</strong> ${GUARANTEE.claim}.`,
     },
     team: {
@@ -64,7 +65,7 @@ export const PRICING = {
     },
     faqTitle: 'Domande sui prezzi',
     faq: [
-      ['Come scelgo tra Partner e Fractional Team?', 'Partner funziona quando hai già una direzione di prodotto e ti serve seniority per eseguirla bene e in fretta: lavori direttamente e solo con me, Omar. Il Fractional Team quando serve anche costruire la direzione: discovery, priorità e delivery insieme. Ne parliamo in call e ti dico onestamente quale ha senso: a volte è Partner anche se pensavi Fractional Team.'],
+      ['Come scelgo tra Partner e Fractional Team?', 'Partner funziona quando hai già una direzione di prodotto e ti serve seniority per eseguirla bene e in fretta: lavori direttamente e solo con me, Omar. Il Fractional Team quando serve anche costruire la direzione: discovery, priorità e delivery insieme. Ne parliamo in call e ti dico onestamente quale ha senso: a volte è Partner anche se pensavi Fractional Team.' + byLeadPlan({ partner: '', team: ' Oggi gli slot Partner sono al completo: il Fractional Team può partire subito, per il Partner c’è la lista d’attesa.' })],
       ['Il prezzo a quante ore corrisponde?', 'A nessuna, per scelta: non vendiamo ore, vendiamo delivery. Paghi un risultato che puoi verificare ogni settimana (cosa è andato in produzione, con quale impatto), non la presenza. È anche il motivo per cui il prezzo è fisso: nessun conteggio, nessuna sorpresa e nessun incentivo a farla lunga.'],
       ['Chi compone il Fractional Team?', 'Un product engineer e un product designer senior del mio network, persone con cui collaboro stabilmente, non assemblate al momento. Io guido come product lead, resto il tuo unico referente e la qualità di quello che esce è responsabilità mia.'],
       ['Cosa succede se metto in pausa?', 'Il piano Partner si può mettere in pausa a fine mese: lo slot resta tuo per 30 giorni e i giorni non usati non si pagano. Il Fractional Team si rinnova sprint per sprint, quindi la pausa è naturale: finisce lo sprint, decidi se farne un altro.'],
@@ -72,7 +73,7 @@ export const PRICING = {
       ['Come funziona la garanzia sul primo mese?', `Se sei un nuovo cliente sul piano Partner, mi impegno a portare il primo deploy in produzione entro ${g} giorni lavorativi dal kickoff. Se non succede, il primo mese non lo paghi. È una garanzia oggettiva: o il codice è in produzione, o non lo è, senza valutazioni soggettive. E il primo deploy non è un fix di facciata: è la prima priorità vera, scelta insieme al kickoff. Dopo il primo mese ti proteggono le pause e la disdetta libere: non resti mai vincolato a un servizio che non ti convince.`],
       ['Chi possiede il codice e i design?', 'Tu, dal primo giorno. Tutto il codice va nel tuo repository, i design nel tuo workspace. Nessun lock-in: se domani smettiamo di lavorare insieme, hai tutto in casa.'],
       ['Come funziona la fatturazione?', 'Fattura a inizio periodo (mese o sprint), pagamento a 7 giorni. Tutti i prezzi sono IVA esclusa. Nessun costo di setup, nessun extra non concordato prima.'],
-      ['Lavori con più clienti contemporaneamente?', `Sul piano Partner tengo al massimo ${SLOTS.total} slot attivi, per garantire risposta entro 24h e attenzione vera al prodotto. Per questo gli slot sono limitati e il trimestrale li blocca.`],
+      ['Lavori con più clienti contemporaneamente?', `Sul piano Partner tengo al massimo ${SLOTS.total} slot attivi, per garantire risposta entro 24h e attenzione vera al prodotto. Per questo gli slot sono limitati e il trimestrale li blocca.` + byLeadPlan({ partner: '', team: ' Oggi sono al completo: puoi entrare in lista d’attesa, oppure partire subito con il Fractional Team.' })],
     ],
     final: {
       h2: 'Parliamo di cosa dovresti costruire.',
@@ -82,8 +83,8 @@ export const PRICING = {
     },
   },
   en: {
-    title: 'Pricing: Partner, Fractional Team and MVP',
-    description: `Partner from €${formatEuro(PRICES.partner.from, 'en')} a month, Fractional Team from €${formatEuro(PRICES.team.from, 'en')} per sprint, MVP in 6 weeks. Fixed prices excluding VAT, pause anytime, first-month guarantee.`,
+    title: byLeadPlan({ partner: 'Pricing: Partner, Fractional Team and MVP', team: 'Pricing: Fractional Team, Partner and MVP' }),
+    description: byLeadPlan({ partner: `Partner from €${formatEuro(PRICES.partner.from, 'en')} a month, Fractional Team from €${formatEuro(PRICES.team.from, 'en')} per sprint, MVP in 6 weeks. Fixed prices excluding VAT, pause anytime, first-month guarantee.`, team: `Fractional Team from €${formatEuro(PRICES.team.from, 'en')} per sprint: senior product lead, engineer and designer. MVP in 6 weeks, waiting list for Partner. Fixed prices excluding VAT, no automatic renewal.` }),
     kicker: 'Pricing',
     h1: 'Two ways to work, simple prices.',
     sub: 'No hidden costs, no hour counting. Choose the format that fits how your team wants to move.',
@@ -92,7 +93,7 @@ export const PRICING = {
       name: 'Partner',
       desc: 'A dedicated product engineer inside your team, on subscription. I don’t just close tickets: I think about the product, propose, and ship every week.',
       monthly: ['Monthly', 'maximum flexibility'],
-      quarterly: ['Quarterly', `save €${formatEuro(PRICES.partner.quarterSaving, 'en')} and hold the slot`],
+      quarterly: ['Quarterly', byLeadPlan({ partner: `save €${formatEuro(PRICES.partner.quarterSaving, 'en')} and hold the slot`, team: `save €${formatEuro(PRICES.partner.quarterSaving, 'en')}` })],
       per: '/month',
       slotFull: 'All slots are taken: join the waiting list',
       slotOne: 'One slot left',
@@ -104,7 +105,7 @@ export const PRICING = {
         '<strong>Shared Slack channel</strong>, reply within 24 working hours',
         '<strong>No long-term lock-in</strong>: pause or cancel whenever you want',
       ],
-      cta: 'Start with an intro call',
+      cta: byLeadPlan({ partner: 'Start with an intro call', team: 'Join the waiting list' }),
       guarantee: `<strong>First-month guarantee:</strong> first production deploy within ${g} working days of kickoff, or the first month is free.`,
     },
     team: {
@@ -136,7 +137,7 @@ export const PRICING = {
     },
     faqTitle: 'Pricing questions',
     faq: [
-      ['How do I choose between Partner and Fractional Team?', 'Partner works when you already have a product direction and need seniority to execute it well and fast: you work directly and only with me, Omar. The Fractional Team is for when the direction needs building too: discovery, priorities and delivery together. We’ll talk it through on the call and I’ll tell you honestly which one makes sense: sometimes it’s Partner even if you were thinking of the Fractional Team.'],
+      ['How do I choose between Partner and Fractional Team?', 'Partner works when you already have a product direction and need seniority to execute it well and fast: you work directly and only with me, Omar. The Fractional Team is for when the direction needs building too: discovery, priorities and delivery together. We’ll talk it through on the call and I’ll tell you honestly which one makes sense: sometimes it’s Partner even if you were thinking of the Fractional Team.' + byLeadPlan({ partner: '', team: ' Partner slots are full today: the Fractional Team can start right away, Partner has a waiting list.' })],
       ['How many hours does the price correspond to?', 'None, by choice: we sell delivery, not hours. You pay for an outcome you can check every week (what went to production, with what impact), not for presence. That’s also why the price is fixed: no counting, no surprises and no incentive to drag things out.'],
       ['Who is on the Fractional Team?', 'A senior product engineer and a senior product designer from my network, people I work with steadily, not assembled on the spot. I lead as product lead, stay your single point of contact, and the quality of what ships is my responsibility.'],
       ['What happens if I pause?', 'The Partner plan can be paused at the end of the month: the slot stays yours for 30 days and unused days aren’t charged. The Fractional Team renews sprint by sprint, so pausing is natural: the sprint ends, you decide whether to run another.'],
@@ -144,7 +145,7 @@ export const PRICING = {
       ['How does the first-month guarantee work?', `If you’re a new client on the Partner plan, I commit to the first production deploy within ${g} working days of kickoff. If it doesn’t happen, you don’t pay for the first month. It’s an objective guarantee: the code is either in production or it isn’t, with no subjective judgement. And the first deploy isn’t a cosmetic fix: it’s the first real priority, chosen together at kickoff. After the first month, free pauses and cancellation protect you: you’re never locked into a service that doesn’t convince you.`],
       ['Who owns the code and the designs?', 'You do, from day one. All the code goes into your repository, the designs into your workspace. No lock-in: if we stop working together tomorrow, you have everything in-house.'],
       ['How does invoicing work?', 'Invoiced at the start of each period (month or sprint), payment within 7 days. All prices exclude VAT. No setup fees, no extras that weren’t agreed beforehand.'],
-      ['Do you work with several clients at once?', `On the Partner plan I keep at most ${SLOTS.total} active slots, to guarantee replies within 24 hours and real attention to the product. That’s why slots are limited and the quarterly plan holds one for you.`],
+      ['Do you work with several clients at once?', `On the Partner plan I keep at most ${SLOTS.total} active slots, to guarantee replies within 24 hours and real attention to the product. That’s why slots are limited and the quarterly plan holds one for you.` + byLeadPlan({ partner: '', team: ' They’re full today: you can join the waiting list, or start right away with the Fractional Team.' })],
     ],
     final: {
       h2: 'Let’s talk about what you should build.',
