@@ -4,7 +4,7 @@ type: spec
 status: implemented
 links: ["[[specs/home/clienti-muro/FLOW]]", "[[specs/home/clienti-muro/PLAN]]", "[[personas]]", "[[chore/motion]]", "[[chore/product]]"]
 created: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-31
 ---
 
 # Spec: Sezione clienti in home ("Muro")
@@ -178,3 +178,4 @@ Riferimento vivo: il prototipo approvato in `src/lab/loghi/` (rotta dev-only `/l
 | Elenco: bordo superiore 2 px `rgba(255,255,255,.14)`, nome 1.15rem/700 (1rem fino a 760 px), riga sotto 0.85rem `rgba(255,255,255,.55)` | Valori del prototipo; i colori degli stati accesi li decide AC7 |
 | **Modifica approvata 1 (UX D1):** su touch il cliente si accende al `click` (tap fermo) e non al `pointerdown`; un nome con link apre al primo tap e non accende; tap di nuovo spegne; tap fuori spegne; mouse e tastiera invariati (click con `detail === 0` ignorato) | Prima il link chiedeva due tap e dopo Back la sezione restava accesa; uno scroll dalla parete accendeva un cliente. Approvata il 2026-11-13 |
 | **Modifica approvata 2 (UI P2 + correzione meccanica):** "caso studio" su una riga sua a ogni larghezza (`display: block; white-space: nowrap`), senza il "·"; la voce dell'elenco è una griglia così il link la riempie; le tracce del nome restano in alto (`align-content: start`) così le righe si allineano | Prima tra 761 e 965 px la riga andava a capo cominciando con "·" e una striscia di 3.8–9.6 px accendeva senza aprire; il primo fix aveva sfalsato le righe di ~11 px. Approvata il 2026-11-13 |
+| **MoMi AI al posto di Start Franchising (Omar, 2026-12-31):** riga "Product Engineer"; finché non ha schermate compare solo tra i nomi (AC3) e, acceso, non attenua la parete. La parete passa a 15 schermate (5 / 5 / 5) e cinque copie per nastro | Con tre copie da 5 schermate il nastro finisce prima del bordo sugli schermi larghi |

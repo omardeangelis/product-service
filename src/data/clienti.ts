@@ -84,19 +84,14 @@ export const CLIENTI: Cliente[] = [
       screen('devpunks-5-developer', 'devpunks.com/developers'),
     ],
   },
+  // MoMi AI prende il posto di Start Franchising (Omar, 2026-12-31). Senza schermate compare solo tra i nomi (AC3).
   {
-    name: 'Start Franchising',
-    tint: '#9dc13c',
-    nameTint: '#9dc13c',
+    name: 'MoMi AI',
+    tint: '#d1e1cc',
+    nameTint: '#d1e1cc',
     line: 'Product Engineer',
     confirmed: true,
-    screens: [
-      screen('start-franchising-1-home', 'start-franchising.com'),
-      screen('start-franchising-2-reti', 'start-franchising.com/franchising'),
-      screen('start-franchising-3-scheda', 'start-franchising.com/franchising/mail-boxes-etc-franchising'),
-      screen('start-franchising-4-locali', 'start-franchising.com/locali-commerciali'),
-      screen('start-franchising-5-notizie', 'start-franchising.com'),
-    ],
+    screens: [],
   },
   // SeVedemo è un prodotto di Omar, non un cliente: non compare nella sezione (decisione del 2026-11-13,
   // il tema prodotti si affronta più avanti). Resta qui solo perché i suoi casi studio passino il controllo D19.
